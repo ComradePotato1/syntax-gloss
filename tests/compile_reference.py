@@ -27,8 +27,8 @@ with tempfile.TemporaryDirectory(prefix='syntaxgloss-tex-') as directory:
     work = Path(directory)
     shutil.copy(ROOT/'ling-200b.cls', work/'ling-200b.cls')
     for fixture in fixtures:
-        tex = r'\documentclass{ling-200b}\title{Test}\author{Test}\classnum{test}\classtitle{test}\pdfmapfile{+libertine.map}\pdfmapfile{+newtx.map}\pdfmapfile{+MnSymbol.map}\pagestyle{empty}\begin{document}\ex'+'\n'+fixture['latex'].replace(r'\glft ', r'\glft \tikz[remember picture,baseline=0pt]{\coordinate (sgtranslation);} ')+'\n'+r'\begin{tikzbracket}'+'\n'
-        for name in fixture.pop('cells') + ['sgtranslation']:
+        tex = r'\documentclass{ling-200b}\title{Test}\author{Test}\classnum{test}\classtitle{test}\pdfmapfile{+libertine.map}\pdfmapfile{+newtx.map}\pdfmapfile{+MnSymbol.map}\pagestyle{empty}\begin{document}\ex'+'\n'+fixture['latex'].replace(r'\glft ', r'\glft \tikz[remember picture,baseline=0pt]{\coordinate (sgtranslation);} ').replace(r'\glpreamble ', r'\glpreamble \tikz[remember picture,baseline=0pt]{\coordinate (sgpreamble);} ')+'\n'+r'\begin{tikzbracket}'+'\n'
+        for name in fixture.pop('cells') + ['sgtranslation'] + (['sgpreamble'] if fixture['state'].get('preamble') else []):
             for anchor in ['west', 'east', 'north', 'south', 'center', 'base']:
                 tex += r'\pgfextractx{\dimen0}{\pgfpointanchor{'+name+'}{'+anchor+r'}}\pgfextracty{\dimen2}{\pgfpointanchor{'+name+'}{'+anchor+r'}}\typeout{CELL '+name+' '+anchor+r' x=\the\dimen0;y=\the\dimen2}'+'\n'
         tex += r'\end{tikzbracket}\xe\end{document}'
@@ -41,6 +41,10 @@ with tempfile.TemporaryDirectory(prefix='syntaxgloss-tex-') as directory:
         for name, anchor, x, y in re.findall(r'CELL (\w+) (\w+) x=([-\d.]+)pt;y=([-\d.]+)pt', result.stdout):
             measured.setdefault(name, {})[anchor] = [float(x), -float(y)]
         translation = measured.pop('sgtranslation')['center'][1] - measured['w1']['base'][1]
+        if 'sgpreamble' in measured:
+            preamble = measured.pop('sgpreamble')['center'][1] - measured['w1']['base'][1]
+            if args.update: fixture['preambleBaselinePt'] = preamble
+            else: assert abs(preamble - fixture['preambleBaselinePt']) < .002
         if args.update:
             fixture['translationBaselinePt'] = translation
             fixture['native'] = measured

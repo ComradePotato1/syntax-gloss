@@ -132,7 +132,7 @@ tests/webkit-run.js       GTK/WebKit headless runner and screenshot helper.
 State and important implementation details
 ------------------------------------------
 Top-level state: version=1, columns[], connectors[], translation, preamble,
-columnGap (pt), rowGap (pt). The copied annotations/callouts fields are empty;
+columnGap (pt), wordGlossGap (extra pt), translationGap (clear pt). The copied annotations/callouts fields are empty;
 there is no span/callout editor in this app.
 
 Each column has {id, word:Token, gloss:Token, skipGloss:boolean}. Each Token has a
@@ -338,3 +338,31 @@ example measured 14.00798pt; editor output before and after deletion measured
 add and delete a real arrow through the UI and compare the complete exported
 LaTeX before/after. The nine painted-row comparisons still pass and were
 visually inspected again after restoring natural word/gloss spacing.
+
+Independent tier spacing (2026-12-09)
+------------------------------------
+Example > Example settings now has independent controls:
+- Words → glosses: extra gap (pt), default 0. Adds to natural spacing or the
+  compact automatic arrow clearance. Deleting an arrow retains this setting.
+- Glosses → translation: gap (pt), default 8, minimum 0. Changes only the second
+  transition, including when arrows reserve room below the gloss.
+
+Automatic inter-row arrow clearance is 3pt rather than sharing the translation's
+8pt default. Label margins are directional: labels above the route reserve room
+above it, without adding an unnecessary 12pt below (and conversely for labels
+below). Endpoint, blocked-mark and label clearances remain protected. An ordinary
+middle arrow with an above label now needs about 32.75pt between baselines,
+compared with about 45.75pt previously. Arrow-free spacing remains 14.008pt.
+
+State uses wordGlossGap and translationGap. normalizeState migrates old rowGap
+to translationGap; new wordGlossGap defaults to zero. JSON/autosave/undo preserve
+both controls, including zero. Generated aboveglbskip and aboveglftskip encode
+the two spacings. LaTeX import first restores arrows, then recovers the custom
+word/gloss addition from the shared automatic layout; translation clearance is
+recovered separately. No extra generated comments or custom metadata are needed.
+
+Native references now include 15 examples, with independent-control, zero-gap,
+compact-arrow, and adjusted-arrow cases. The compiler also measures preamble
+baselines instead of retaining stale values when arrow bounds change. Actual
+WebKit tests now run successfully and exercise both controls, SVG baseline
+changes, import round-trips, and add/delete restoration with custom settings.

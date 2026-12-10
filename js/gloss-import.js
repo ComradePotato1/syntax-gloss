@@ -1,10 +1,11 @@
-import {translationSpacing} from './gloss-layout.js';
-import {measureGlossTokenExtents} from './renderer.js';
+import {translationSpacing, calculateGlossLayout} from './gloss-layout.js';
+import {measureGlossToken, measureGlossTokenExtents} from './renderer.js';
 import {
   parseLinedLatexToArrowState
 } from './arrow-import.js';
 import {
   makeGlossState,
+  toViewState,
   makeColumn,
   isBracket,
   cleanReferences
@@ -250,11 +251,12 @@ export function parseGlossLatex(raw) {
   state.translation = lines.glft || '';
   state.preamble = lines.glpreamble || '';
   const ftSkip = options?.content.match(/aboveglftskip\s*=\s*(-?[\d.]+)pt/);
-  const rowGap = options?.content.match(/aboveglbskip\s*=\s*([\d.]+)pt/);
-  if (ftSkip && /\\providecommand\{\\sgnode\}/.test(text)) {
+  const wordSkip = options?.content.match(/aboveglbskip\s*=\s*(-?[\d.]+)pt/);
+  const ownExport = /\\providecommand\{\\sgnode\}/.test(text);
+  if (ftSkip && ownExport) {
     const spacing = translationSpacing(measureGlossTokenExtents({text: state.translation}), 0);
-    state.rowGap = Math.max(4, Number((Number(ftSkip[1]) - spacing.skip).toFixed(4)));
-  } else if (rowGap) state.rowGap = Number(rowGap[1]);
+    state.translationGap = Math.max(0, Number((Number(ftSkip[1]) - spacing.skip).toFixed(4)));
+  } else if (wordSkip && Number(wordSkip[1]) > 0) state.wordGlossGap = Number(wordSkip[1]);
   const dummy = [...names.keys()].map(name => `\\tkn{${name}}{cell}`).join(' '),
     arrows = text.match(/\\begin\{tikzbracket\}[\s\S]*?\\end\{tikzbracket\}/g) || [];
   if (arrows.length) {
@@ -267,6 +269,10 @@ export function parseGlossLatex(raw) {
     }));
   }
   cleanReferences(state);
+  if (wordSkip && ownExport) {
+    const automatic = calculateGlossLayout(toViewState({...state, wordGlossGap: 0}), measureGlossToken, measureGlossTokenExtents);
+    state.wordGlossGap = Math.max(0, Number((Number(wordSkip[1]) - automatic.wordGlossSkip).toFixed(4)));
+  }
   return state;
 }
 export function applyBulk(state, wordText, glossText) {

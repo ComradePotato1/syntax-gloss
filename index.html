@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SyntaxGloss — Gloss Arrow Builder</title>
-<link rel="stylesheet" href="styles.css?v=20261209f">
+<link rel="stylesheet" href="styles.css?v=20261209g">
 </head>
 <body>
 <div class="app-shell">
@@ -178,11 +178,12 @@
 <input id="column-gap" type="number" min="0" step="1"/>
 </label>
 <label class="field">
-<span>Arrow / translation gap (pt)</span>
-<input id="row-gap" type="number" min="4" step="1"/>
+<span>Words → glosses: extra gap (pt)</span>
+<input id="word-gloss-gap" type="number" min="0" step="0.5"/>
 </label>
 </div>
-<p class="hint-text">Words and glosses use natural line spacing. The minimum clear gap applies around arrows and before the translation; deleting an arrow restores natural spacing.</p>
+<label class="field"><span>Glosses → translation: gap (pt)</span><input id="translation-gap" type="number" min="0" step="0.5"/></label>
+<p class="hint-text">A word/gloss extra gap of 0 uses natural spacing, with compact clearance for arrows. Both controls work independently; deleting an arrow restores your chosen spacing.</p>
 </details>
 </div></div>
  <div id="tab-token" class="tab-pane active">
@@ -503,7 +504,7 @@
 <div id="status-toast" role="status" class="status-toast hidden">
 </div>
 </div>
-<script type="module" src="js/app.js?v=20261209f">
+<script type="module" src="js/app.js?v=20261209g">
 </script>
 </body>
 </html>

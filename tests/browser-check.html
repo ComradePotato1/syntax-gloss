@@ -49,6 +49,20 @@ try{
  assert(byId('token-inspector-body').classList.contains('hidden'),'Background click clears selection');
  document.activeElement?.blur();byId('symbol-mode').value='new';const beforeGap=current().columns.length;[...byId('symbol-chips').children].find(b=>b.title==='\\gap').click();assert(current().columns.length===beforeGap+1,'Gap palette button inserts a paired endpoint');
  byId('zoom-fit-btn').click();await tick();
+ change('example-select','blank');
+ change('bulk-words','I saw the dog');change('bulk-glosses','1SG see.PST DEF dog');byId('bulk-apply').click();change('translation-input','I saw the dog.');
+ const rowTokens=current().columns;const rowDistance=()=>baseline(rowTokens[0].gloss.id)-baseline(rowTokens[0].word.id);
+ const translationY=()=>Number(document.querySelector('[data-gloss-row=translation]').getAttribute('transform').match(/translate\(0 ([^)]+)\)/)[1]);
+ const naturalDistance=rowDistance();change('word-gloss-gap','5.5');
+ assert(Math.abs(rowDistance()-naturalDistance-5.5*15.5/10.95)<.002,'First spacing control changes actual SVG baselines');
+ const beforeTranslation=translationY();const firstDistance=rowDistance();change('translation-gap','0');
+ assert(Math.abs(rowDistance()-firstDistance)<.002&&Math.abs(translationY()-beforeTranslation+8*15.5/10.95)<.002,'Translation spacing changes independently and supports zero');
+ const customPlain=byId('latex-output').textContent;byId('conn-add-manual-btn').click();
+ assert(rowDistance()>firstDistance&&rowDistance()*10.95/15.5<40,'Default middle-arrow clearance is compact');
+ byId('conn-delete-btn').click();assert(byId('latex-output').textContent===customPlain&&Math.abs(rowDistance()-firstDistance)<.002,'Arrow deletion restores both custom gaps and identical code');
+ byId('import-btn').click();change('import-textarea',customPlain);byId('import-confirm').click();
+ assert(current().wordGlossGap===5.5&&current().translationGap===0,'Custom spacing round-trips through the real import dialog');
+ byId('zoom-fit-btn').click();await tick();
  await fetch('/results',{method:'POST',body:JSON.stringify({ok:true,checks})});
 }catch(e){await fetch('/results',{method:'POST',body:JSON.stringify({ok:false,error:String(e),checks})});}
 document.title='checks-complete';

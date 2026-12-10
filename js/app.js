@@ -379,7 +379,8 @@ function renderAll() {
   $('translation-input').value = state.translation;
   $('preamble-input').value = state.preamble;
   $('column-gap').value = state.columnGap;
-  $('row-gap').value = state.rowGap;
+  $('word-gloss-gap').value = state.wordGlossGap;
+  $('translation-gap').value = state.translationGap;
 }
 
 function insertText(text) {
@@ -998,10 +999,11 @@ function wire() {
       ['translation-input', 'translation', false],
       ['preamble-input', 'preamble', false],
       ['column-gap', 'columnGap', true],
-      ['row-gap', 'rowGap', true]
+      ['word-gloss-gap', 'wordGlossGap', true],
+      ['translation-gap', 'translationGap', true]
     ]) {
     $(id).oninput = () => {
-      state[key] = numeric ? Math.max(key === 'rowGap' ? 4 : 0, Number($(id).value) || 0) : $(id).value;
+      state[key] = numeric ? Math.max(0, Number($(id).value) || 0) : $(id).value;
       renderCanvasAndCode();
     };
     $(id).onchange = () => record();

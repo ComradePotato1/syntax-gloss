@@ -236,7 +236,7 @@ ordinary.columns = [makeColumn('dog$_i$', 'dog$_i$')];
 ordinary.translation = 'The dog.';
 const ordinaryLayout = calculateGlossLayout(toViewState(ordinary), measureGlossToken, measureGlossTokenExtents);
 assert(Math.abs(ordinaryLayout.baselines[1] - 14.008) < .001, 'plain gloss uses natural ExPex word/gloss spacing');
-const narrow = calculateGlossLayout(toViewState({...ordinary,rowGap:4}), measureGlossToken, measureGlossTokenExtents);
+const narrow = calculateGlossLayout(toViewState({...ordinary,translationGap:4}), measureGlossToken, measureGlossTokenExtents);
 assert(Math.abs(ordinaryLayout.translationBaseline - narrow.translationBaseline - 4) < .001, 'clearance setting preserves natural word/gloss spacing');
 assert(measureGlossTokenExtents({text:'gyp'}).below > 0, 'row layout measures actual descenders');
 const shiftedTarget = {...ordinary,connectors:[makeConnector(ordinary.columns[0].word.id,ordinary.columns[0].gloss.id,{toYShift:-30})]};
@@ -253,6 +253,23 @@ assert(generateGlossLatex(cycle) === beforeArrow, 'deleting the arrow restores i
 const overhead = normalizeState(JSON.parse(JSON.stringify(ordinary)));
 overhead.connectors = [makeConnector(overhead.columns[0].word.id, overhead.columns[0].word.id, {direction:'above',raMode:'u-above',fromAnchor:'north',toAnchor:'north'})];
 assert(calculateGlossLayout(toViewState(overhead),measureGlossToken,measureGlossTokenExtents).baselines[1] === ordinaryLayout.baselines[1], 'an overhead arrow preserves the natural word/gloss gap');
+const spaced = {...ordinary, wordGlossGap: 6, translationGap: 2};
+const spacedLayout = calculateGlossLayout(toViewState(spaced), measureGlossToken, measureGlossTokenExtents);
+assert(Math.abs(spacedLayout.baselines[1] - ordinaryLayout.baselines[1] - 6) < .001, 'word/gloss control adjusts the first gap without arrows');
+assert(Math.abs((spacedLayout.translationBaseline-spacedLayout.baselines[1]) - (ordinaryLayout.translationBaseline-ordinaryLayout.baselines[1]) + 6) < .001, 'translation control adjusts only the second gap');
+assert(generateGlossLatex(parseGlossLatex(generateGlossLatex(spaced))) === generateGlossLatex(spaced), 'independent spacing survives LaTeX round-trip');
+const zeroGap = normalizeState({...ordinary, translationGap: 0});
+assert(toViewState(zeroGap).translationGap === 0, 'zero translation gap survives normalization');
+const legacy = {...ordinary, rowGap: 5}; delete legacy.translationGap; delete legacy.wordGlossGap;
+assert(normalizeState(legacy).translationGap===5 && normalizeState(legacy).wordGlossGap===0, 'legacy row-gap examples migrate to independent controls');
+const middle = {...ordinary, columns:[...ordinary.columns, makeColumn('cat','cat')]};
+middle.connectors = [makeConnector(middle.columns[0].word.id,middle.columns[1].word.id,{label:'movement',labelPos:'above'})];
+const compact = calculateGlossLayout(toViewState(middle),measureGlossToken,measureGlossTokenExtents);
+assert(compact.baselines[1] < 34, 'default middle-arrow spacing is compact with an above label');
+const adjustedMiddle = calculateGlossLayout(toViewState({...middle,wordGlossGap:5}),measureGlossToken,measureGlossTokenExtents);
+assert(Math.abs(adjustedMiddle.baselines[1]-compact.baselines[1]-5)<.001, 'word/gloss control also adjusts arrow clearance');
+const customArrowCode = generateGlossLatex({...middle,wordGlossGap:5,translationGap:0});
+assert(generateGlossLatex(parseGlossLatex(customArrowCode)) === customArrowCode, 'custom gaps with an arrow and zero translation gap round-trip');
 print(JSON.stringify({
   passed,
   failed,

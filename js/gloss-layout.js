@@ -1,6 +1,7 @@
 export const PT_PX = 15.5 / 10.95;
 export const NODE_TOP = 0.65 * 10.95 + 4.2;
 export const NODE_BOTTOM = 4.2;
+export const ARROW_CLEARANCE = 3;
 export const NATURAL_STRUT_TOP = 9.8056;
 export const NATURAL_STRUT_BOTTOM = 4.2024;
 export const fmt = n => String(Number(Number(n).toFixed(4)));
@@ -88,20 +89,27 @@ export function calculateGlossLayout(view, measure, measureExtents = () => ({abo
     // A shifted target on another tier must also reserve room on its own row.
     extents[b.row].above = Math.max(extents[b.row].above, -target + 4);
     extents[b.row].below = Math.max(extents[b.row].below, target + 4);
-    const margin = c.label ? 12 : 4;
-    extents[a.row].above = Math.max(extents[a.row].above, -min + margin);
-    extents[a.row].below = Math.max(extents[a.row].below, max + margin);
+    // A label above the route needs no extra padding below it (and vice versa).
+    // The previous symmetric 12pt margin made ordinary middle arrows too tall.
+    const side = c.labelPos || 'above';
+    const endpointMargin = c.blocked ? 6 : 4;
+    const topMargin = c.label && side !== 'below' ? (c.blocked ? 16 : 12) : endpointMargin;
+    const bottomMargin = c.label && side !== 'above' ? (c.blocked ? 16 : 12) : endpointMargin;
+    extents[a.row].above = Math.max(extents[a.row].above, -min + topMargin);
+    extents[a.row].below = Math.max(extents[a.row].below, max + bottomMargin);
   }
-  const gap = Math.max(4, view.rowGap || 8);
+  const gap = Math.max(0, Number(view.translationGap ?? view.rowGap ?? 8) || 0);
+  const wordGlossGap = Math.max(0, Number(view.wordGlossGap) || 0);
   const wordDepth = Math.max(NATURAL_STRUT_BOTTOM, textExtents[0].below);
   const glossHeight = Math.max(NATURAL_STRUT_TOP, textExtents[1].above);
   const naturalBaseline = wordDepth + glossHeight;
   const arrowBelowWords = extents[0].below > textNodeExtents[0].below + .0001;
   const arrowAboveGloss = extents[1].above > textNodeExtents[1].above + .0001;
   const hasInterRowArrow = arrowBelowWords || arrowAboveGloss;
-  const wordGlossBaseline = hasInterRowArrow ? Math.max(naturalBaseline,
-    (arrowBelowWords ? extents[0].below : wordDepth) + gap +
+  const automaticBaseline = hasInterRowArrow ? Math.max(naturalBaseline,
+    (arrowBelowWords ? extents[0].below : wordDepth) + ARROW_CLEARANCE +
     (arrowAboveGloss ? extents[1].above : glossHeight)) : naturalBaseline;
+  const wordGlossBaseline = automaticBaseline + wordGlossGap;
   const baselines = [0, wordGlossBaseline];
   // Cancel only the padding of our invisible endpoint boxes. With no arrow in
   // the middle, the visible tiers retain ExPex's natural strut-to-strut spacing.

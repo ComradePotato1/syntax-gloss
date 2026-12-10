@@ -98,6 +98,11 @@ quick('arrow'); assert(!$('token-float-bar').classList.contains('visible'),'floa
 $('mode-select-btn').click(); quick('deselect'); assert(!$('token-float-bar').classList.contains('visible'),'Done hides floating toolbar');
 $('example-select').value='blank'; $('example-select').onchange();
 $('bulk-words').value='I saw the dog'; $('bulk-glosses').value='1SG see.PST DEF dog'; $('bulk-apply').click();
+const originalCode=$('latex-output').textContent;
+change('word-gloss-gap','4.5');
+assert(state().wordGlossGap===4.5 && $('latex-output').textContent!==originalCode,'first spacing control updates the layout');
+change('translation-gap','2');
+assert(state().translationGap===2 && state().wordGlossGap===4.5,'second spacing control is independent');
 const plainCode=$('latex-output').textContent;
 $('conn-add-manual-btn').click();
 assert(state().connectors.length===1 && $('latex-output').textContent!==plainCode,'adding an inter-row arrow updates compiled spacing');

@@ -26,7 +26,8 @@ export function makeGlossState() {
     translation: '',
     preamble: '',
     columnGap: 7,
-    rowGap: 8,
+    wordGlossGap: 0,
+    translationGap: 8,
     annotations: [],
     callouts: []
   };
@@ -68,7 +69,8 @@ export function toViewState(state) {
       index: i
     })),
     columnGap: Math.max(0, Number(state.columnGap) || 0),
-    rowGap: Math.max(4, Number(state.rowGap) || 8),
+    wordGlossGap: Math.max(0, Number(state.wordGlossGap) || 0),
+    translationGap: Math.max(0, Number(state.translationGap ?? state.rowGap ?? 8) || 0),
     glossTranslation: state.translation || '',
     glossPreamble: state.preamble || ''
   };
@@ -141,6 +143,9 @@ export function normalizeState(raw) {
     ...makeGlossState(),
     ...raw
   };
+  s.wordGlossGap = Math.max(0, Number(raw.wordGlossGap) || 0);
+  s.translationGap = Math.max(0, Number(raw.translationGap ?? raw.rowGap ?? 8) || 0);
+  delete s.rowGap;
   const ids = new Set();
   for (const c of s.columns) {
     for (const key of ['word', 'gloss']) {

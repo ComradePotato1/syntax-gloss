@@ -85,9 +85,9 @@ for f in [f for f in fixtures if f['name'].startswith('spacing-')]:
    if connector['fromId'] in word_ids and connector['toId'] in word_ids:upper=max(upper,route[3])
    if connector['fromId'] not in word_ids and connector['toId'] not in word_ids:lower=min(lower,route[1])
   word_gap=lower-upper
-  assert translation_gap>=f['state']['rowGap']*15.5/10.95-.2,(f['name'],kind,'translation clearance',translation_gap)
+  assert translation_gap>=f['state'].get('translationGap',f['state'].get('rowGap',8))*15.5/10.95-.2,(f['name'],kind,'translation clearance',translation_gap)
   middle=any((c['fromId'] in word_ids and c['toId'] in word_ids and c.get('direction')!='above') or (c['fromId'] not in word_ids and c['toId'] not in word_ids and c.get('direction')=='above') for c in f['state']['connectors'])
-  minimum=f['state']['rowGap']*15.5/10.95-.2 if middle else 0
+  minimum=(3+f['state'].get('wordGlossGap',0))*15.5/10.95-.2 if middle else 0
   assert word_gap>=minimum,(f['name'],kind,'word/gloss clearance',word_gap)
  crop=union(list(actual.values())+list(expected.values()))
  viewbox=f'{crop[0]-20} {crop[1]-20} {crop[2]-crop[0]+40} {crop[3]-crop[1]+40}'
