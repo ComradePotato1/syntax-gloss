@@ -1,15 +1,15 @@
-import {translationSpacing, calculateGlossLayout} from './gloss-layout.js';
-import {measureGlossToken, measureGlossTokenExtents} from './renderer.js';
+import {translationSpacing, calculateGlossLayout} from './gloss-layout.js?v=20261209h';
+import {measureGlossToken, measureGlossTokenExtents} from './renderer.js?v=20261209h';
 import {
   parseLinedLatexToArrowState
-} from './arrow-import.js';
+} from './arrow-import.js?v=20261209h';
 import {
   makeGlossState,
   toViewState,
   makeColumn,
   isBracket,
   cleanReferences
-} from './gloss-model.js';
+} from './gloss-model.js?v=20261209h';
 export function balanced(text, start, open = '{', close = '}') {
   if (text[start] !== open) return null;
   let depth = 0;
@@ -254,7 +254,8 @@ export function parseGlossLatex(raw) {
   const wordSkip = options?.content.match(/aboveglbskip\s*=\s*(-?[\d.]+)pt/);
   const ownExport = /\\providecommand\{\\sgnode\}/.test(text);
   if (ftSkip && ownExport) {
-    const spacing = translationSpacing(measureGlossTokenExtents({text: state.translation}), 0);
+    const controlledFt = /everyglft\s*=\s*\{\\parskip=0pt\\nointerlineskip\}/.test(options.content);
+    const spacing = translationSpacing(measureGlossTokenExtents({text: state.translation}), 0, !controlledFt);
     state.translationGap = Math.max(0, Number((Number(ftSkip[1]) - spacing.skip).toFixed(4)));
   } else if (wordSkip && Number(wordSkip[1]) > 0) state.wordGlossGap = Number(wordSkip[1]);
   const dummy = [...names.keys()].map(name => `\\tkn{${name}}{cell}`).join(' '),

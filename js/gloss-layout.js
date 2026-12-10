@@ -6,9 +6,12 @@ export const NATURAL_STRUT_TOP = 9.8056;
 export const NATURAL_STRUT_BOTTOM = 4.2024;
 export const fmt = n => String(Number(Number(n).toFixed(4)));
 
-export function translationSpacing(ink, gap) {
+export function translationSpacing(ink, gap, legacyParagraph = false) {
   const above = Math.max(NODE_TOP, ink.above);
-  const nativeAbove = 23.0503 + Math.max(0, ink.above - NATURAL_STRUT_TOP);
+  // The exporter disables inherited paragraph/interline glue for glft. Its
+  // paragraph height is therefore just the taller of the strut and its text.
+  // Retain the previous calibration only when reading older generated code.
+  const nativeAbove = legacyParagraph ? 23.0503 + Math.max(0, ink.above - NATURAL_STRUT_TOP) : Math.max(NATURAL_STRUT_TOP, ink.above);
   return {above, skip: gap + above - nativeAbove};
 }
 
@@ -130,6 +133,6 @@ export function calculateGlossLayout(view, measure, measureExtents = () => ({abo
     translationSkip,
     translationAbove,
     translationBaseline: baselines[1] + extents[1].below + gap + translationAbove,
-    preambleBaseline: -extents[0].above - 19.8036
+    preambleBaseline: -extents[0].above - 15.0903
   };
 }

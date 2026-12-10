@@ -1,6 +1,6 @@
-import { collectTokens, hexToTikzRgb } from './state.js';
-import { ANNOTATION_PADDING_PT, BOX_CORNER_RADIUS_PT, highlightBoxShifts, subscriptBoxSpacing } from './annotation-geometry.js';
-import { featureStack, featureStackLatex, featureLineLayout, formatTexNumber } from './feature-stack.js';
+import { collectTokens, hexToTikzRgb } from './state.js?v=20261209h';
+import { ANNOTATION_PADDING_PT, BOX_CORNER_RADIUS_PT, highlightBoxShifts, subscriptBoxSpacing } from './annotation-geometry.js?v=20261209h';
+import { featureStack, featureStackLatex, featureLineLayout, formatTexNumber } from './feature-stack.js?v=20261209h';
 
 function formatColorOpt(color) {
   if (!color) return '';

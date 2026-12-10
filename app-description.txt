@@ -366,3 +366,38 @@ compact-arrow, and adjusted-arrow cases. The compiler also measures preamble
 baselines instead of retaining stale values when arrow bounds change. Actual
 WebKit tests now run successfully and exercise both controls, SVG baseline
 changes, import round-trips, and add/delete restoration with custom settings.
+
+Safe translation paragraphs and release caching (2026-12-09)
+------------------------------------------------------------
+Zero translation gap no longer relies on a negative skip calibrated against the
+document's paragraph spacing. Export explicitly sets extraglskip=0pt and
+everyglft={\parskip=0pt\nointerlineskip} within the gloss. The remaining skip
+is the requested gap plus the difference between the translation's reserved
+height and its actual strut/text height, so it is nonnegative even at zero.
+Changing document parskip, baselineskip, lineskip or extraglskip no longer pulls
+translation into the gloss row. Preview and export share this calculation.
+Preamble offsets were rechecked after removing ExPex's extra border glue.
+Import recognizes older generated output and migrates its spacing correctly.
+Regenerate previously copied LaTeX; old negative skips remain in old snippets.
+
+The extra-gap failure after deployment was reproduced with a warm browser cache:
+new controls saved wordGlossGap=12, but cached pre-control modules produced zero
+SVG displacement and unchanged LaTeX. All relative runtime module imports now
+share the entry point's release version. Before each static release, run:
+    python3 tools/version-assets.py RELEASE
+    python3 tools/version-assets.py --check
+This updates the entire module graph and the GJS test imports consistently, not
+just the HTML entry script. Fonts retain their existing stable URLs.
+
+Cached-upgrade browser regression:
+    python3 tests/browser_cache_check.py
+It loads release 7bd0f80 with cacheable scripts, then navigates to the current
+release without clearing browser caches. The test verifies that setting a 12pt
+extra gap moves the actual SVG baseline by 16.9863px and changes the LaTeX.
+
+17 compiled references now include zero translation spacing with below-gloss
+arrows and deep/tall scripts. Painted-row verification also compiles the three
+zero-gap examples under zero-parskip and altered paragraph/interline settings,
+for 20 visual comparisons in total. The librsvg inspection adapter maps browser
+smcp font-feature settings to equivalent font-variant small-caps, preventing
+fallback lowercase glyphs from corrupting its painted-bounds measurements.

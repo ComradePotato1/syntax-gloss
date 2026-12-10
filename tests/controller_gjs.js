@@ -47,7 +47,7 @@ globalThis.addEventListener = () => {};
 globalThis.localStorage = {getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v)};
 globalThis.setTimeout = () => 1;
 globalThis.clearTimeout = () => {};
-await import('../js/app.js');
+await import('../js/app.js?v=20261209h');
 await new Promise(resolve => GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {resolve(); return GLib.SOURCE_REMOVE;}));
 const $ = id => nodes.get(id), state = () => JSON.parse(storage.get('syntaxgloss_autosave_v1'));
 let checks = 0;

@@ -268,270 +268,270 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=-3.7328pt]\n\\gla {\\makebox[3.8982pt][l]{\\sgnode{w1}{[}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[14.3773pt][l]{\\sgnode{w2}{I}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w3}{saw}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w4}{the}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w5}{dog$_i$}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\sgnode{w6}{]}\\rule[-4.2pt]{0pt}{31.2614pt}}} //\n\\glb {\\makebox[3.8982pt][l]{\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[14.3773pt][l]{\\sgnode{g2}{\\textsc{1sg}}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g3}{see.\\textsc{pst}}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g4}{\\textsc{def}}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g5}{dog$_i$}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\rule[-19.9439pt]{0pt}{31.2614pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w2.north) -- ++(0, \\ArrowHeight) -| (w5.north)\n        node [arrow-label-below] {movement};\n    \\draw [mvt, dotted] (g3.south) -- ++(0, -\\ArrowHeight) -| (g5.south)\n        node [arrow-label] {agree};\n\\end{tikzbracket}",
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=9.5119pt]\n\\gla {\\makebox[3.8982pt][l]{\\sgnode{w1}{[}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[14.3773pt][l]{\\sgnode{w2}{I}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w3}{saw}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w4}{the}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w5}{dog$_i$}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\sgnode{w6}{]}\\rule[-4.2pt]{0pt}{31.2614pt}}} //\n\\glb {\\makebox[3.8982pt][l]{\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[14.3773pt][l]{\\sgnode{g2}{\\textsc{1sg}}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g3}{see.\\textsc{pst}}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g4}{\\textsc{def}}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g5}{dog$_i$}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\rule[-19.9439pt]{0pt}{31.2614pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w2.north) -- ++(0, \\ArrowHeight) -| (w5.north)\n        node [arrow-label-below] {movement};\n    \\draw [mvt, dotted] (g3.south) -- ++(0, -\\ArrowHeight) -| (g5.south)\n        node [arrow-label] {agree};\n\\end{tikzbracket}",
     "native": {
       "w1": {
         "west": [
           1.82536,
-          -62.03033
+          -62.03046
         ],
         "east": [
           5.72356,
-          -62.03033
+          -62.03046
         ],
         "north": [
           3.77446,
-          -69.78903
+          -69.78915
         ],
         "south": [
           3.77446,
-          -54.27164
+          -54.27176
         ],
         "center": [
           3.77446,
-          -62.03033
+          -62.03046
         ],
         "base": [
           3.77446,
-          -58.47163
+          -58.47176
         ]
       },
       "w2": {
         "west": [
           7.72356,
-          -62.03033
+          -62.03046
         ],
         "east": [
           10.9757,
-          -62.03033
+          -62.03046
         ],
         "north": [
           9.34962,
-          -69.78903
+          -69.78915
         ],
         "south": [
           9.34962,
-          -54.27164
+          -54.27176
         ],
         "center": [
           9.34962,
-          -62.03033
+          -62.03046
         ],
         "base": [
           9.34962,
-          -58.47163
+          -58.47176
         ]
       },
       "w3": {
         "west": [
           29.10086,
-          -62.03033
+          -62.03046
         ],
         "east": [
           46.55511,
-          -62.03033
+          -62.03046
         ],
         "north": [
           37.82799,
-          -69.78903
+          -69.78915
         ],
         "south": [
           37.82799,
-          -54.27164
+          -54.27176
         ],
         "center": [
           37.82799,
-          -62.03033
+          -62.03046
         ],
         "base": [
           37.82799,
-          -58.47163
+          -58.47176
         ]
       },
       "w4": {
         "west": [
           67.88866,
-          -62.03033
+          -62.03046
         ],
         "east": [
           82.13457,
-          -62.03033
+          -62.03046
         ],
         "north": [
           75.01161,
-          -69.78903
+          -69.78915
         ],
         "south": [
           75.01161,
-          -54.27164
+          -54.27176
         ],
         "center": [
           75.01161,
-          -62.03033
+          -62.03046
         ],
         "base": [
           75.01161,
-          -58.47163
+          -58.47176
         ]
       },
       "w5": {
         "west": [
           91.31366,
-          -62.03033
+          -62.03046
         ],
         "east": [
           111.0481,
-          -62.03033
+          -62.03046
         ],
         "north": [
           101.18088,
-          -69.78903
+          -69.78915
         ],
         "south": [
           101.18088,
-          -54.27164
+          -54.27176
         ],
         "center": [
           101.18088,
-          -62.03033
+          -62.03046
         ],
         "base": [
           101.18088,
-          -58.47163
+          -58.47176
         ]
       },
       "w6": {
         "west": [
           113.04816,
-          -62.03033
+          -62.03046
         ],
         "east": [
           116.94635,
-          -62.03033
+          -62.03046
         ],
         "north": [
           114.99725,
-          -69.78903
+          -69.78915
         ],
         "south": [
           114.99725,
-          -54.27164
+          -54.27176
         ],
         "center": [
           114.99725,
-          -62.03033
+          -62.03046
         ],
         "base": [
           114.99725,
-          -58.47163
+          -58.47176
         ]
       },
       "g2": {
         "west": [
           7.72356,
-          -48.02234
+          -48.02246
         ],
         "east": [
           22.10088,
-          -48.02234
+          -48.02246
         ],
         "north": [
           14.91222,
-          -55.78104
+          -55.78116
         ],
         "south": [
           14.91222,
-          -40.26364
+          -40.26376
         ],
         "center": [
           14.91222,
-          -48.02234
+          -48.02246
         ],
         "base": [
           14.91222,
-          -44.46364
+          -44.46376
         ]
       },
       "g3": {
         "west": [
           29.10086,
-          -48.02234
+          -48.02246
         ],
         "east": [
           60.88861,
-          -48.02234
+          -48.02246
         ],
         "north": [
           44.99474,
-          -55.78104
+          -55.78116
         ],
         "south": [
           44.99474,
-          -40.26364
+          -40.26376
         ],
         "center": [
           44.99474,
-          -48.02234
+          -48.02246
         ],
         "base": [
           44.99474,
-          -44.46364
+          -44.46376
         ]
       },
       "g4": {
         "west": [
           67.88866,
-          -48.02234
+          -48.02246
         ],
         "east": [
           84.31361,
-          -48.02234
+          -48.02246
         ],
         "north": [
           76.10114,
-          -55.78104
+          -55.78116
         ],
         "south": [
           76.10114,
-          -40.26364
+          -40.26376
         ],
         "center": [
           76.10114,
-          -48.02234
+          -48.02246
         ],
         "base": [
           76.10114,
-          -44.46364
+          -44.46376
         ]
       },
       "g5": {
         "west": [
           91.31366,
-          -48.02234
+          -48.02246
         ],
         "east": [
           111.0481,
-          -48.02234
+          -48.02246
         ],
         "north": [
           101.18088,
-          -55.78104
+          -55.78116
         ],
         "south": [
           101.18088,
-          -40.26364
+          -40.26376
         ],
         "center": [
           101.18088,
-          -48.02234
+          -48.02246
         ],
         "base": [
           101.18088,
-          -44.46364
+          -44.46376
         ]
       }
     },
-    "translationBaselinePt": 53.26921
+    "translationBaselinePt": 53.26934
   },
   {
     "name": "scripts-and-spacing",
@@ -864,245 +864,245 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=3pt,aboveglftskip=-3.7328pt]\n\\glpreamble Context //\n\\gla {\\makebox[3.8982pt][l]{\\sgnode{w1}{[}\\rule[-29.6877pt]{0pt}{56.7491pt}}\\kern2pt} {\\makebox[14.3773pt][l]{\\sgnode{w2}{A\\textsuperscript{2}}\\rule[-29.6877pt]{0pt}{56.7491pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w3}{$x_i^{2}$}\\rule[-29.6877pt]{0pt}{56.7491pt}}\\kern7pt} {\\makebox[10.33pt][l]{\\sgnode{w4}{N\\textsubscript{j}}\\rule[-29.6877pt]{0pt}{56.7491pt}}\\kern7pt} {\\makebox[14.527pt][l]{\\sgnode{w5}{$\\phi_{\\alpha i}^{2}$}\\rule[-29.6877pt]{0pt}{56.7491pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\sgnode{w6}{]}\\rule[-29.6877pt]{0pt}{56.7491pt}}} //\n\\glb {\\makebox[3.8982pt][l]{\\rule[-19.9439pt]{0pt}{47.0052pt}}\\kern2pt} {\\makebox[14.3773pt][l]{\\sgnode{g2}{\\textsc{1sg}}\\rule[-19.9439pt]{0pt}{47.0052pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g3}{see.\\textsc{pst}}\\rule[-19.9439pt]{0pt}{47.0052pt}}\\kern7pt} {\\makebox[10.33pt][l]{\\rule[-19.9439pt]{0pt}{47.0052pt}}\\kern7pt} {\\makebox[14.527pt][l]{\\sgnode{g5}{$\\Phi^2_i$}\\rule[-19.9439pt]{0pt}{47.0052pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\rule[-19.9439pt]{0pt}{47.0052pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w2.north) -- ++(0, \\ArrowHeight) -| (w5.north)\n        node [arrow-label-below] {movement};\n    \\draw [mvt, dotted] (g3.south) -- ++(0, -\\ArrowHeight) -| (g5.south)\n        node [arrow-label] {agree};\n    \\draw [mvt] ([xshift=0.25em, yshift=2pt]w2.south) -- ++(0, -5ex) -| ([xshift=-0.3em, yshift=-1pt]w5.south);\n    \\draw [mvt] (g2.north) -- ++(0, \\ArrowHeight) -| (g5.north)\n        node [arrow-label-below] {Agree};\n\\end{tikzbracket}",
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=3pt,aboveglftskip=9.5119pt]\n\\glpreamble Context //\n\\gla {\\makebox[3.8982pt][l]{\\sgnode{w1}{[}\\rule[-29.6877pt]{0pt}{56.7491pt}}\\kern2pt} {\\makebox[14.3773pt][l]{\\sgnode{w2}{A\\textsuperscript{2}}\\rule[-29.6877pt]{0pt}{56.7491pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w3}{$x_i^{2}$}\\rule[-29.6877pt]{0pt}{56.7491pt}}\\kern7pt} {\\makebox[10.33pt][l]{\\sgnode{w4}{N\\textsubscript{j}}\\rule[-29.6877pt]{0pt}{56.7491pt}}\\kern7pt} {\\makebox[14.527pt][l]{\\sgnode{w5}{$\\phi_{\\alpha i}^{2}$}\\rule[-29.6877pt]{0pt}{56.7491pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\sgnode{w6}{]}\\rule[-29.6877pt]{0pt}{56.7491pt}}} //\n\\glb {\\makebox[3.8982pt][l]{\\rule[-19.9439pt]{0pt}{47.0052pt}}\\kern2pt} {\\makebox[14.3773pt][l]{\\sgnode{g2}{\\textsc{1sg}}\\rule[-19.9439pt]{0pt}{47.0052pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g3}{see.\\textsc{pst}}\\rule[-19.9439pt]{0pt}{47.0052pt}}\\kern7pt} {\\makebox[10.33pt][l]{\\rule[-19.9439pt]{0pt}{47.0052pt}}\\kern7pt} {\\makebox[14.527pt][l]{\\sgnode{g5}{$\\Phi^2_i$}\\rule[-19.9439pt]{0pt}{47.0052pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\rule[-19.9439pt]{0pt}{47.0052pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w2.north) -- ++(0, \\ArrowHeight) -| (w5.north)\n        node [arrow-label-below] {movement};\n    \\draw [mvt, dotted] (g3.south) -- ++(0, -\\ArrowHeight) -| (g5.south)\n        node [arrow-label] {agree};\n    \\draw [mvt] ([xshift=0.25em, yshift=2pt]w2.south) -- ++(0, -5ex) -| ([xshift=-0.3em, yshift=-1pt]w5.south);\n    \\draw [mvt] (g2.north) -- ++(0, \\ArrowHeight) -| (g5.north)\n        node [arrow-label-below] {Agree};\n\\end{tikzbracket}",
     "native": {
       "w1": {
         "west": [
           1.82536,
-          -107.77135
+          -107.77147
         ],
         "east": [
           5.72356,
-          -107.77135
+          -107.77147
         ],
         "north": [
           3.77446,
-          -115.53004
+          -115.53017
         ],
         "south": [
           3.77446,
-          -100.01265
+          -100.01277
         ],
         "center": [
           3.77446,
-          -107.77135
+          -107.77147
         ],
         "base": [
           3.77446,
-          -104.21265
+          -104.21277
         ]
       },
       "w2": {
         "west": [
           7.72356,
-          -107.77135
+          -107.77147
         ],
         "east": [
           19.65776,
-          -107.77135
+          -107.77147
         ],
         "north": [
           13.69066,
-          -115.53004
+          -115.53017
         ],
         "south": [
           13.69066,
-          -100.01265
+          -100.01277
         ],
         "center": [
           13.69066,
-          -107.77135
+          -107.77147
         ],
         "base": [
           13.69066,
-          -104.21265
+          -104.21277
         ]
       },
       "w3": {
         "west": [
           29.10086,
-          -107.77135
+          -107.77147
         ],
         "east": [
           39.27759,
-          -107.77135
+          -107.77147
         ],
         "north": [
           34.18922,
-          -115.53004
+          -115.53017
         ],
         "south": [
           34.18922,
-          -100.01265
+          -100.01277
         ],
         "center": [
           34.18922,
-          -107.77135
+          -107.77147
         ],
         "base": [
           34.18922,
-          -104.21265
+          -104.21277
         ]
       },
       "w4": {
         "west": [
           67.88866,
-          -107.77135
+          -107.77147
         ],
         "east": [
           78.21867,
-          -107.77135
+          -107.77147
         ],
         "north": [
           73.05367,
-          -115.53004
+          -115.53017
         ],
         "south": [
           73.05367,
-          -100.01265
+          -100.01277
         ],
         "center": [
           73.05367,
-          -107.77135
+          -107.77147
         ],
         "base": [
           73.05367,
-          -104.21265
+          -104.21277
         ]
       },
       "w5": {
         "west": [
           85.21866,
-          -107.77135
+          -107.77147
         ],
         "east": [
           99.74567,
-          -107.77135
+          -107.77147
         ],
         "north": [
           92.48216,
-          -115.53004
+          -115.53017
         ],
         "south": [
           92.48216,
-          -100.01265
+          -100.01277
         ],
         "center": [
           92.48216,
-          -107.77135
+          -107.77147
         ],
         "base": [
           92.48216,
-          -104.21265
+          -104.21277
         ]
       },
       "w6": {
         "west": [
           101.74565,
-          -107.77135
+          -107.77147
         ],
         "east": [
           105.64384,
-          -107.77135
+          -107.77147
         ],
         "north": [
           103.69475,
-          -115.53004
+          -115.53017
         ],
         "south": [
           103.69475,
-          -100.01265
+          -100.01277
         ],
         "center": [
           103.69475,
-          -107.77135
+          -107.77147
         ],
         "base": [
           103.69475,
-          -104.21265
+          -104.21277
         ]
       },
       "g2": {
         "west": [
           7.72356,
-          -48.02234
+          -48.02246
         ],
         "east": [
           22.10088,
-          -48.02234
+          -48.02246
         ],
         "north": [
           14.91222,
-          -55.78104
+          -55.78116
         ],
         "south": [
           14.91222,
-          -40.26364
+          -40.26376
         ],
         "center": [
           14.91222,
-          -48.02234
+          -48.02246
         ],
         "base": [
           14.91222,
-          -44.46364
+          -44.46376
         ]
       },
       "g3": {
         "west": [
           29.10086,
-          -48.02234
+          -48.02246
         ],
         "east": [
           60.88861,
-          -48.02234
+          -48.02246
         ],
         "north": [
           44.99474,
-          -55.78104
+          -55.78116
         ],
         "south": [
           44.99474,
-          -40.26364
+          -40.26376
         ],
         "center": [
           44.99474,
-          -48.02234
+          -48.02246
         ],
         "base": [
           44.99474,
-          -44.46364
+          -44.46376
         ]
       },
       "g5": {
         "west": [
           85.21866,
-          -48.02234
+          -48.02246
         ],
         "east": [
           96.58347,
-          -48.02234
+          -48.02246
         ],
         "north": [
           90.90106,
-          -55.78104
+          -55.78116
         ],
         "south": [
           90.90106,
-          -40.26364
+          -40.26376
         ],
         "center": [
           90.90106,
-          -48.02234
+          -48.02246
         ],
         "base": [
           90.90106,
-          -44.46364
+          -44.46376
         ]
       }
     },
-    "translationBaselinePt": 99.01022999999999,
-    "preambleBaselinePt": -46.865110000000016
+    "translationBaselinePt": 99.01035,
+    "preambleBaselinePt": -42.151700000000005
   },
   {
     "name": "labeled-nested-phrase",
@@ -1437,322 +1437,322 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=-3.7328pt]\n\\gla {\\makebox[3.8982pt][l]{\\sgnode{w1}{[}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[14.3773pt][l]{\\sgnode{w2}{I}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[13.9422pt][l]{\\sgnode{w3}{[\\textsubscript{VP}}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[31.7878pt][l]{\\sgnode{w4}{saw}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w5}{the}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w6}{dog$_i$}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\sgnode{w7}{]}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\sgnode{w8}{]}\\rule[-4.2pt]{0pt}{31.2614pt}}} //\n\\glb {\\makebox[3.8982pt][l]{\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[14.3773pt][l]{\\sgnode{g2}{\\textsc{1sg}}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[13.9422pt][l]{\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[31.7878pt][l]{\\sgnode{g4}{see.\\textsc{pst}}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g5}{\\textsc{def}}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g6}{dog$_i$}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\rule[-19.9439pt]{0pt}{31.2614pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w2.north) -- ++(0, \\ArrowHeight) -| (w6.north)\n        node [arrow-label-below] {movement};\n    \\draw [mvt, dotted] (g4.south) -- ++(0, -\\ArrowHeight) -| (g6.south)\n        node [arrow-label] {agree};\n\\end{tikzbracket}",
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=9.5119pt]\n\\gla {\\makebox[3.8982pt][l]{\\sgnode{w1}{[}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[14.3773pt][l]{\\sgnode{w2}{I}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[13.9422pt][l]{\\sgnode{w3}{[\\textsubscript{VP}}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[31.7878pt][l]{\\sgnode{w4}{saw}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w5}{the}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w6}{dog$_i$}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\sgnode{w7}{]}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\sgnode{w8}{]}\\rule[-4.2pt]{0pt}{31.2614pt}}} //\n\\glb {\\makebox[3.8982pt][l]{\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[14.3773pt][l]{\\sgnode{g2}{\\textsc{1sg}}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[13.9422pt][l]{\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[31.7878pt][l]{\\sgnode{g4}{see.\\textsc{pst}}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g5}{\\textsc{def}}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g6}{dog$_i$}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern2pt} {\\makebox[3.8982pt][l]{\\rule[-19.9439pt]{0pt}{31.2614pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w2.north) -- ++(0, \\ArrowHeight) -| (w6.north)\n        node [arrow-label-below] {movement};\n    \\draw [mvt, dotted] (g4.south) -- ++(0, -\\ArrowHeight) -| (g6.south)\n        node [arrow-label] {agree};\n\\end{tikzbracket}",
     "native": {
       "w1": {
         "west": [
           1.82536,
-          -62.03033
+          -62.03046
         ],
         "east": [
           5.72356,
-          -62.03033
+          -62.03046
         ],
         "north": [
           3.77446,
-          -69.78903
+          -69.78915
         ],
         "south": [
           3.77446,
-          -54.27164
+          -54.27176
         ],
         "center": [
           3.77446,
-          -62.03033
+          -62.03046
         ],
         "base": [
           3.77446,
-          -58.47163
+          -58.47176
         ]
       },
       "w2": {
         "west": [
           7.72356,
-          -62.03033
+          -62.03046
         ],
         "east": [
           10.9757,
-          -62.03033
+          -62.03046
         ],
         "north": [
           9.34962,
-          -69.78903
+          -69.78915
         ],
         "south": [
           9.34962,
-          -54.27164
+          -54.27176
         ],
         "center": [
           9.34962,
-          -62.03033
+          -62.03046
         ],
         "base": [
           9.34962,
-          -58.47163
+          -58.47176
         ]
       },
       "w3": {
         "west": [
           24.10086,
-          -62.03033
+          -62.03046
         ],
         "east": [
           38.04306,
-          -62.03033
+          -62.03046
         ],
         "north": [
           31.07196,
-          -69.78903
+          -69.78915
         ],
         "south": [
           31.07196,
-          -54.27164
+          -54.27176
         ],
         "center": [
           31.07196,
-          -62.03033
+          -62.03046
         ],
         "base": [
           31.07196,
-          -58.47163
+          -58.47176
         ]
       },
       "w4": {
         "west": [
           40.04306,
-          -62.03033
+          -62.03046
         ],
         "east": [
           57.49731,
-          -62.03033
+          -62.03046
         ],
         "north": [
           48.77019,
-          -69.78903
+          -69.78915
         ],
         "south": [
           48.77019,
-          -54.27164
+          -54.27176
         ],
         "center": [
           48.77019,
-          -62.03033
+          -62.03046
         ],
         "base": [
           48.77019,
-          -58.47163
+          -58.47176
         ]
       },
       "w5": {
         "west": [
           78.83086,
-          -62.03033
+          -62.03046
         ],
         "east": [
           93.07677,
-          -62.03033
+          -62.03046
         ],
         "north": [
           85.95381,
-          -69.78903
+          -69.78915
         ],
         "south": [
           85.95381,
-          -54.27164
+          -54.27176
         ],
         "center": [
           85.95381,
-          -62.03033
+          -62.03046
         ],
         "base": [
           85.95381,
-          -58.47163
+          -58.47176
         ]
       },
       "w6": {
         "west": [
           102.25586,
-          -62.03033
+          -62.03046
         ],
         "east": [
           121.9903,
-          -62.03033
+          -62.03046
         ],
         "north": [
           112.12308,
-          -69.78903
+          -69.78915
         ],
         "south": [
           112.12308,
-          -54.27164
+          -54.27176
         ],
         "center": [
           112.12308,
-          -62.03033
+          -62.03046
         ],
         "base": [
           112.12308,
-          -58.47163
+          -58.47176
         ]
       },
       "w7": {
         "west": [
           123.99036,
-          -62.03033
+          -62.03046
         ],
         "east": [
           127.88855,
-          -62.03033
+          -62.03046
         ],
         "north": [
           125.93945,
-          -69.78903
+          -69.78915
         ],
         "south": [
           125.93945,
-          -54.27164
+          -54.27176
         ],
         "center": [
           125.93945,
-          -62.03033
+          -62.03046
         ],
         "base": [
           125.93945,
-          -58.47163
+          -58.47176
         ]
       },
       "w8": {
         "west": [
           129.88855,
-          -62.03033
+          -62.03046
         ],
         "east": [
           133.78674,
-          -62.03033
+          -62.03046
         ],
         "north": [
           131.83765,
-          -69.78903
+          -69.78915
         ],
         "south": [
           131.83765,
-          -54.27164
+          -54.27176
         ],
         "center": [
           131.83765,
-          -62.03033
+          -62.03046
         ],
         "base": [
           131.83765,
-          -58.47163
+          -58.47176
         ]
       },
       "g2": {
         "west": [
           7.72356,
-          -48.02234
+          -48.02246
         ],
         "east": [
           22.10088,
-          -48.02234
+          -48.02246
         ],
         "north": [
           14.91222,
-          -55.78104
+          -55.78116
         ],
         "south": [
           14.91222,
-          -40.26364
+          -40.26376
         ],
         "center": [
           14.91222,
-          -48.02234
+          -48.02246
         ],
         "base": [
           14.91222,
-          -44.46364
+          -44.46376
         ]
       },
       "g4": {
         "west": [
           40.04306,
-          -48.02234
+          -48.02246
         ],
         "east": [
           71.83081,
-          -48.02234
+          -48.02246
         ],
         "north": [
           55.93694,
-          -55.78104
+          -55.78116
         ],
         "south": [
           55.93694,
-          -40.26364
+          -40.26376
         ],
         "center": [
           55.93694,
-          -48.02234
+          -48.02246
         ],
         "base": [
           55.93694,
-          -44.46364
+          -44.46376
         ]
       },
       "g5": {
         "west": [
           78.83086,
-          -48.02234
+          -48.02246
         ],
         "east": [
           95.25581,
-          -48.02234
+          -48.02246
         ],
         "north": [
           87.04333,
-          -55.78104
+          -55.78116
         ],
         "south": [
           87.04333,
-          -40.26364
+          -40.26376
         ],
         "center": [
           87.04333,
-          -48.02234
+          -48.02246
         ],
         "base": [
           87.04333,
-          -44.46364
+          -44.46376
         ]
       },
       "g6": {
         "west": [
           102.25586,
-          -48.02234
+          -48.02246
         ],
         "east": [
           121.9903,
-          -48.02234
+          -48.02246
         ],
         "north": [
           112.12308,
-          -55.78104
+          -55.78116
         ],
         "south": [
           112.12308,
-          -40.26364
+          -40.26376
         ],
         "center": [
           112.12308,
-          -48.02234
+          -48.02246
         ],
         "base": [
           112.12308,
-          -44.46364
+          -44.46376
         ]
       }
     },
-    "translationBaselinePt": 53.26921
+    "translationBaselinePt": 53.26934
   },
   {
     "name": "spacing-plain",
@@ -1897,8 +1897,8 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=-3.7328pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl",
-    "translationBaselinePt": 37.52531,
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=9.5119pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl",
+    "translationBaselinePt": 37.52544,
     "native": {
       "w1": {
         "west": [
@@ -2253,8 +2253,8 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=-11.7328pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl",
-    "translationBaselinePt": 29.52531,
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=1.5119pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl",
+    "translationBaselinePt": 29.52544,
     "native": {
       "w1": {
         "west": [
@@ -2641,215 +2641,215 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=-3.7328pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-27.9439pt]{0pt}{39.2614pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (g1.south) -- ++(0, -\\ArrowHeight) -| (g4.south)\n        node [pos=0.25, font=\\itshape\\small, below] {agreement};\n\\end{tikzbracket}",
-    "translationBaselinePt": 61.26921,
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=9.5119pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-27.9439pt]{0pt}{39.2614pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (g1.south) -- ++(0, -\\ArrowHeight) -| (g4.south)\n        node [pos=0.25, font=\\itshape\\small, below] {agreement};\n\\end{tikzbracket}",
+    "translationBaselinePt": 61.26934,
     "native": {
       "w1": {
         "west": [
           1.82536,
-          -70.03033
+          -70.03046
         ],
         "east": [
           5.0775,
-          -70.03033
+          -70.03046
         ],
         "north": [
           3.45143,
-          -77.78903
+          -77.78915
         ],
         "south": [
           3.45143,
-          -62.27164
+          -62.27176
         ],
         "center": [
           3.45143,
-          -70.03033
+          -70.03046
         ],
         "base": [
           3.45143,
-          -66.47163
+          -66.47176
         ]
       },
       "w2": {
         "west": [
           23.20267,
-          -70.03033
+          -70.03046
         ],
         "east": [
           40.65692,
-          -70.03033
+          -70.03046
         ],
         "north": [
           31.9298,
-          -77.78903
+          -77.78915
         ],
         "south": [
           31.9298,
-          -62.27164
+          -62.27176
         ],
         "center": [
           31.9298,
-          -70.03033
+          -70.03046
         ],
         "base": [
           31.9298,
-          -66.47163
+          -66.47176
         ]
       },
       "w3": {
         "west": [
           61.99046,
-          -70.03033
+          -70.03046
         ],
         "east": [
           76.23637,
-          -70.03033
+          -70.03046
         ],
         "north": [
           69.11342,
-          -77.78903
+          -77.78915
         ],
         "south": [
           69.11342,
-          -62.27164
+          -62.27176
         ],
         "center": [
           69.11342,
-          -70.03033
+          -70.03046
         ],
         "base": [
           69.11342,
-          -66.47163
+          -66.47176
         ]
       },
       "w4": {
         "west": [
           85.41547,
-          -70.03033
+          -70.03046
         ],
         "east": [
           105.1499,
-          -70.03033
+          -70.03046
         ],
         "north": [
           95.28268,
-          -77.78903
+          -77.78915
         ],
         "south": [
           95.28268,
-          -62.27164
+          -62.27176
         ],
         "center": [
           95.28268,
-          -70.03033
+          -70.03046
         ],
         "base": [
           95.28268,
-          -66.47163
+          -66.47176
         ]
       },
       "g1": {
         "west": [
           1.82536,
-          -56.02234
+          -56.02246
         ],
         "east": [
           16.20268,
-          -56.02234
+          -56.02246
         ],
         "north": [
           9.01402,
-          -63.78104
+          -63.78116
         ],
         "south": [
           9.01402,
-          -48.26364
+          -48.26376
         ],
         "center": [
           9.01402,
-          -56.02234
+          -56.02246
         ],
         "base": [
           9.01402,
-          -52.46364
+          -52.46376
         ]
       },
       "g2": {
         "west": [
           23.20267,
-          -56.02234
+          -56.02246
         ],
         "east": [
           54.99042,
-          -56.02234
+          -56.02246
         ],
         "north": [
           39.09654,
-          -63.78104
+          -63.78116
         ],
         "south": [
           39.09654,
-          -48.26364
+          -48.26376
         ],
         "center": [
           39.09654,
-          -56.02234
+          -56.02246
         ],
         "base": [
           39.09654,
-          -52.46364
+          -52.46376
         ]
       },
       "g3": {
         "west": [
           61.99046,
-          -56.02234
+          -56.02246
         ],
         "east": [
           78.41542,
-          -56.02234
+          -56.02246
         ],
         "north": [
           70.20294,
-          -63.78104
+          -63.78116
         ],
         "south": [
           70.20294,
-          -48.26364
+          -48.26376
         ],
         "center": [
           70.20294,
-          -56.02234
+          -56.02246
         ],
         "base": [
           70.20294,
-          -52.46364
+          -52.46376
         ]
       },
       "g4": {
         "west": [
           85.41547,
-          -56.02234
+          -56.02246
         ],
         "east": [
           105.1499,
-          -56.02234
+          -56.02246
         ],
         "north": [
           95.28268,
-          -63.78104
+          -63.78116
         ],
         "south": [
           95.28268,
-          -48.26364
+          -48.26376
         ],
         "center": [
           95.28268,
-          -56.02234
+          -56.02246
         ],
         "base": [
           95.28268,
-          -52.46364
+          -52.46376
         ]
       }
     }
@@ -3029,215 +3029,215 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=1.4881pt,aboveglftskip=-3.7328pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-27.9439pt]{0pt}{39.2614pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w1.south) -- ++(0, -\\ArrowHeight) -| (w4.south)\n        node [pos=0.25, font=\\itshape\\small, below] {movement};\n\\end{tikzbracket}",
-    "translationBaselinePt": 64.26682,
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=1.4881pt,aboveglftskip=9.5119pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-27.9439pt]{0pt}{39.2614pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w1.south) -- ++(0, -\\ArrowHeight) -| (w4.south)\n        node [pos=0.25, font=\\itshape\\small, below] {movement};\n\\end{tikzbracket}",
+    "translationBaselinePt": 64.26693999999999,
     "native": {
       "w1": {
         "west": [
           1.82536,
-          -73.02794
+          -73.02806
         ],
         "east": [
           5.0775,
-          -73.02794
+          -73.02806
         ],
         "north": [
           3.45143,
-          -80.78664
+          -80.78676
         ],
         "south": [
           3.45143,
-          -65.26924
+          -65.26936
         ],
         "center": [
           3.45143,
-          -73.02794
+          -73.02806
         ],
         "base": [
           3.45143,
-          -69.46924
+          -69.46936
         ]
       },
       "w2": {
         "west": [
           23.20267,
-          -73.02794
+          -73.02806
         ],
         "east": [
           40.65692,
-          -73.02794
+          -73.02806
         ],
         "north": [
           31.9298,
-          -80.78664
+          -80.78676
         ],
         "south": [
           31.9298,
-          -65.26924
+          -65.26936
         ],
         "center": [
           31.9298,
-          -73.02794
+          -73.02806
         ],
         "base": [
           31.9298,
-          -69.46924
+          -69.46936
         ]
       },
       "w3": {
         "west": [
           61.99046,
-          -73.02794
+          -73.02806
         ],
         "east": [
           76.23637,
-          -73.02794
+          -73.02806
         ],
         "north": [
           69.11342,
-          -80.78664
+          -80.78676
         ],
         "south": [
           69.11342,
-          -65.26924
+          -65.26936
         ],
         "center": [
           69.11342,
-          -73.02794
+          -73.02806
         ],
         "base": [
           69.11342,
-          -69.46924
+          -69.46936
         ]
       },
       "w4": {
         "west": [
           85.41547,
-          -73.02794
+          -73.02806
         ],
         "east": [
           105.1499,
-          -73.02794
+          -73.02806
         ],
         "north": [
           95.28268,
-          -80.78664
+          -80.78676
         ],
         "south": [
           95.28268,
-          -65.26924
+          -65.26936
         ],
         "center": [
           95.28268,
-          -73.02794
+          -73.02806
         ],
         "base": [
           95.28268,
-          -69.46924
+          -69.46936
         ]
       },
       "g1": {
         "west": [
           1.82536,
-          -32.27844
+          -32.27856
         ],
         "east": [
           16.20268,
-          -32.27844
+          -32.27856
         ],
         "north": [
           9.01402,
-          -40.03714
+          -40.03726
         ],
         "south": [
           9.01402,
-          -24.51974
+          -24.51987
         ],
         "center": [
           9.01402,
-          -32.27844
+          -32.27856
         ],
         "base": [
           9.01402,
-          -28.71974
+          -28.71986
         ]
       },
       "g2": {
         "west": [
           23.20267,
-          -32.27844
+          -32.27856
         ],
         "east": [
           54.99042,
-          -32.27844
+          -32.27856
         ],
         "north": [
           39.09654,
-          -40.03714
+          -40.03726
         ],
         "south": [
           39.09654,
-          -24.51974
+          -24.51987
         ],
         "center": [
           39.09654,
-          -32.27844
+          -32.27856
         ],
         "base": [
           39.09654,
-          -28.71974
+          -28.71986
         ]
       },
       "g3": {
         "west": [
           61.99046,
-          -32.27844
+          -32.27856
         ],
         "east": [
           78.41542,
-          -32.27844
+          -32.27856
         ],
         "north": [
           70.20294,
-          -40.03714
+          -40.03726
         ],
         "south": [
           70.20294,
-          -24.51974
+          -24.51987
         ],
         "center": [
           70.20294,
-          -32.27844
+          -32.27856
         ],
         "base": [
           70.20294,
-          -28.71974
+          -28.71986
         ]
       },
       "g4": {
         "west": [
           85.41547,
-          -32.27844
+          -32.27856
         ],
         "east": [
           105.1499,
-          -32.27844
+          -32.27856
         ],
         "north": [
           95.28268,
-          -40.03714
+          -40.03726
         ],
         "south": [
           95.28268,
-          -24.51974
+          -24.51987
         ],
         "center": [
           95.28268,
-          -32.27844
+          -32.27856
         ],
         "base": [
           95.28268,
-          -28.71974
+          -28.71986
         ]
       }
     }
@@ -3417,215 +3417,215 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=1.4881pt,aboveglftskip=-3.7328pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-19.9439pt]{0pt}{31.2614pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-36.2pt]{0pt}{47.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-36.2pt]{0pt}{47.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-36.2pt]{0pt}{47.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-36.2pt]{0pt}{47.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w1.south) -- ++(0, -\\ArrowHeight) -| ([yshift=-28pt]g4.south);\n\\end{tikzbracket}",
-    "translationBaselinePt": 88.26682,
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=1.4881pt,aboveglftskip=9.5119pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-19.9439pt]{0pt}{31.2614pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-36.2pt]{0pt}{47.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-36.2pt]{0pt}{47.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-36.2pt]{0pt}{47.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-36.2pt]{0pt}{47.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w1.south) -- ++(0, -\\ArrowHeight) -| ([yshift=-28pt]g4.south);\n\\end{tikzbracket}",
+    "translationBaselinePt": 88.26693999999999,
     "native": {
       "w1": {
         "west": [
           1.82536,
-          -97.02794
+          -97.02806
         ],
         "east": [
           5.0775,
-          -97.02794
+          -97.02806
         ],
         "north": [
           3.45143,
-          -104.78664
+          -104.78676
         ],
         "south": [
           3.45143,
-          -89.26924
+          -89.26936
         ],
         "center": [
           3.45143,
-          -97.02794
+          -97.02806
         ],
         "base": [
           3.45143,
-          -93.46924
+          -93.46936
         ]
       },
       "w2": {
         "west": [
           23.20267,
-          -97.02794
+          -97.02806
         ],
         "east": [
           40.65692,
-          -97.02794
+          -97.02806
         ],
         "north": [
           31.9298,
-          -104.78664
+          -104.78676
         ],
         "south": [
           31.9298,
-          -89.26924
+          -89.26936
         ],
         "center": [
           31.9298,
-          -97.02794
+          -97.02806
         ],
         "base": [
           31.9298,
-          -93.46924
+          -93.46936
         ]
       },
       "w3": {
         "west": [
           61.99046,
-          -97.02794
+          -97.02806
         ],
         "east": [
           76.23637,
-          -97.02794
+          -97.02806
         ],
         "north": [
           69.11342,
-          -104.78664
+          -104.78676
         ],
         "south": [
           69.11342,
-          -89.26924
+          -89.26936
         ],
         "center": [
           69.11342,
-          -97.02794
+          -97.02806
         ],
         "base": [
           69.11342,
-          -93.46924
+          -93.46936
         ]
       },
       "w4": {
         "west": [
           85.41547,
-          -97.02794
+          -97.02806
         ],
         "east": [
           105.1499,
-          -97.02794
+          -97.02806
         ],
         "north": [
           95.28268,
-          -104.78664
+          -104.78676
         ],
         "south": [
           95.28268,
-          -89.26924
+          -89.26936
         ],
         "center": [
           95.28268,
-          -97.02794
+          -97.02806
         ],
         "base": [
           95.28268,
-          -93.46924
+          -93.46936
         ]
       },
       "g1": {
         "west": [
           1.82536,
-          -64.27844
+          -64.27856
         ],
         "east": [
           16.20268,
-          -64.27844
+          -64.27856
         ],
         "north": [
           9.01402,
-          -72.03714
+          -72.03726
         ],
         "south": [
           9.01402,
-          -56.51974
+          -56.51987
         ],
         "center": [
           9.01402,
-          -64.27844
+          -64.27856
         ],
         "base": [
           9.01402,
-          -60.71974
+          -60.71986
         ]
       },
       "g2": {
         "west": [
           23.20267,
-          -64.27844
+          -64.27856
         ],
         "east": [
           54.99042,
-          -64.27844
+          -64.27856
         ],
         "north": [
           39.09654,
-          -72.03714
+          -72.03726
         ],
         "south": [
           39.09654,
-          -56.51974
+          -56.51987
         ],
         "center": [
           39.09654,
-          -64.27844
+          -64.27856
         ],
         "base": [
           39.09654,
-          -60.71974
+          -60.71986
         ]
       },
       "g3": {
         "west": [
           61.99046,
-          -64.27844
+          -64.27856
         ],
         "east": [
           78.41542,
-          -64.27844
+          -64.27856
         ],
         "north": [
           70.20294,
-          -72.03714
+          -72.03726
         ],
         "south": [
           70.20294,
-          -56.51974
+          -56.51987
         ],
         "center": [
           70.20294,
-          -64.27844
+          -64.27856
         ],
         "base": [
           70.20294,
-          -60.71974
+          -60.71986
         ]
       },
       "g4": {
         "west": [
           85.41547,
-          -64.27844
+          -64.27856
         ],
         "east": [
           105.1499,
-          -64.27844
+          -64.27856
         ],
         "north": [
           95.28268,
-          -72.03714
+          -72.03726
         ],
         "south": [
           95.28268,
-          -56.51974
+          -56.51987
         ],
         "center": [
           95.28268,
-          -64.27844
+          -64.27856
         ],
         "base": [
           95.28268,
-          -60.71974
+          -60.71986
         ]
       }
     }
@@ -3805,215 +3805,215 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=3.0024pt,aboveglftskip=-3.7328pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{31.2614pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (g1.north) -- ++(0, \\ArrowHeight) -| (g4.north)\n        node [arrow-label-below] {agreement};\n\\end{tikzbracket}",
-    "translationBaselinePt": 57.78112,
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=3.0024pt,aboveglftskip=9.5119pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{31.2614pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (g1.north) -- ++(0, \\ArrowHeight) -| (g4.north)\n        node [arrow-label-below] {agreement};\n\\end{tikzbracket}",
+    "translationBaselinePt": 57.78124,
     "native": {
       "w1": {
         "west": [
           1.82536,
-          -66.54224
+          -66.54236
         ],
         "east": [
           5.0775,
-          -66.54224
+          -66.54236
         ],
         "north": [
           3.45143,
-          -74.30093
+          -74.30106
         ],
         "south": [
           3.45143,
-          -58.78354
+          -58.78366
         ],
         "center": [
           3.45143,
-          -66.54224
+          -66.54236
         ],
         "base": [
           3.45143,
-          -62.98354
+          -62.98366
         ]
       },
       "w2": {
         "west": [
           23.20267,
-          -66.54224
+          -66.54236
         ],
         "east": [
           40.65692,
-          -66.54224
+          -66.54236
         ],
         "north": [
           31.9298,
-          -74.30093
+          -74.30106
         ],
         "south": [
           31.9298,
-          -58.78354
+          -58.78366
         ],
         "center": [
           31.9298,
-          -66.54224
+          -66.54236
         ],
         "base": [
           31.9298,
-          -62.98354
+          -62.98366
         ]
       },
       "w3": {
         "west": [
           61.99046,
-          -66.54224
+          -66.54236
         ],
         "east": [
           76.23637,
-          -66.54224
+          -66.54236
         ],
         "north": [
           69.11342,
-          -74.30093
+          -74.30106
         ],
         "south": [
           69.11342,
-          -58.78354
+          -58.78366
         ],
         "center": [
           69.11342,
-          -66.54224
+          -66.54236
         ],
         "base": [
           69.11342,
-          -62.98354
+          -62.98366
         ]
       },
       "w4": {
         "west": [
           85.41547,
-          -66.54224
+          -66.54236
         ],
         "east": [
           105.1499,
-          -66.54224
+          -66.54236
         ],
         "north": [
           95.28268,
-          -74.30093
+          -74.30106
         ],
         "south": [
           95.28268,
-          -58.78354
+          -58.78366
         ],
         "center": [
           95.28268,
-          -66.54224
+          -66.54236
         ],
         "base": [
           95.28268,
-          -62.98354
+          -62.98366
         ]
       },
       "g1": {
         "west": [
           1.82536,
-          -32.27844
+          -32.27856
         ],
         "east": [
           16.20268,
-          -32.27844
+          -32.27856
         ],
         "north": [
           9.01402,
-          -40.03714
+          -40.03726
         ],
         "south": [
           9.01402,
-          -24.51974
+          -24.51987
         ],
         "center": [
           9.01402,
-          -32.27844
+          -32.27856
         ],
         "base": [
           9.01402,
-          -28.71974
+          -28.71986
         ]
       },
       "g2": {
         "west": [
           23.20267,
-          -32.27844
+          -32.27856
         ],
         "east": [
           54.99042,
-          -32.27844
+          -32.27856
         ],
         "north": [
           39.09654,
-          -40.03714
+          -40.03726
         ],
         "south": [
           39.09654,
-          -24.51974
+          -24.51987
         ],
         "center": [
           39.09654,
-          -32.27844
+          -32.27856
         ],
         "base": [
           39.09654,
-          -28.71974
+          -28.71986
         ]
       },
       "g3": {
         "west": [
           61.99046,
-          -32.27844
+          -32.27856
         ],
         "east": [
           78.41542,
-          -32.27844
+          -32.27856
         ],
         "north": [
           70.20294,
-          -40.03714
+          -40.03726
         ],
         "south": [
           70.20294,
-          -24.51974
+          -24.51987
         ],
         "center": [
           70.20294,
-          -32.27844
+          -32.27856
         ],
         "base": [
           70.20294,
-          -28.71974
+          -28.71986
         ]
       },
       "g4": {
         "west": [
           85.41547,
-          -32.27844
+          -32.27856
         ],
         "east": [
           105.1499,
-          -32.27844
+          -32.27856
         ],
         "north": [
           95.28268,
-          -40.03714
+          -40.03726
         ],
         "south": [
           95.28268,
-          -24.51974
+          -24.51987
         ],
         "center": [
           95.28268,
-          -32.27844
+          -32.27856
         ],
         "base": [
           95.28268,
-          -28.71974
+          -28.71986
         ]
       }
     }
@@ -4193,215 +4193,215 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=-3.7328pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{31.2614pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w1.north) -- ++(0, \\ArrowHeight) -| (w4.north)\n        node [arrow-label-below] {movement};\n\\end{tikzbracket}",
-    "translationBaselinePt": 37.525319999999994,
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=9.5119pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{31.2614pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w1.north) -- ++(0, \\ArrowHeight) -| (w4.north)\n        node [arrow-label-below] {movement};\n\\end{tikzbracket}",
+    "translationBaselinePt": 37.52544,
     "native": {
       "w1": {
         "west": [
           1.82536,
-          -46.28644
+          -46.28656
         ],
         "east": [
           5.0775,
-          -46.28644
+          -46.28656
         ],
         "north": [
           3.45143,
-          -54.04514
+          -54.04526
         ],
         "south": [
           3.45143,
-          -38.52774
+          -38.52786
         ],
         "center": [
           3.45143,
-          -46.28644
+          -46.28656
         ],
         "base": [
           3.45143,
-          -42.72774
+          -42.72786
         ]
       },
       "w2": {
         "west": [
           23.20267,
-          -46.28644
+          -46.28656
         ],
         "east": [
           40.65692,
-          -46.28644
+          -46.28656
         ],
         "north": [
           31.9298,
-          -54.04514
+          -54.04526
         ],
         "south": [
           31.9298,
-          -38.52774
+          -38.52786
         ],
         "center": [
           31.9298,
-          -46.28644
+          -46.28656
         ],
         "base": [
           31.9298,
-          -42.72774
+          -42.72786
         ]
       },
       "w3": {
         "west": [
           61.99046,
-          -46.28644
+          -46.28656
         ],
         "east": [
           76.23637,
-          -46.28644
+          -46.28656
         ],
         "north": [
           69.11342,
-          -54.04514
+          -54.04526
         ],
         "south": [
           69.11342,
-          -38.52774
+          -38.52786
         ],
         "center": [
           69.11342,
-          -46.28644
+          -46.28656
         ],
         "base": [
           69.11342,
-          -42.72774
+          -42.72786
         ]
       },
       "w4": {
         "west": [
           85.41547,
-          -46.28644
+          -46.28656
         ],
         "east": [
           105.1499,
-          -46.28644
+          -46.28656
         ],
         "north": [
           95.28268,
-          -54.04514
+          -54.04526
         ],
         "south": [
           95.28268,
-          -38.52774
+          -38.52786
         ],
         "center": [
           95.28268,
-          -46.28644
+          -46.28656
         ],
         "base": [
           95.28268,
-          -42.72774
+          -42.72786
         ]
       },
       "g1": {
         "west": [
           1.82536,
-          -32.27844
+          -32.27856
         ],
         "east": [
           16.20268,
-          -32.27844
+          -32.27856
         ],
         "north": [
           9.01402,
-          -40.03714
+          -40.03726
         ],
         "south": [
           9.01402,
-          -24.51974
+          -24.51987
         ],
         "center": [
           9.01402,
-          -32.27844
+          -32.27856
         ],
         "base": [
           9.01402,
-          -28.71974
+          -28.71986
         ]
       },
       "g2": {
         "west": [
           23.20267,
-          -32.27844
+          -32.27856
         ],
         "east": [
           54.99042,
-          -32.27844
+          -32.27856
         ],
         "north": [
           39.09654,
-          -40.03714
+          -40.03726
         ],
         "south": [
           39.09654,
-          -24.51974
+          -24.51987
         ],
         "center": [
           39.09654,
-          -32.27844
+          -32.27856
         ],
         "base": [
           39.09654,
-          -28.71974
+          -28.71986
         ]
       },
       "g3": {
         "west": [
           61.99046,
-          -32.27844
+          -32.27856
         ],
         "east": [
           78.41542,
-          -32.27844
+          -32.27856
         ],
         "north": [
           70.20294,
-          -40.03714
+          -40.03726
         ],
         "south": [
           70.20294,
-          -24.51974
+          -24.51987
         ],
         "center": [
           70.20294,
-          -32.27844
+          -32.27856
         ],
         "base": [
           70.20294,
-          -28.71974
+          -28.71986
         ]
       },
       "g4": {
         "west": [
           85.41547,
-          -32.27844
+          -32.27856
         ],
         "east": [
           105.1499,
-          -32.27844
+          -32.27856
         ],
         "north": [
           95.28268,
-          -40.03714
+          -40.03726
         ],
         "south": [
           95.28268,
-          -24.51974
+          -24.51987
         ],
         "center": [
           95.28268,
-          -32.27844
+          -32.27856
         ],
         "base": [
           95.28268,
-          -28.71974
+          -28.71986
         ]
       }
     }
@@ -4581,215 +4581,215 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=-3.7328pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-80.9016pt]{0pt}{92.2191pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-80.9016pt]{0pt}{92.2191pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-80.9016pt]{0pt}{92.2191pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-80.9016pt]{0pt}{92.2191pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (g1.south) to[out=-90, in=-90, looseness=1.5]\n        node [pos=0.5, font=\\itshape\\small, below] {agreement} (g4.south);\n\\end{tikzbracket}",
-    "translationBaselinePt": 114.22691999999999,
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=9.5119pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-80.9016pt]{0pt}{92.2191pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-80.9016pt]{0pt}{92.2191pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-80.9016pt]{0pt}{92.2191pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-80.9016pt]{0pt}{92.2191pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (g1.south) to[out=-90, in=-90, looseness=1.5]\n        node [pos=0.5, font=\\itshape\\small, below] {agreement} (g4.south);\n\\end{tikzbracket}",
+    "translationBaselinePt": 114.22704,
     "native": {
       "w1": {
         "west": [
           1.82536,
-          -122.98804
+          -122.98816
         ],
         "east": [
           5.0775,
-          -122.98804
+          -122.98816
         ],
         "north": [
           3.45143,
-          -130.74673
+          -130.74686
         ],
         "south": [
           3.45143,
-          -115.22934
+          -115.22946
         ],
         "center": [
           3.45143,
-          -122.98804
+          -122.98816
         ],
         "base": [
           3.45143,
-          -119.42934
+          -119.42946
         ]
       },
       "w2": {
         "west": [
           23.20267,
-          -122.98804
+          -122.98816
         ],
         "east": [
           40.65692,
-          -122.98804
+          -122.98816
         ],
         "north": [
           31.9298,
-          -130.74673
+          -130.74686
         ],
         "south": [
           31.9298,
-          -115.22934
+          -115.22946
         ],
         "center": [
           31.9298,
-          -122.98804
+          -122.98816
         ],
         "base": [
           31.9298,
-          -119.42934
+          -119.42946
         ]
       },
       "w3": {
         "west": [
           61.99046,
-          -122.98804
+          -122.98816
         ],
         "east": [
           76.23637,
-          -122.98804
+          -122.98816
         ],
         "north": [
           69.11342,
-          -130.74673
+          -130.74686
         ],
         "south": [
           69.11342,
-          -115.22934
+          -115.22946
         ],
         "center": [
           69.11342,
-          -122.98804
+          -122.98816
         ],
         "base": [
           69.11342,
-          -119.42934
+          -119.42946
         ]
       },
       "w4": {
         "west": [
           85.41547,
-          -122.98804
+          -122.98816
         ],
         "east": [
           105.1499,
-          -122.98804
+          -122.98816
         ],
         "north": [
           95.28268,
-          -130.74673
+          -130.74686
         ],
         "south": [
           95.28268,
-          -115.22934
+          -115.22946
         ],
         "center": [
           95.28268,
-          -122.98804
+          -122.98816
         ],
         "base": [
           95.28268,
-          -119.42934
+          -119.42946
         ]
       },
       "g1": {
         "west": [
           1.82536,
-          -108.98004
+          -108.98016
         ],
         "east": [
           16.20268,
-          -108.98004
+          -108.98016
         ],
         "north": [
           9.01402,
-          -116.73874
+          -116.73886
         ],
         "south": [
           9.01402,
-          -101.22134
+          -101.22147
         ],
         "center": [
           9.01402,
-          -108.98004
+          -108.98016
         ],
         "base": [
           9.01402,
-          -105.42134
+          -105.42146
         ]
       },
       "g2": {
         "west": [
           23.20267,
-          -108.98004
+          -108.98016
         ],
         "east": [
           54.99042,
-          -108.98004
+          -108.98016
         ],
         "north": [
           39.09654,
-          -116.73874
+          -116.73886
         ],
         "south": [
           39.09654,
-          -101.22134
+          -101.22147
         ],
         "center": [
           39.09654,
-          -108.98004
+          -108.98016
         ],
         "base": [
           39.09654,
-          -105.42134
+          -105.42146
         ]
       },
       "g3": {
         "west": [
           61.99046,
-          -108.98004
+          -108.98016
         ],
         "east": [
           78.41542,
-          -108.98004
+          -108.98016
         ],
         "north": [
           70.20294,
-          -116.73874
+          -116.73886
         ],
         "south": [
           70.20294,
-          -101.22134
+          -101.22147
         ],
         "center": [
           70.20294,
-          -108.98004
+          -108.98016
         ],
         "base": [
           70.20294,
-          -105.42134
+          -105.42146
         ]
       },
       "g4": {
         "west": [
           85.41547,
-          -108.98004
+          -108.98016
         ],
         "east": [
           105.1499,
-          -108.98004
+          -108.98016
         ],
         "north": [
           95.28268,
-          -116.73874
+          -116.73886
         ],
         "south": [
           95.28268,
-          -101.22134
+          -101.22147
         ],
         "center": [
           95.28268,
-          -108.98004
+          -108.98016
         ],
         "base": [
           95.28268,
-          -105.42134
+          -105.42146
         ]
       }
     }
@@ -4937,8 +4937,8 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=4.4905pt,aboveglftskip=-9.7328pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl",
-    "translationBaselinePt": 37.52531,
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=4.4905pt,aboveglftskip=3.5119pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl",
+    "translationBaselinePt": 37.52544,
     "native": {
       "w1": {
         "west": [
@@ -5325,215 +5325,215 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=1.4881pt,aboveglftskip=-11.7328pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-19.9439pt]{0pt}{31.2614pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w1.south) -- ++(0, -\\ArrowHeight) -| (w4.south)\n        node [arrow-label] {movement};\n\\end{tikzbracket}",
-    "translationBaselinePt": 48.266819999999996,
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=1.4881pt,aboveglftskip=1.5119pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-19.9439pt]{0pt}{31.2614pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w1.south) -- ++(0, -\\ArrowHeight) -| (w4.south)\n        node [arrow-label] {movement};\n\\end{tikzbracket}",
+    "translationBaselinePt": 48.266940000000005,
     "native": {
       "w1": {
         "west": [
           1.82536,
-          -57.02794
+          -57.02806
         ],
         "east": [
           5.0775,
-          -57.02794
+          -57.02806
         ],
         "north": [
           3.45143,
-          -64.78664
+          -64.78676
         ],
         "south": [
           3.45143,
-          -49.26924
+          -49.26936
         ],
         "center": [
           3.45143,
-          -57.02794
+          -57.02806
         ],
         "base": [
           3.45143,
-          -53.46924
+          -53.46936
         ]
       },
       "w2": {
         "west": [
           23.20267,
-          -57.02794
+          -57.02806
         ],
         "east": [
           40.65692,
-          -57.02794
+          -57.02806
         ],
         "north": [
           31.9298,
-          -64.78664
+          -64.78676
         ],
         "south": [
           31.9298,
-          -49.26924
+          -49.26936
         ],
         "center": [
           31.9298,
-          -57.02794
+          -57.02806
         ],
         "base": [
           31.9298,
-          -53.46924
+          -53.46936
         ]
       },
       "w3": {
         "west": [
           61.99046,
-          -57.02794
+          -57.02806
         ],
         "east": [
           76.23637,
-          -57.02794
+          -57.02806
         ],
         "north": [
           69.11342,
-          -64.78664
+          -64.78676
         ],
         "south": [
           69.11342,
-          -49.26924
+          -49.26936
         ],
         "center": [
           69.11342,
-          -57.02794
+          -57.02806
         ],
         "base": [
           69.11342,
-          -53.46924
+          -53.46936
         ]
       },
       "w4": {
         "west": [
           85.41547,
-          -57.02794
+          -57.02806
         ],
         "east": [
           105.1499,
-          -57.02794
+          -57.02806
         ],
         "north": [
           95.28268,
-          -64.78664
+          -64.78676
         ],
         "south": [
           95.28268,
-          -49.26924
+          -49.26936
         ],
         "center": [
           95.28268,
-          -57.02794
+          -57.02806
         ],
         "base": [
           95.28268,
-          -53.46924
+          -53.46936
         ]
       },
       "g1": {
         "west": [
           1.82536,
-          -24.27844
+          -24.27856
         ],
         "east": [
           16.20268,
-          -24.27844
+          -24.27856
         ],
         "north": [
           9.01402,
-          -32.03714
+          -32.03726
         ],
         "south": [
           9.01402,
-          -16.51974
+          -16.51987
         ],
         "center": [
           9.01402,
-          -24.27844
+          -24.27856
         ],
         "base": [
           9.01402,
-          -20.71974
+          -20.71986
         ]
       },
       "g2": {
         "west": [
           23.20267,
-          -24.27844
+          -24.27856
         ],
         "east": [
           54.99042,
-          -24.27844
+          -24.27856
         ],
         "north": [
           39.09654,
-          -32.03714
+          -32.03726
         ],
         "south": [
           39.09654,
-          -16.51974
+          -16.51987
         ],
         "center": [
           39.09654,
-          -24.27844
+          -24.27856
         ],
         "base": [
           39.09654,
-          -20.71974
+          -20.71986
         ]
       },
       "g3": {
         "west": [
           61.99046,
-          -24.27844
+          -24.27856
         ],
         "east": [
           78.41542,
-          -24.27844
+          -24.27856
         ],
         "north": [
           70.20294,
-          -32.03714
+          -32.03726
         ],
         "south": [
           70.20294,
-          -16.51974
+          -16.51987
         ],
         "center": [
           70.20294,
-          -24.27844
+          -24.27856
         ],
         "base": [
           70.20294,
-          -20.71974
+          -20.71986
         ]
       },
       "g4": {
         "west": [
           85.41547,
-          -24.27844
+          -24.27856
         ],
         "east": [
           105.1499,
-          -24.27844
+          -24.27856
         ],
         "north": [
           95.28268,
-          -32.03714
+          -32.03726
         ],
         "south": [
           95.28268,
-          -16.51974
+          -16.51987
         ],
         "center": [
           95.28268,
-          -24.27844
+          -24.27856
         ],
         "base": [
           95.28268,
-          -20.71974
+          -20.71986
         ]
       }
     }
@@ -5713,215 +5713,959 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=6.4881pt,aboveglftskip=-8.7328pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-19.9439pt]{0pt}{31.2614pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w1.south) -- ++(0, -\\ArrowHeight) -| (w4.south)\n        node [arrow-label] {movement};\n\\end{tikzbracket}",
-    "translationBaselinePt": 56.266819999999996,
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=6.4881pt,aboveglftskip=4.5119pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-19.9439pt]{0pt}{31.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-19.9439pt]{0pt}{31.2614pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (w1.south) -- ++(0, -\\ArrowHeight) -| (w4.south)\n        node [arrow-label] {movement};\n\\end{tikzbracket}",
+    "translationBaselinePt": 56.266940000000005,
     "native": {
       "w1": {
         "west": [
           1.82536,
-          -65.02794
+          -65.02806
         ],
         "east": [
           5.0775,
-          -65.02794
+          -65.02806
         ],
         "north": [
           3.45143,
-          -72.78664
+          -72.78676
         ],
         "south": [
           3.45143,
-          -57.26924
+          -57.26936
         ],
         "center": [
           3.45143,
-          -65.02794
+          -65.02806
         ],
         "base": [
           3.45143,
-          -61.46924
+          -61.46936
         ]
       },
       "w2": {
         "west": [
           23.20267,
-          -65.02794
+          -65.02806
         ],
         "east": [
           40.65692,
-          -65.02794
+          -65.02806
         ],
         "north": [
           31.9298,
-          -72.78664
+          -72.78676
         ],
         "south": [
           31.9298,
-          -57.26924
+          -57.26936
         ],
         "center": [
           31.9298,
-          -65.02794
+          -65.02806
         ],
         "base": [
           31.9298,
-          -61.46924
+          -61.46936
         ]
       },
       "w3": {
         "west": [
           61.99046,
-          -65.02794
+          -65.02806
         ],
         "east": [
           76.23637,
-          -65.02794
+          -65.02806
         ],
         "north": [
           69.11342,
-          -72.78664
+          -72.78676
         ],
         "south": [
           69.11342,
-          -57.26924
+          -57.26936
         ],
         "center": [
           69.11342,
-          -65.02794
+          -65.02806
         ],
         "base": [
           69.11342,
-          -61.46924
+          -61.46936
         ]
       },
       "w4": {
         "west": [
           85.41547,
-          -65.02794
+          -65.02806
         ],
         "east": [
           105.1499,
-          -65.02794
+          -65.02806
         ],
         "north": [
           95.28268,
-          -72.78664
+          -72.78676
         ],
         "south": [
           95.28268,
-          -57.26924
+          -57.26936
         ],
         "center": [
           95.28268,
-          -65.02794
+          -65.02806
         ],
         "base": [
           95.28268,
-          -61.46924
+          -61.46936
         ]
       },
       "g1": {
         "west": [
           1.82536,
-          -27.27844
+          -27.27856
         ],
         "east": [
           16.20268,
-          -27.27844
+          -27.27856
         ],
         "north": [
           9.01402,
-          -35.03714
+          -35.03726
         ],
         "south": [
           9.01402,
-          -19.51974
+          -19.51987
         ],
         "center": [
           9.01402,
-          -27.27844
+          -27.27856
         ],
         "base": [
           9.01402,
-          -23.71974
+          -23.71986
         ]
       },
       "g2": {
         "west": [
           23.20267,
-          -27.27844
+          -27.27856
         ],
         "east": [
           54.99042,
-          -27.27844
+          -27.27856
         ],
         "north": [
           39.09654,
-          -35.03714
+          -35.03726
         ],
         "south": [
           39.09654,
-          -19.51974
+          -19.51987
         ],
         "center": [
           39.09654,
-          -27.27844
+          -27.27856
         ],
         "base": [
           39.09654,
-          -23.71974
+          -23.71986
         ]
       },
       "g3": {
         "west": [
           61.99046,
-          -27.27844
+          -27.27856
         ],
         "east": [
           78.41542,
-          -27.27844
+          -27.27856
         ],
         "north": [
           70.20294,
-          -35.03714
+          -35.03726
         ],
         "south": [
           70.20294,
-          -19.51974
+          -19.51987
         ],
         "center": [
           70.20294,
-          -27.27844
+          -27.27856
         ],
         "base": [
           70.20294,
-          -23.71974
+          -23.71986
         ]
       },
       "g4": {
         "west": [
           85.41547,
-          -27.27844
+          -27.27856
         ],
         "east": [
           105.1499,
-          -27.27844
+          -27.27856
         ],
         "north": [
           95.28268,
-          -35.03714
+          -35.03726
         ],
         "south": [
           95.28268,
-          -19.51974
+          -19.51987
         ],
         "center": [
           95.28268,
-          -27.27844
+          -27.27856
         ],
         "base": [
           95.28268,
-          -23.71974
+          -23.71986
+        ]
+      }
+    }
+  },
+  {
+    "name": "spacing-zero-below-gloss",
+    "state": {
+      "version": 1,
+      "columns": [
+        {
+          "id": "col_mxh4i332_142",
+          "word": {
+            "kind": "token",
+            "name": "",
+            "text": "I",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_143"
+          },
+          "gloss": {
+            "kind": "token",
+            "name": "",
+            "text": "\\textsc{1sg}",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_144"
+          },
+          "skipGloss": false
+        },
+        {
+          "id": "col_mxh4i332_145",
+          "word": {
+            "kind": "token",
+            "name": "",
+            "text": "saw",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_146"
+          },
+          "gloss": {
+            "kind": "token",
+            "name": "",
+            "text": "see.\\textsc{pst}",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_147"
+          },
+          "skipGloss": false
+        },
+        {
+          "id": "col_mxh4i332_148",
+          "word": {
+            "kind": "token",
+            "name": "",
+            "text": "the",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_149"
+          },
+          "gloss": {
+            "kind": "token",
+            "name": "",
+            "text": "\\textsc{def}",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_150"
+          },
+          "skipGloss": false
+        },
+        {
+          "id": "col_mxh4i332_151",
+          "word": {
+            "kind": "token",
+            "name": "",
+            "text": "dog$_i$",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_152"
+          },
+          "gloss": {
+            "kind": "token",
+            "name": "",
+            "text": "dog$_i$",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_153"
+          },
+          "skipGloss": false
+        }
+      ],
+      "connectors": [
+        {
+          "id": "c_mxh4i332_154",
+          "fromId": "tok_mxh4i332_144",
+          "toId": "tok_mxh4i332_153",
+          "stylePreset": "mvt",
+          "routing": "right-angle",
+          "raMode": "u-below",
+          "direction": "below",
+          "useArrowHeight": true,
+          "dropDepth": 2.5,
+          "dropUnit": "ex",
+          "roundedCorners": true,
+          "outAngle": -90,
+          "inAngle": -90,
+          "looseness": 1,
+          "fromAnchor": "south",
+          "toAnchor": "south",
+          "fromYShift": 0,
+          "toYShift": 0,
+          "fromXShift": 0,
+          "toXShift": 0,
+          "arrowHead": "->",
+          "linePattern": "solid",
+          "thickness": "semithick",
+          "color": "",
+          "blocked": false,
+          "label": "agreement",
+          "labelPos": "below",
+          "labelItalic": true,
+          "labelFraction": 0.25
+        }
+      ],
+      "translation": "I saw the dog.",
+      "preamble": "",
+      "columnGap": 7,
+      "wordGlossGap": 0,
+      "translationGap": 0,
+      "annotations": [],
+      "callouts": []
+    },
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=1.5119pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-27.9439pt]{0pt}{39.2614pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{dog$_i$}\\rule[-27.9439pt]{0pt}{39.2614pt}}} //\n\\glft I saw the dog. //\n\\endgl\n\\begin{tikzbracket}\n    \\draw [mvt] (g1.south) -- ++(0, -\\ArrowHeight) -| (g4.south)\n        node [pos=0.25, font=\\itshape\\small, below] {agreement};\n\\end{tikzbracket}",
+    "translationBaselinePt": 53.26934,
+    "native": {
+      "w1": {
+        "west": [
+          1.82536,
+          -62.03046
+        ],
+        "east": [
+          5.0775,
+          -62.03046
+        ],
+        "north": [
+          3.45143,
+          -69.78915
+        ],
+        "south": [
+          3.45143,
+          -54.27176
+        ],
+        "center": [
+          3.45143,
+          -62.03046
+        ],
+        "base": [
+          3.45143,
+          -58.47176
+        ]
+      },
+      "w2": {
+        "west": [
+          23.20267,
+          -62.03046
+        ],
+        "east": [
+          40.65692,
+          -62.03046
+        ],
+        "north": [
+          31.9298,
+          -69.78915
+        ],
+        "south": [
+          31.9298,
+          -54.27176
+        ],
+        "center": [
+          31.9298,
+          -62.03046
+        ],
+        "base": [
+          31.9298,
+          -58.47176
+        ]
+      },
+      "w3": {
+        "west": [
+          61.99046,
+          -62.03046
+        ],
+        "east": [
+          76.23637,
+          -62.03046
+        ],
+        "north": [
+          69.11342,
+          -69.78915
+        ],
+        "south": [
+          69.11342,
+          -54.27176
+        ],
+        "center": [
+          69.11342,
+          -62.03046
+        ],
+        "base": [
+          69.11342,
+          -58.47176
+        ]
+      },
+      "w4": {
+        "west": [
+          85.41547,
+          -62.03046
+        ],
+        "east": [
+          105.1499,
+          -62.03046
+        ],
+        "north": [
+          95.28268,
+          -69.78915
+        ],
+        "south": [
+          95.28268,
+          -54.27176
+        ],
+        "center": [
+          95.28268,
+          -62.03046
+        ],
+        "base": [
+          95.28268,
+          -58.47176
+        ]
+      },
+      "g1": {
+        "west": [
+          1.82536,
+          -48.02246
+        ],
+        "east": [
+          16.20268,
+          -48.02246
+        ],
+        "north": [
+          9.01402,
+          -55.78116
+        ],
+        "south": [
+          9.01402,
+          -40.26376
+        ],
+        "center": [
+          9.01402,
+          -48.02246
+        ],
+        "base": [
+          9.01402,
+          -44.46376
+        ]
+      },
+      "g2": {
+        "west": [
+          23.20267,
+          -48.02246
+        ],
+        "east": [
+          54.99042,
+          -48.02246
+        ],
+        "north": [
+          39.09654,
+          -55.78116
+        ],
+        "south": [
+          39.09654,
+          -40.26376
+        ],
+        "center": [
+          39.09654,
+          -48.02246
+        ],
+        "base": [
+          39.09654,
+          -44.46376
+        ]
+      },
+      "g3": {
+        "west": [
+          61.99046,
+          -48.02246
+        ],
+        "east": [
+          78.41542,
+          -48.02246
+        ],
+        "north": [
+          70.20294,
+          -55.78116
+        ],
+        "south": [
+          70.20294,
+          -40.26376
+        ],
+        "center": [
+          70.20294,
+          -48.02246
+        ],
+        "base": [
+          70.20294,
+          -44.46376
+        ]
+      },
+      "g4": {
+        "west": [
+          85.41547,
+          -48.02246
+        ],
+        "east": [
+          105.1499,
+          -48.02246
+        ],
+        "north": [
+          95.28268,
+          -55.78116
+        ],
+        "south": [
+          95.28268,
+          -40.26376
+        ],
+        "center": [
+          95.28268,
+          -48.02246
+        ],
+        "base": [
+          95.28268,
+          -44.46376
+        ]
+      }
+    }
+  },
+  {
+    "name": "spacing-zero-tall-translation",
+    "state": {
+      "version": 1,
+      "columns": [
+        {
+          "id": "col_mxh4i332_155",
+          "word": {
+            "kind": "token",
+            "name": "",
+            "text": "I",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_156"
+          },
+          "gloss": {
+            "kind": "token",
+            "name": "",
+            "text": "\\textsc{1sg}",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_157"
+          },
+          "skipGloss": false
+        },
+        {
+          "id": "col_mxh4i332_158",
+          "word": {
+            "kind": "token",
+            "name": "",
+            "text": "saw",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_159"
+          },
+          "gloss": {
+            "kind": "token",
+            "name": "",
+            "text": "see.\\textsc{pst}",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_160"
+          },
+          "skipGloss": false
+        },
+        {
+          "id": "col_mxh4i332_161",
+          "word": {
+            "kind": "token",
+            "name": "",
+            "text": "the",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_162"
+          },
+          "gloss": {
+            "kind": "token",
+            "name": "",
+            "text": "\\textsc{def}",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_163"
+          },
+          "skipGloss": false
+        },
+        {
+          "id": "col_mxh4i332_164",
+          "word": {
+            "kind": "token",
+            "name": "",
+            "text": "dog$_i$",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_165"
+          },
+          "gloss": {
+            "kind": "token",
+            "name": "",
+            "text": "gyp$_j$",
+            "bold": false,
+            "italic": false,
+            "smallCaps": false,
+            "subscript": false,
+            "strike": false,
+            "unpronounced": false,
+            "color": "",
+            "index": "",
+            "id": "tok_mxh4i332_166"
+          },
+          "skipGloss": false
+        }
+      ],
+      "connectors": [],
+      "translation": "$\\Phi_i^{2}$ saw the dog.",
+      "preamble": "",
+      "columnGap": 7,
+      "wordGlossGap": 0,
+      "translationGap": 0,
+      "annotations": [],
+      "callouts": []
+    },
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=1.5119pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[21.0293pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[21.0293pt][l]{\\sgnode{g4}{gyp$_j$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft $\\Phi_i^{2}$ saw the dog. //\n\\endgl",
+    "translationBaselinePt": 29.52544,
+    "native": {
+      "w1": {
+        "west": [
+          -410.64395,
+          -3.5587
+        ],
+        "east": [
+          -407.39182,
+          -3.5587
+        ],
+        "north": [
+          -409.01788,
+          -11.3174
+        ],
+        "south": [
+          -409.01788,
+          4.2
+        ],
+        "center": [
+          -409.01788,
+          -3.5587
+        ],
+        "base": [
+          -409.01788,
+          -0.0
+        ]
+      },
+      "w2": {
+        "west": [
+          -389.26665,
+          -3.5587
+        ],
+        "east": [
+          -371.8124,
+          -3.5587
+        ],
+        "north": [
+          -380.53952,
+          -11.3174
+        ],
+        "south": [
+          -380.53952,
+          4.2
+        ],
+        "center": [
+          -380.53952,
+          -3.5587
+        ],
+        "base": [
+          -380.53952,
+          -0.0
+        ]
+      },
+      "w3": {
+        "west": [
+          -350.47885,
+          -3.5587
+        ],
+        "east": [
+          -336.23294,
+          -3.5587
+        ],
+        "north": [
+          -343.3559,
+          -11.3174
+        ],
+        "south": [
+          -343.3559,
+          4.2
+        ],
+        "center": [
+          -343.3559,
+          -3.5587
+        ],
+        "base": [
+          -343.3559,
+          -0.0
+        ]
+      },
+      "w4": {
+        "west": [
+          -327.05385,
+          -3.5587
+        ],
+        "east": [
+          -307.31941,
+          -3.5587
+        ],
+        "north": [
+          -317.18663,
+          -11.3174
+        ],
+        "south": [
+          -317.18663,
+          4.2
+        ],
+        "center": [
+          -317.18663,
+          -3.5587
+        ],
+        "base": [
+          -317.18663,
+          -0.0
+        ]
+      },
+      "g1": {
+        "west": [
+          -410.64395,
+          10.4493
+        ],
+        "east": [
+          -396.26663,
+          10.4493
+        ],
+        "north": [
+          -403.45529,
+          2.6906
+        ],
+        "south": [
+          -403.45529,
+          18.208
+        ],
+        "center": [
+          -403.45529,
+          10.4493
+        ],
+        "base": [
+          -403.45529,
+          14.008
+        ]
+      },
+      "g2": {
+        "west": [
+          -389.26665,
+          10.4493
+        ],
+        "east": [
+          -357.4789,
+          10.4493
+        ],
+        "north": [
+          -373.37277,
+          2.6906
+        ],
+        "south": [
+          -373.37277,
+          18.208
+        ],
+        "center": [
+          -373.37277,
+          10.4493
+        ],
+        "base": [
+          -373.37277,
+          14.008
+        ]
+      },
+      "g3": {
+        "west": [
+          -350.47885,
+          10.4493
+        ],
+        "east": [
+          -334.0539,
+          10.4493
+        ],
+        "north": [
+          -342.26637,
+          2.6906
+        ],
+        "south": [
+          -342.26637,
+          18.208
+        ],
+        "center": [
+          -342.26637,
+          10.4493
+        ],
+        "base": [
+          -342.26637,
+          14.008
+        ]
+      },
+      "g4": {
+        "west": [
+          -327.05385,
+          10.4493
+        ],
+        "east": [
+          -306.02458,
+          10.4493
+        ],
+        "north": [
+          -316.53922,
+          2.6906
+        ],
+        "south": [
+          -316.53922,
+          18.208
+        ],
+        "center": [
+          -316.53922,
+          10.4493
+        ],
+        "base": [
+          -316.53922,
+          14.008
         ]
       }
     }
@@ -6069,8 +6813,8 @@
       "annotations": [],
       "callouts": []
     },
-    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=-3.7328pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{$\\Phi_i^{2}$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft $\\Phi_i^{2}$ saw the dog. //\n\\endgl",
-    "translationBaselinePt": 37.52531,
+    "latex": "\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}\n\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=-1.5095pt,aboveglftskip=9.5119pt]\n\\gla {\\makebox[14.3773pt][l]{\\sgnode{w1}{I}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{w2}{saw}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{w3}{the}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{w4}{dog$_i$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glb {\\makebox[14.3773pt][l]{\\sgnode{g1}{\\textsc{1sg}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[31.7878pt][l]{\\sgnode{g2}{see.\\textsc{pst}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[16.425pt][l]{\\sgnode{g3}{\\textsc{def}}\\rule[-4.2pt]{0pt}{15.5175pt}}\\kern7pt} {\\makebox[19.7345pt][l]{\\sgnode{g4}{$\\Phi_i^{2}$}\\rule[-4.2pt]{0pt}{15.5175pt}}} //\n\\glft $\\Phi_i^{2}$ saw the dog. //\n\\endgl",
+    "translationBaselinePt": 37.52544,
     "native": {
       "w1": {
         "west": [

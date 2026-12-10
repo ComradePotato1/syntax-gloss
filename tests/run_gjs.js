@@ -1,5 +1,5 @@
-import {MATH_PATHS} from '../js/math-paths.js';
-import {normalizeTextAccents} from '../js/tex-text.js';
+import {MATH_PATHS} from '../js/math-paths.js?v=20261209h';
+import {normalizeTextAccents} from '../js/tex-text.js?v=20261209h';
 import Gio from 'gi://Gio';
 import {
   demoState,
@@ -10,26 +10,26 @@ import {
   duplicateColumn,
   normalizeState,
   cleanReferences, bracketLabel, setBracketLabel, matchingBracketIndex, selectedRange, wrapColumns, deleteColumns
-} from '../js/gloss-model.js';
+} from '../js/gloss-model.js?v=20261209h';
 import {
   makeConnector
-} from '../js/state.js';
+} from '../js/state.js?v=20261209h';
 import {
   parseGlossLatex,
   applyBulk,
   splitGlossItems
-} from '../js/gloss-import.js';
+} from '../js/gloss-import.js?v=20261209h';
 import {
   generateGlossLatex
-} from '../js/gloss-latex.js';
+} from '../js/gloss-latex.js?v=20261209h';
 import {
   calculateGlossLayout,
   PT_PX
-} from '../js/gloss-layout.js';
+} from '../js/gloss-layout.js?v=20261209h';
 import {
   renderExampleSvg,
   measureGlossToken, measureGlossTokenExtents
-} from '../js/renderer.js';
+} from '../js/renderer.js?v=20261209h';
 const passed = [],
   failed = [];
 const assert = (v, label) => (v ? passed : failed).push(label);
@@ -270,6 +270,12 @@ const adjustedMiddle = calculateGlossLayout(toViewState({...middle,wordGlossGap:
 assert(Math.abs(adjustedMiddle.baselines[1]-compact.baselines[1]-5)<.001, 'word/gloss control also adjusts arrow clearance');
 const customArrowCode = generateGlossLatex({...middle,wordGlossGap:5,translationGap:0});
 assert(generateGlossLatex(parseGlossLatex(customArrowCode)) === customArrowCode, 'custom gaps with an arrow and zero translation gap round-trip');
+const safeZeroCode = generateGlossLatex({...ordinary,translationGap:0});
+assert(Number(safeZeroCode.match(/aboveglftskip=([-\d.]+)pt/)[1]) >= 0, 'zero translation gap exports a nonnegative physical skip');
+assert(safeZeroCode.includes('extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip}'), 'translation spacing controls inherited paragraph and interline glue');
+const legacyZeroCode = safeZeroCode.replace('extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},','').replace(/aboveglftskip=[-\d.]+pt/,'aboveglftskip=-11.7328pt');
+const legacyZero = parseGlossLatex(legacyZeroCode);
+assert(legacyZero.translationGap===0 && !generateGlossLatex(legacyZero).includes('aboveglftskip=-11.7328pt'), 'previous zero-gap output imports and re-exports with safe spacing');
 print(JSON.stringify({
   passed,
   failed,

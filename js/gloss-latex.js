@@ -1,17 +1,17 @@
 import {
   toViewState
-} from './gloss-model.js';
+} from './gloss-model.js?v=20261209h';
 import {
   calculateGlossLayout,
   fmt
-} from './gloss-layout.js';
+} from './gloss-layout.js?v=20261209h';
 import {
   measureGlossToken, measureGlossTokenExtents
-} from './renderer.js';
+} from './renderer.js?v=20261209h';
 import {
   formatTokenContent,
   generateArrowLatex
-} from './arrow-latex.js';
+} from './arrow-latex.js?v=20261209h';
 export function generateGlossLatex(state) {
   const view = toViewState(state),
     layout = calculateGlossLayout(view, measureGlossToken, measureGlossTokenExtents);
@@ -29,7 +29,7 @@ export function generateGlossLatex(state) {
   }).join(' ');
   const lines = [
     '\\providecommand{\\sgnode}[2]{\\tikz[remember picture,baseline=0pt]{\\node[anchor=base,minimum width=0pt,minimum height=0pt,inner xsep=0pt,inner ysep=4pt,outer xsep=0pt,text height=0.65em,text depth=0pt](#1){#2};}}',
-    `\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},everyglword={\\offinterlineskip},aboveglbskip=${fmt(layout.wordGlossSkip)}pt,aboveglftskip=${fmt(layout.translationSkip)}pt]`,
+    `\\begingl[glspace=0pt,glstruts=false,glwordalign=left,everygla={},everyglb={},extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},everyglword={\\offinterlineskip},aboveglbskip=${fmt(layout.wordGlossSkip)}pt,aboveglftskip=${fmt(layout.translationSkip)}pt]`,
   ];
   if (state.preamble?.trim()) lines.push(`\\glpreamble ${state.preamble.trim()} //`);
   lines.push(`\\gla ${row(0)} //`, `\\glb ${row(1)} //`);

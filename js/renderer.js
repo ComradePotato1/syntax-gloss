@@ -1,40 +1,40 @@
 import {
   normalizeTextAccents
-} from './tex-text.js';
+} from './tex-text.js?v=20261209h';
 import {
   MATH_PATHS, MATH_BOUNDS
-} from './math-paths.js';
+} from './math-paths.js?v=20261209h';
 import {
   MATH_ITALIC_CORRECTIONS,
   SCRIPT_PARAMETERS
-} from './math-scripts.js';
+} from './math-scripts.js?v=20261209h';
 import {
   TEXT_HEIGHTS, TEXT_DEPTHS
-} from './text-heights.js';
+} from './text-heights.js?v=20261209h';
 import {
   calculateGlossLayout
-} from './gloss-layout.js';
+} from './gloss-layout.js?v=20261209h';
 import {
   colorToCss,
   collectTokens,
   findMatchingBracketId
-} from './state.js';
+} from './state.js?v=20261209h';
 import {
   TEXT_METRICS,
   MATH_METRICS
-} from './tex-metrics.js';
+} from './tex-metrics.js?v=20261209h';
 import {
   ANNOTATION_PADDING_PT,
   BOX_VERTICAL_PADDING_PT,
   BOX_CORNER_RADIUS_PT,
   highlightBoxShifts,
   subscriptBoxSpacing
-} from './annotation-geometry.js';
+} from './annotation-geometry.js?v=20261209h';
 import {
   featureLineLayout,
   subscriptLoweringPt,
   parseStackRow
-} from './feature-stack.js';
+} from './feature-stack.js?v=20261209h';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const EM_PX = 15.5; // matches SVG font-size 15.5px (ling-200b 11pt = 10.95pt)

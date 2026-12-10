@@ -28,8 +28,13 @@ def measure(svg,path,ids,work):
  return json.loads(run(['gjs','-m',str(ROOT/'tests/measure_rows_gjs.js'),str(path),str(idsfile)],work))
 def union(bounds):
  return [min(b[0] for b in bounds),min(b[1] for b in bounds),max(b[2] for b in bounds),max(b[3] for b in bounds)]
-for f in [f for f in fixtures if f['name'].startswith('spacing-')]:
- work=args.output/f['name'];work.mkdir(exist_ok=True)
+cases=[(f,'','') for f in fixtures if f['name'].startswith('spacing-')]
+for f in fixtures:
+ if f['name'] in ['spacing-minimum-gap','spacing-zero-below-gloss','spacing-zero-tall-translation']:
+  cases.extend([(f,'-no-parskip',r'\parskip=0pt'),(f,'-custom-paragraph',r'\parskip=18pt\baselineskip=24pt\lineskip=7pt\lineskiplimit=20pt\lingset{extraglskip=12pt}')])
+for f,suffix,context in cases:
+ case_name=f['name']+suffix
+ work=args.output/case_name;work.mkdir(exist_ok=True)
  shutil.copy(ROOT/'ling-200b.cls',work/'ling-200b.cls')
  (work/'fonts.map').write_text('\n'.join(p.read_text() for name in ['libertine.map','newtx.map','MnSymbol.map'] for p in args.tex_root.rglob(name)))
  code=f['latex'].replace('(#1){#2};',r"(#1){\special{dvisvgm:raw <g id='native-#1' data-x='{?x}' data-y='{?y}'>}#2\special{dvisvgm:raw </g>}};")
@@ -40,7 +45,7 @@ for f in [f for f in fixtures if f['name'].startswith('spacing-')]:
   result=r"\special{dvisvgm:raw <g id='native-arrow-"+str(arrow)+"'>}"+m[0]+r'\special{dvisvgm:raw </g>}'
   arrow+=1;return result
  code=re.sub(r'\\draw\b[\s\S]*?;',mark_arrow,code)
- (work/'example.tex').write_text(r'\documentclass{ling-200b}\pagestyle{empty}\begin{document}\ex'+'\n'+code+'\n'+r'\xe\end{document}')
+ (work/'example.tex').write_text(r'\documentclass{ling-200b}\pagestyle{empty}\begin{document}\ex'+'\n'+context+'\n'+code+'\n'+r'\xe\end{document}')
  for _ in range(2):run(['latex','-interaction=nonstopmode','-halt-on-error','example.tex'],work)
  run(['dvisvgm','--no-fonts','--fontmap=+'+str(work/'fonts.map'),'--output=native.svg','example.dvi'],work)
  native=ET.parse(work/'native.svg').getroot()
@@ -60,6 +65,9 @@ for f in [f for f in fixtures if f['name'].startswith('spacing-')]:
  # Use the same bundled font family for all SVG text, including arrow labels.
  for node in preview.iter():
   if node.get('font-family')=='var(--font-tree)':node.set('font-family','Linux Libertine O')
+  # librsvg uses font-variant for the same OpenType feature browsers select
+  # with font-feature-settings; otherwise its fallback lowercase glyphs are taller.
+  if '"smcp" 1' in node.get('style',''):node.set('font-variant','small-caps')
  names=f['cells']+['translation']+['arrow-'+str(i) for i in range(arrow)]
  # export_reference uses cells; persisted references derive those names here.
  expected=measure(native,work/'latex.svg',['native-'+n for n in names],work)
@@ -93,6 +101,6 @@ for f in [f for f in fixtures if f['name'].startswith('spacing-')]:
  viewbox=f'{crop[0]-20} {crop[1]-20} {crop[2]-crop[0]+40} {crop[3]-crop[1]+40}'
  for svg,path in [(native,work/'latex.svg'),(preview,work/'preview.svg')]:
   svg.set('viewBox',viewbox);svg.set('width','600');svg.set('height','360');ET.ElementTree(svg).write(path,encoding='unicode')
- reports.append({'name':f['name'],'tiers':tiers})
- print(f"Painted rows match TeX; both gaps clear: {f['name']}",flush=True)
+ reports.append({'name':case_name,'tiers':tiers})
+ print(f"Painted rows match TeX; both gaps clear: {case_name}",flush=True)
 (args.output/'results.json').write_text(json.dumps(reports,indent=2))
