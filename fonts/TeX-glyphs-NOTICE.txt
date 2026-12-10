@@ -1,0 +1,12 @@
+Static math glyph outlines and script parameters are generated from the reference
+ling-200b.cls font stack: Linux Libertine, newtxmath (libertine/frenchmath),
+and MnSymbol. Source outlines and their font programs are unchanged.
+
+Linux Libertine: see LICENSE.txt.
+MnSymbol: public domain; see MnSymbol-LICENSE.txt.
+newtx: LaTeX Project Public License; see newtx-README.txt and
+https://www.latex-project.org/lppl/lppl-1-3c/ .
+
+Reproduction tools are in ../tools/. The derived assets live in
+../js/math-paths.js, ../js/math-scripts.js, and ../js/text-heights.js.
+No TeX engine or font-generation tools run in the browser.

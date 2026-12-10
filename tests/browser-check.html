@@ -1,0 +1,55 @@
+<script type="module">
+const checks=[];const byId=id=>document.getElementById(id),current=()=>JSON.parse(localStorage.getItem('syntaxgloss_autosave_v1'));
+function assert(value,message){if(!value)throw Error(message);checks.push(message);}
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+const token=id=>document.querySelector(`[data-token-id="${id}"]`),press=id=>token(id).querySelector('.svg-token-bg').dispatchEvent(new MouseEvent('mousedown',{bubbles:true}));
+const change=(id,value)=>{const input=byId(id);input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));};
+const baseline=id=>Number(token(id).querySelector('.svg-text-line').getAttribute('transform').match(/translate\([^ ]+ ([^)]+)\)/)[1]);
+const x=id=>Number(token(id).querySelector('.svg-text-line').getAttribute('transform').match(/translate\(([^ ]+)/)[1]);
+try{
+ for(let i=0;i<400&&!byId('copy-btn').onclick;i++)await new Promise(r=>setTimeout(r,25));await document.fonts.ready;await tick();
+ assert(byId('copy-btn').onclick,'App initialized');let s=current();assert(s.columns.length===6,'Demo has six paired columns');assert(document.querySelectorAll('.gloss-pair').length===6,'Pair editor is visible');assert(document.querySelectorAll('.svg-token-group').length===10,'Preview contains words and only real gloss cells');
+ const translation=document.querySelector('[data-gloss-row=translation]');assert(translation&&getComputedStyle(translation.querySelector('text')).textAnchor==='start','Translation uses left-aligned text');assert(getComputedStyle(translation.querySelector('text')).dominantBaseline==='alphabetic','Translation uses the same baseline convention as the gloss');assert(!document.querySelector('.canvas-legend'),'Workspace legend is removed');assert(!byId('latex-output').textContent.split('\n').some(l=>l.trim().startsWith('%')),'Generated code has no comment');
+ const first=document.querySelectorAll('.gloss-pair')[0];assert(first.querySelector('.pair-gloss input[type=text]').disabled&&first.querySelector('input[type=checkbox]').disabled,'Bracket gloss is automatically disabled');
+ for(const c of s.columns.filter(c=>c.gloss.text&&!c.skipGloss)){assert(Math.abs(x(c.word.id)-x(c.gloss.id))<.001,'Word and gloss share the same column start');}
+ const math=s.columns[4].word.id;press(math);change('token-text','$x_i^{2}$');
+ const scripts=[...token(math).querySelectorAll('[data-script-role]')];const sub=scripts.find(t=>t.dataset.mathText==='i'),sup=scripts.find(t=>t.dataset.mathText==='2');assert(sub&&sup,'Subscript and superscript are parsed into real glyphs');assert(Number(sub.getAttribute('y'))>0&&Number(sup.getAttribute('y'))<0,'Scripts sit below and above the baseline');assert(Math.abs(Number(sup.getAttribute('x'))-Number(sub.getAttribute('x'))-.48726*15.5/10.95)<.002,'Paired scripts use the native italic-correction offset');
+ press(current().columns[1].word.id);change('token-text','A\\textsuperscript{2}');assert(token(current().columns[1].word.id).textContent.includes('A2')&&!token(current().columns[1].word.id).textContent.includes('textsuperscript'),'Text superscript renders without raw macros');
+ const skip=document.querySelectorAll('.gloss-pair')[3].querySelector('input[type=checkbox]');skip.checked=true;skip.dispatchEvent(new Event('change',{bubbles:true}));assert(current().columns[3].skipGloss&&!token(current().columns[3].gloss.id),'Skipping a gloss removes only its visible gloss cell');
+ s=current();const source=s.columns[2].word.id,target=s.columns[4].word.id,gsource=s.columns[2].gloss.id,gtarget=s.columns[4].gloss.id;const before=baseline(gsource)-baseline(source);
+ byId('mode-connect-btn').click();press(source);press(target);assert(current().connectors.length===3,'Drawing on the word line creates an arrow');document.querySelector('[data-ramode="u-below"]').click();const after=baseline(gsource)-baseline(source);assert(after>before,'Arrow below the word line expands the row gap');change('conn-drop-num',7);assert(baseline(gsource)-baseline(source)>after,'Increasing arrow height automatically increases row spacing');
+ const path=()=>document.querySelector(`[data-connector-id="${current().connectors.at(-1).id}"] .svg-connector-hit`).getAttribute('d').match(/-?\d+(?:\.\d+)?/g).map(Number);const a=path();change('conn-from-yshift',2);const b=path();assert(Math.abs(b[1]-a[1]+2*15.5/10.95)<.001,'Y shifts move the word-line endpoint in TeX points');
+ byId('mode-connect-btn').click();press(gsource);press(gtarget);assert(current().connectors.at(-1).fromId===gsource,'Drawing can start on a gloss');document.querySelector('[data-ramode="u-above"]').click();change('conn-label-input','Agree');assert(baseline(gsource)-baseline(source)>after,'Arrows above the gloss line reserve their own space between rows');
+ assert([...byId('conn-from-select').options].some(o=>o.textContent.startsWith('Word'))&&[...byId('conn-from-select').options].some(o=>o.textContent.startsWith('Gloss')),'Arrow endpoint dropdowns include both rows');
+ byId('mode-connect-btn').click();press(source);press(gtarget);assert(current().connectors.at(-1).fromId===source&&current().connectors.at(-1).toId===gtarget,'Cross-row arrows connect a word to a gloss');
+ let code=byId('latex-output').textContent;assert(code.includes('\\begingl')&&code.includes('\\gla')&&code.includes('\\glb')&&code.includes('\\endgl'),'Export is a real glossed example');
+ byId('import-btn').click();change('import-textarea','word \\tkn{a}{line}');assert(byId('import-confirm').disabled&&byId('import-error').textContent.includes('begingl'),'Import rejects lined examples');change('import-textarea','\\begin{forest}[TP]\\end{forest}');assert(byId('import-confirm').disabled,'Import rejects trees');
+ change('import-textarea',code);assert(!byId('import-confirm').disabled,'Generated gloss can be imported');const count=current().connectors.length;byId('import-confirm').click();assert(current().connectors.length===count&&current().columns.length===6,'Import preserves columns and all arrows');assert(byId('latex-output').textContent===code,'LaTeX round-trip is stable');
+ let blob;const create=URL.createObjectURL,click=HTMLAnchorElement.prototype.click;URL.createObjectURL=value=>{blob=value;return 'blob:test';};HTMLAnchorElement.prototype.click=function(){};await byId('export-svg-btn').onclick();URL.createObjectURL=create;HTMLAnchorElement.prototype.click=click;assert(blob,'SVG is downloadable');const exported=await blob.text();assert(exported.includes('data:font/otf;base64')&&exported.includes('data:font/woff2;base64'),'SVG embeds all diagram fonts');
+ const col=current().columns[2];press(col.word.id);byId('duplicate-column').click();const ids=current().columns.flatMap(c=>[c.word.id,c.gloss.id]);assert(new Set(ids).size===ids.length,'Duplicated pairs have unique selectable IDs');byId('undo-btn').click();assert(current().columns.length===6,'Undo restores paired structure');byId('zoom-fit-btn').click();await tick();
+ s=current();press(s.columns[1].word.id);
+ token(s.columns[4].word.id).querySelector('.svg-token-bg').dispatchEvent(new MouseEvent('mousedown',{bubbles:true,shiftKey:true}));
+ assert(document.querySelectorAll('.selected,.multi-selected').length===4,'Shift+Click selects a contiguous range');
+ assert(byId('token-float-bar').classList.contains('visible'),'Floating toolbar appears for a multi-selection');
+ const barRect=byId('token-float-bar').getBoundingClientRect(),canvasRect=byId('canvas-wrap').getBoundingClientRect();assert(barRect.left>=canvasRect.left&&barRect.right<=canvasRect.right,'Floating toolbar stays inside the canvas');
+ byId('wrap-brackets').click();assert(!byId('bracket-modal').classList.contains('hidden'),'Grouping opens the phrase-type dialog');
+ byId('bracket-label').value='DP';byId('bracket-form').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+ assert(current().columns.length===8&&current().columns[1].word.text==='[\\textsubscript{DP}','Group inserts a labeled bracket around all selected words');
+ assert(current().connectors.length===count,'Grouping preserves arrows');
+ assert(byId('tab-token').classList.contains('active')&&byId('token-text').closest('.right-panel'),'Selected cell is edited in the right inspector');
+ change('phrase-label','TP');assert(current().columns[1].word.text==='[\\textsubscript{TP}','Phrase label can be changed in the inspector');
+ const groupedCode=byId('latex-output').textContent;
+ byId('import-btn').click();change('import-textarea',groupedCode);assert(!byId('import-confirm').disabled,'Labeled grouped gloss exports valid importable LaTeX');byId('import-cancel').click();
+ byId('delete-column').click();assert(current().columns.length===6,'Deleting a bracket also removes its matching partner');
+ byId('undo-btn').click();assert(current().columns.length===8,'Undo restores the labeled bracket pair');
+ const now=current();press(now.columns[2].word.id);change('paired-text','new gloss');assert(current().columns[2].gloss.text==='new gloss','Paired gloss edits on the right update the model');
+ token(now.columns[3].word.id).querySelector('.svg-token-bg').dispatchEvent(new MouseEvent('mousedown',{bubbles:true,ctrlKey:true}));
+ byId('fmt-bold').click();assert(current().columns[2].word.bold&&current().columns[3].word.bold,'Formatting applies to all selected cells');
+ byId('example-svg').dispatchEvent(new MouseEvent('mousedown',{bubbles:true}));window.dispatchEvent(new MouseEvent('mouseup',{bubbles:true}));
+ assert(byId('token-inspector-body').classList.contains('hidden'),'Background click clears selection');
+ document.activeElement?.blur();byId('symbol-mode').value='new';const beforeGap=current().columns.length;[...byId('symbol-chips').children].find(b=>b.title==='\\gap').click();assert(current().columns.length===beforeGap+1,'Gap palette button inserts a paired endpoint');
+ byId('zoom-fit-btn').click();await tick();
+ await fetch('/results',{method:'POST',body:JSON.stringify({ok:true,checks})});
+}catch(e){await fetch('/results',{method:'POST',body:JSON.stringify({ok:false,error:String(e),checks})});}
+document.title='checks-complete';
+</script>

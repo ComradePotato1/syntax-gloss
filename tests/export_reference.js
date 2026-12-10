@@ -1,0 +1,6 @@
+import Gio from 'gi://Gio';
+import {generateGlossLatex} from '../js/gloss-latex.js';
+import {toViewState} from '../js/gloss-model.js';
+const file=Gio.File.new_for_uri(import.meta.url).get_parent().get_child('tex-reference.json');
+const data=JSON.parse(new TextDecoder().decode(file.load_contents(null)[1]));
+print(JSON.stringify(data.map(f=>({...f,latex:generateGlossLatex(f.state),cells:toViewState(f.state).lines.flatMap(l=>l.tokens.map(t=>t.name))}))));

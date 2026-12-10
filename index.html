@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SyntaxGloss — Gloss Arrow Builder</title>
+<link rel="stylesheet" href="styles.css?v=20261209f">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+ <div class="topbar-left">
+<div class="brand">
+<span class="brand-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M3 6h5m3 0h4m3 0h3M3 12h5m3 0h4m3 0h3M20 16v5H5v-3m-2 2 2-2 2 2"/>
+</svg>
+</span>
+<strong>SyntaxGloss</strong>
+</div>
+<select id="example-select" class="select-compact" aria-label="Example">
+<option value="">Examples…</option>
+<option value="demo">Movement &amp; agreement</option>
+<option value="blank">Blank gloss</option>
+</select>
+</div>
+ <div class="topbar-center">
+<div class="mode-switch">
+<button id="mode-select-btn" class="mode-btn active">Select / Edit</button>
+<button id="mode-connect-btn" class="mode-btn">↗ Draw Arrow</button>
+</div>
+<button id="undo-btn" class="icon-btn">↶ Undo</button>
+<button id="redo-btn" class="icon-btn">Redo ↷</button>
+</div>
+ <div class="topbar-right">
+<button id="import-btn" class="btn btn-ghost">Import LaTeX</button>
+<button id="export-svg-btn" class="btn btn-ghost">Export SVG</button>
+<button id="copy-btn" class="btn btn-primary">Copy LaTeX</button>
+<button id="help-btn" class="icon-btn" aria-label="Help">?</button>
+</div>
+</header>
+<div class="workspace">
+ <aside class="left-panel">
+  <div class="section-header">Pair Actions <span id="column-count" class="tab-badge">
+</span>
+</div>
+  <div class="action-grid">
+<button id="add-before" class="pal-btn">← + Before</button>
+<button id="add-after" class="pal-btn pal-btn-primary">+ After →</button>
+<button id="move-left" class="pal-btn">⇠ Move Left</button>
+<button id="move-right" class="pal-btn">Move Right ⇢</button>
+<button id="duplicate-column" class="pal-btn">Duplicate Pair</button>
+<button id="delete-column" class="pal-btn pal-btn-danger">Delete Pair</button>
+</div>
+  <div class="action-subrow">
+<button id="wrap-brackets" class="btn-link">Group in [XP …]</button>
+</div>
+  <details class="bulk-box">
+<summary>Paste two lines</summary>
+<label class="field">
+<span>Words (brackets are separate cells)</span>
+<textarea id="bulk-words" rows="2" placeholder="[ I saw the dog ]">
+</textarea>
+</label>
+<label class="field">
+<span>Glosses — use _ to skip a word</span>
+<textarea id="bulk-glosses" rows="2" placeholder="1SG see.PST _ dog">
+</textarea>
+</label>
+<p class="hint-text">Brackets do not consume gloss items. Use braces to keep a multiword gloss in one cell.</p>
+<button id="bulk-apply" class="btn-mini btn-mini-primary">Apply lines</button>
+<p id="bulk-error" class="error-box hidden" role="alert">
+</p>
+</details>
+<section class="palette-section"><div class="section-header">Symbols &amp; Macros
+<select id="symbol-mode" class="mini-select" aria-label="Symbol insertion"><option value="new">+ as Pair</option><option value="insert">Insert Text</option></select></div><div id="symbol-chips" class="chip-grid"></div></section>
+<p class="hint-text">Select cells on the canvas. Shift+Click selects a range; Ctrl/Cmd+Click adds to the selection. Edit on the right.</p>
+  <div class="save-tools">
+<button id="save-json" class="btn-mini">Save example</button>
+<label class="btn-mini load-json-label">Open example<input id="load-json" type="file" accept="application/json,.json" class="sr-only"/>
+</label>
+<button id="download-tex" class="btn-mini">Download .tex</button>
+</div>
+  <div class="palette-footer">
+<button id="open-syntax-arrow" class="companion-button" type="button">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 7h4M10 7h4M16 7h4"/>
+<path d="M18 10v6H6v-3.5"/>
+<path d="M3.5 14.5 6 11.5l2.5 3"/>
+</svg><span>SyntaxArrow</span>
+</button>
+<button id="open-syntax-forest" class="companion-button" type="button">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="4" r="2.2"/>
+<circle cx="6" cy="13" r="2.2"/>
+<circle cx="18" cy="13" r="2.2"/>
+<circle cx="13" cy="20" r="2"/>
+<circle cx="21" cy="20" r="2"/>
+<path d="M10.8 5.8 7.2 11.2M13.2 5.8 16.8 11.2M17 15l-2.8 3.3M19 15l1.3 3.2"/>
+</svg><span>SyntaxForest</span>
+</button>
+</div>
+ </aside>
+ <main class="center-area">
+<div id="canvas-wrap" class="canvas-wrap">
+  <div id="connect-banner" class="connect-banner hidden">
+<span id="connect-banner-text">Click a source cell on either row…</span>
+<button id="connect-cancel-btn" class="btn-mini">Cancel</button>
+</div>
+  <div class="canvas-controls">
+<button id="zoom-out-btn" class="ctrl-btn">−</button>
+<span id="zoom-label">100%</span>
+<button id="zoom-in-btn" class="ctrl-btn">+</button>
+<button id="zoom-fit-btn" class="ctrl-btn">Fit</button>
+<div class="ctrl-sep">
+</div>
+<button id="toggle-badges-btn" class="ctrl-btn">IDs</button>
+</div>
+  <div id="token-float-bar" class="node-float-bar" role="toolbar" aria-label="Selected cells" aria-hidden="true">
+    <button data-q="add-right" title="Insert pair to the right (Enter)">+ Right</button>
+    <button data-q="arrow" title="Draw arrow from this cell">↗ Arrow</button>
+    <button data-q="wrap-lb" title="Group selected words in a labeled phrase">[XP]</button>
+    <button data-q="strike" title="Toggle strikethrough">S̶</button>
+    <button data-q="gray" title="Toggle unpronounced gray">∅ Gray</button>
+    <button data-q="duplicate" title="Duplicate selected pairs">Duplicate</button>
+    <button data-q="delete" class="danger" title="Delete selected pairs">✕</button>
+    <span class="float-sep"></span>
+    <button data-q="deselect" title="Deselect (Esc)">Done</button>
+  </div>
+  <svg id="example-svg" class="tree-svg" tabindex="0" aria-label="Aligned word and gloss lines with editable arrows">
+<defs/>
+<g id="viewport-group">
+<g id="layer-annotations"/>
+<g id="layer-content"/>
+<g id="layer-connectors"/>
+<g id="layer-callouts"/>
+<g id="layer-overlay"/>
+</g>
+</svg>
+ </div>
+<div class="latex-drawer">
+<div class="drawer-header">
+<span>Generated LaTeX · <code>\begingl … \endgl</code>
+</span>
+<button id="copy-code-btn" class="btn-mini">Copy</button>
+</div>
+<pre id="latex-output" class="latex-output">
+</pre>
+</div>
+</main>
+ <aside class="right-panel">
+<div class="tabs">
+<button class="tab-btn active" data-tab="token">Cell</button>
+<button class="tab-btn" data-tab="connectors">Arrows <span id="conn-count-badge" class="tab-badge">0</span></button>
+<button class="tab-btn" data-tab="pairs">Pairs</button>
+<button class="tab-btn" data-tab="settings">Example</button>
+</div>
+<div id="tab-pairs" class="tab-pane"><div class="inspector-block"><p class="hint-text">Edit aligned pairs. Enter advances to the next cell.</p>  <div class="pair-heading">
+<span>Word line</span>
+<span>Gloss line</span>
+</div>
+<div id="pair-grid">
+</div>
+</div></div>
+<div id="tab-settings" class="tab-pane"><div class="inspector-block">  <label class="field">
+<span>Free translation</span>
+<input id="translation-input" type="text" placeholder="Optional free translation"/>
+</label>
+  <details class="bulk-box">
+<summary>Example settings</summary>
+<label class="field">
+<span>Context / preamble (optional)</span>
+<input id="preamble-input" type="text"/>
+</label>
+<div class="field-row two-col">
+<label class="field">
+<span>Column gap (pt)</span>
+<input id="column-gap" type="number" min="0" step="1"/>
+</label>
+<label class="field">
+<span>Arrow / translation gap (pt)</span>
+<input id="row-gap" type="number" min="4" step="1"/>
+</label>
+</div>
+<p class="hint-text">Words and glosses use natural line spacing. The minimum clear gap applies around arrows and before the translation; deleting an arrow restores natural spacing.</p>
+</details>
+</div></div>
+ <div id="tab-token" class="tab-pane active">
+<div id="no-token-msg" class="empty-msg">Click a word or gloss to edit its pair here. Shift+Click selects a range; Ctrl/Cmd+Click adds cells.</div>
+<div id="token-inspector-body" class="inspector-block hidden">
+<div class="block-header">
+<span id="token-title">Selected cell</span><span id="selection-count" class="tab-badge"></span>
+</div>
+<label class="field">
+<span>Text / LaTeX</span>
+<input id="token-text" type="text"/>
+</label>
+<label class="field"><span>Subscript index</span><input id="token-index" type="text" placeholder="e.g. i, j, 1"/></label>
+<div class="fmt-bar">
+<button id="fmt-bold" class="fmt-btn">B</button>
+<button id="fmt-italic" class="fmt-btn">I</button>
+<button id="fmt-smallcaps" class="fmt-btn">Sc</button>
+<button id="fmt-strike" class="fmt-btn strike">S</button>
+<button id="fmt-subscript" class="fmt-btn">x₂</button>
+</div>
+<div class="preset-pills">
+<button id="insert-sup" class="pill-btn">Superscript x²</button>
+<button id="insert-sub" class="pill-btn">Subscript xᵢ</button>
+</div>
+<label id="paired-field" class="field"><span id="paired-title">Paired gloss</span><input id="paired-text" type="text"/></label>
+<label id="phrase-field" class="field hidden"><span>Phrase label</span><input id="phrase-label" type="text" placeholder="DP, VP, TP…"/></label>
+<button id="group-selection" class="btn-mini">Group selected words in [XP …]</button>
+<label class="field">
+<span>Color</span>
+<div class="color-combo">
+<select id="token-color">
+</select>
+<input id="token-custom-color" type="color"/>
+</div>
+</label>
+<button id="arrow-from-cell" class="btn btn-primary">↗ Arrow from this cell</button>
+<button id="skip-selected" class="btn-mini">Skip this word's gloss</button>
+<p class="hint-text">Enter ordinary text or LaTeX, e.g. <code>\textsc{pst}</code>, <code>$\phi_i$</code>, or <code>\textsuperscript{2}</code>.</p>
+</div>
+</div>
+        <!-- TAB: ARROWS / CONNECTORS -->
+        <div id="tab-connectors" class="tab-pane">
+          <div class="inspector-block">
+            <div class="block-header">
+              <span>Arrows &amp; Lines (Manual <code>\draw</code>)</span>
+              <div class="block-header-btns">
+                <button id="conn-draw-mode-btn" class="btn-mini btn-mini-primary">+ Draw</button>
+                <button id="conn-add-manual-btn" class="btn-mini">+ Add</button>
+                <button id="conn-auto-stack" class="btn-mini" title="Stagger overlapping right-angle arrows on the same row">Stack</button>
+              </div>
+            </div>
+            <div id="connectors-list" class="item-list">
+</div>
+          </div>
+
+          <div id="conn-editor" class="inspector-block hidden">
+            <div class="block-header">
+              <span>Edit Selected Arrow</span>
+              <button id="conn-delete-btn" class="btn-mini btn-mini-danger">Delete</button>
+            </div>
+
+            <div class="field-row conn-endpoints">
+              <label class="field">
+                <span>From Cell</span>
+                <select id="conn-from-select">
+</select>
+              </label>
+              <button id="conn-swap-btn" class="btn-mini swap-btn" title="Swap direction">⇄</button>
+              <label class="field">
+                <span>To Cell</span>
+                <select id="conn-to-select">
+</select>
+              </label>
+            </div>
+
+            <div class="field">
+              <span>Style Preset</span>
+              <div class="preset-pills" id="conn-style-pills">
+                <button data-cpreset="mvt" class="pill-btn">Movement →</button>
+                <button data-cpreset="mvt-dashed" class="pill-btn">Dashed Mvt ⇢</button>
+                <button data-cpreset="binding" class="pill-btn">Binding ○—○</button>
+                <button data-cpreset="agree" class="pill-btn">Agree ○···○</button>
+                <button data-cpreset="dot-arrow" class="pill-btn">Dot → Arrow ●→</button>
+                <button data-cpreset="dotted" class="pill-btn">Dotted →</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span>Line Shape / Geometry</span>
+              <div class="seg-2" id="conn-routing-seg">
+                <button data-routing="right-angle" class="seg-btn active">Right Angles</button>
+                <button data-routing="curved" class="seg-btn">Curved</button>
+              </div>
+            </div>
+
+            <!-- Right-angle controls (Below & Above only) -->
+            <div id="conn-right-angle-opts" class="sub-box">
+              <div class="field">
+                <span>Direction</span>
+                <div class="seg-2" id="conn-ra-modes">
+                  <button data-ramode="u-below" class="seg-btn active">└─┘ Below</button>
+                  <button data-ramode="u-above" class="seg-btn">┌─┐ Above</button>
+                </div>
+              </div>
+              <div id="conn-drop-wrap" class="field">
+                <label class="checkbox-row">
+                  <input id="conn-use-ah-chk" type="checkbox" />
+                  <span>Use default <code>\ArrowHeight</code> (2.5ex)</span>
+                </label>
+                <div id="conn-custom-drop-row" class="field">
+                  <span>Custom Drop / Height (<span id="conn-drop-val">2.5</span>
+<span id="conn-drop-unit-lbl">ex</span>)</span>
+                  <div class="color-combo">
+                    <input id="conn-drop-range" type="range" min="0.5" max="12" step="0.25" value="2.5" />
+                    <input id="conn-drop-num" type="number" step="0.25" value="2.5" style="width:60px" />
+                    <select id="conn-drop-unit" style="width:52px">
+                      <option value="ex">ex</option>
+                      <option value="em">em</option>
+<option value="pt">pt</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <label class="checkbox-row">
+                <input id="conn-rounded-chk" type="checkbox" checked />
+                <span>Slightly rounded corners (<code>rounded corners=1pt</code>)</span>
+              </label>
+            </div>
+
+            <!-- Curved controls -->
+            <div id="conn-curved-opts" class="sub-box hidden">
+              <div class="field">
+                <span>Quick Arcs</span>
+                <div class="preset-pills" id="conn-curve-presets">
+                  <button data-carc="below" class="pill-btn">Arc Below</button>
+                  <button data-carc="above" class="pill-btn">Arc Above</button>
+                  <button data-carc="scurve" class="pill-btn">S-Curve</button>
+                  <button data-carc="left" class="pill-btn">Arc Left</button>
+                  <button data-carc="right" class="pill-btn">Arc Right</button>
+                </div>
+              </div>
+              <div class="field-row two-col">
+                <label class="field">
+                  <span>Out Angle (<span id="conn-out-val">-90</span>°)</span>
+                  <input id="conn-out-range" type="range" min="-180" max="180" step="5" value="-90" />
+                </label>
+                <label class="field">
+                  <span>In Angle (<span id="conn-in-val">-90</span>°)</span>
+                  <input id="conn-in-range" type="range" min="-180" max="180" step="5" value="-90" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Looseness (<span id="conn-loose-val">1.0</span>)</span>
+                <input id="conn-loose-range" type="range" min="0.3" max="2.5" step="0.1" value="1.0" />
+              </label>
+            </div>
+
+            <div class="field-row three-col">
+              <label class="field">
+                <span>Arrowhead</span>
+                <select id="conn-arrowhead">
+                  <option value="->">Target (→)</option>
+                  <option value="<-">Source (←)</option>
+                  <option value="<->">Both (↔)</option>
+                  <option value="o->">Dot → Arrow</option>
+                  <option value="o-o">Dots (○—○)</option>
+                  <option value="none">None (—)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Line Style</span>
+                <select id="conn-pattern">
+                  <option value="solid">Solid</option>
+                  <option value="dashed">Dashed</option>
+                  <option value="densely dashed">Densely Dashed</option>
+                  <option value="dotted">Dotted</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Thickness</span>
+                <select id="conn-thickness">
+                  <option value="thin">Thin</option>
+                  <option value="semithick">Semithick</option>
+                  <option value="thick">Thick</option>
+                  <option value="very thick">Very Thick</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-row three-col">
+              <label class="field">
+                <span>From Anchor</span>
+                <select id="conn-from-anchor">
+                  <option value="south">south</option>
+                  <option value="north">north</option>
+                  <option value="west">west</option>
+                  <option value="east">east</option>
+                  <option value="south west">south west</option>
+                  <option value="south east">south east</option>
+                  <option value="north west">north west</option>
+                  <option value="north east">north east</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>To Anchor</span>
+                <select id="conn-to-anchor">
+                  <option value="south">south</option>
+                  <option value="north">north</option>
+                  <option value="west">west</option>
+                  <option value="east">east</option>
+                  <option value="south west">south west</option>
+                  <option value="south east">south east</option>
+                  <option value="north west">north west</option>
+                  <option value="north east">north east</option>
+                </select>
+              </label>
+              <div class="field">
+                <span>Color</span>
+                <div class="color-combo">
+                  <select id="conn-color-select">
+</select>
+                  <input id="conn-color-custom" type="color" value="#0f172a" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row two-col">
+              <label class="field" title="Horizontal fine-tune shift for start of arrow (negative = left, positive = right)">
+                <span>From X-Shift (em)</span>
+                <input id="conn-from-xshift" type="number" step="0.1" value="0" />
+              </label>
+              <label class="field" title="Horizontal fine-tune shift for end of arrow (negative = left, positive = right)">
+                <span>To X-Shift (em)</span>
+                <input id="conn-to-xshift" type="number" step="0.1" value="0" />
+              </label>
+            </div>
+
+            <div class="field-row two-col">
+              <label class="field">
+                <span>From Y-Shift (pt)</span>
+                <input id="conn-from-yshift" type="number" step="1" value="0" />
+              </label>
+              <label class="field">
+                <span>To Y-Shift (pt)</span>
+                <input id="conn-to-yshift" type="number" step="1" value="0" />
+              </label>
+            </div>
+
+            <div class="sub-box">
+              <div class="field-row two-col">
+                <label class="field">
+                  <span>Arrow Label</span>
+                  <input id="conn-label-input" type="text" placeholder="e.g. foo, V-to-T" />
+                </label>
+                <label class="field">
+                  <span>Label Position</span>
+                  <select id="conn-label-pos">
+                    <option value="above">Above bar</option>
+                    <option value="below">Below bar</option>
+                    <option value="left">Left</option>
+                    <option value="right">Right</option>
+                  </select>
+                </label>
+              </div>
+              <label class="checkbox-row">
+                <input id="conn-label-italic" type="checkbox" checked />
+                <span>Italic label (<code>\itshape</code>)</span>
+              </label>
+              <label class="checkbox-row">
+                <input id="conn-blocked-chk" type="checkbox" />
+                <span>Blocked operation cross (<code>\nej</code> ✗)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+
+ </aside>
+</div>
+<div id="bracket-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bracket-title"><div class="modal-card"><div class="modal-header"><h2 id="bracket-title">Group in a labeled bracket</h2><button id="bracket-close" class="icon-btn" aria-label="Close">✕</button></div><form id="bracket-form"><div class="modal-body"><p id="bracket-preview" class="hint-text"></p><label class="field"><span>Phrase type</span><input id="bracket-label" placeholder="e.g. DP, VP, TP" value="DP"/></label><div id="phrase-presets" class="preset-pills"></div><p class="hint-text">Leave the label empty for a plain bracket. Word/gloss pairs and arrows stay together.</p></div><div class="modal-footer"><button id="bracket-cancel" type="button" class="btn btn-ghost">Cancel</button><button type="submit" class="btn btn-primary">Group selection</button></div></form></div></div>
+<div id="import-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="import-title">
+<div class="modal-card modal-wide">
+<div class="modal-header">
+<h2 id="import-title">Import glossed LaTeX</h2>
+<button id="import-close" class="icon-btn">✕</button>
+</div>
+<div class="modal-body">
+<p class="hint-text">Paste one <code>\begingl … \endgl</code> example with <code>\gla</code> and <code>\glb</code>. Use <code>{}</code> for a skipped gloss. Trees and plain lined examples are not accepted.</p>
+<textarea id="import-textarea" class="code-textarea" rows="11" spellcheck="false" placeholder="\begingl&#10;\gla {I} {saw} {the} {dog} //&#10;\glb {1SG} {see.PST} {} {dog} //&#10;\glft I saw the dog. //&#10;\endgl">
+</textarea>
+<p id="import-error" class="error-box hidden" role="alert">
+</p>
+<pre id="import-preview" class="preview-pre">
+</pre>
+</div>
+<div class="modal-footer">
+<button id="import-cancel" class="btn btn-ghost">Cancel</button>
+<button id="import-confirm" class="btn btn-primary">Import gloss</button>
+</div>
+</div>
+</div>
+<div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+<div class="modal-card">
+<div class="modal-header">
+<h2 id="help-title">Working with glosses</h2>
+<button id="help-close" class="icon-btn">✕</button>
+</div>
+<div class="modal-body help-body">
+<p>Select a cell on the canvas and edit its text and paired cell on the right. The Pairs tab offers a full paired editor. Each column keeps its word and gloss aligned. “Skip gloss” leaves an empty cell, and brackets always have empty glosses.</p>
+<p>Shift+Click selects a range; Ctrl/Cmd+Click toggles individual cells. Use “Group in [XP …]” to choose a phrase label. Edit the label on the right after grouping. Formatting applies to all selected cells; text edits apply to the primary cell.</p>
+<p>Draw arrows by clicking a source and destination on either row. Choose Above or Below in the Arrows tab; space between rows and before the translation grows automatically. X shifts use em; Y shifts use pt, with positive values moving up.</p>
+<p>Superscripts and subscripts accept standard LaTeX: <code>dog$_i$</code>, <code>$\phi^2$</code>, <code>\textsubscript{i}</code>, <code>\textsuperscript{2}</code>. Use the formatting buttons for small caps and other styles.</p>
+<p>Enter in a word field moves to its gloss. Enter in a gloss moves to the next word, creating a pair when needed. Escape cancels drawing; Ctrl/Cmd+Z undoes after leaving a text field. Save/Open preserves the complete editable example.</p>
+<p>Copy the generated code inside <code>\ex … \xe</code> in a document using <code>ling-200b.cls</code>. SVG exports include the diagram fonts. A line longer than your LaTeX text width may wrap; shorten or split the example for publication.</p>
+</div>
+</div>
+</div>
+<div id="status-toast" role="status" class="status-toast hidden">
+</div>
+</div>
+<script type="module" src="js/app.js?v=20261209f">
+</script>
+</body>
+</html>
