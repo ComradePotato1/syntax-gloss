@@ -5,7 +5,7 @@ import {
   HistoryManager,
   collectTokens as collectViewTokens,
   tokenSummaryLabel
-} from './state.js?v=20261209h';
+} from './state.js?v=20261210b';
 import {
   STORAGE_KEY,
   makeGlossState,
@@ -19,17 +19,17 @@ import {
   isBracket,
   endpointLabel,
   duplicateColumn, bracketLabel, setBracketLabel, matchingBracketIndex, selectedRange, wrapColumns, deleteColumns
-} from './gloss-model.js?v=20261209h';
+} from './gloss-model.js?v=20261210b';
 import {
   generateGlossLatex
-} from './gloss-latex.js?v=20261209h';
+} from './gloss-latex.js?v=20261210b';
 import {
   parseGlossLatex,
   applyBulk
-} from './gloss-import.js?v=20261209h';
+} from './gloss-import.js?v=20261210b';
 import {
   renderExampleSvg
-} from './renderer.js?v=20261209h';
+} from './renderer.js?v=20261210b';
 const $ = id => document.getElementById(id),
   svg = $('example-svg'),
   wrap = $('canvas-wrap'),
@@ -305,7 +305,7 @@ function renderPairs() {
 }
 
 function renderTokenEditor() {
-  for (const id of ['delete-column', 'duplicate-column', 'move-left', 'move-right', 'wrap-brackets', 'group-selection']) $(id).disabled = !ui.selectedTokenIds.length;
+  for (const id of ['delete-column', 'duplicate-column', 'move-left', 'move-right', 'wrap-brackets']) $(id).disabled = !ui.selectedTokenIds.length;
   const entry = findCell(state, ui.selectedTokenId);
   $('no-token-msg').classList.toggle('hidden', !!entry);
   $('token-inspector-body').classList.toggle('hidden', !entry);
@@ -360,7 +360,6 @@ function renderTokenEditor() {
     ui.selectedTokenIds.forEach(id => { const cell = findCell(state, id); if (cell) cell.token.color = val; });
     commitState();
   });
-  $('arrow-from-cell').onclick = () => startArrow(token.id);
   $('skip-selected').disabled = isBracket(entry.column.word.text);
   $('skip-selected').textContent = entry.column.skipGloss ? 'Restore this word’s gloss' : 'Skip this word’s gloss';
   $('skip-selected').onclick = () => {
@@ -959,7 +958,7 @@ function wire() {
     state.columns.splice(range.start + delta, 0, ...columns);
     commitState();
   };
-  $('wrap-brackets').onclick = $('group-selection').onclick = openBracketModal;
+  $('wrap-brackets').onclick = openBracketModal;
   const closeBracket = () => { $('bracket-modal').classList.add('hidden'); svg.focus(); };
   $('bracket-close').onclick = $('bracket-cancel').onclick = closeBracket;
   $('bracket-form').onsubmit = e => {
@@ -1189,23 +1188,6 @@ function wire() {
   }
   $('copy-btn').onclick = $('copy-code-btn').onclick = copy;
   $('export-svg-btn').onclick = exportSvg;
-  $('download-tex').onclick = () => download(generateGlossLatex(state), 'syntaxgloss.tex', 'application/x-tex');
-  $('save-json').onclick = () => download(JSON.stringify(state, null, 2), 'syntaxgloss-example.json', 'application/json');
-  $('load-json').onchange = async () => {
-    const file = $('load-json').files[0];
-    if (!file) return;
-    try {
-      state = normalizeState(JSON.parse(await file.text()));
-      ui.selectedTokenId = null;
-      ui.selectedTokenIds = [];
-      commitState();
-      fit();
-      toast('Example opened');
-    } catch (e) {
-      toast('Could not open example: ' + e.message);
-    }
-    $('load-json').value = '';
-  };
   let pendingImport = null;
   const preview = () => {
     try {

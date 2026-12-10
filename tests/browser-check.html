@@ -63,6 +63,27 @@ try{
  byId('import-btn').click();change('import-textarea',customPlain);byId('import-confirm').click();
  assert(current().wordGlossGap===5.5&&current().translationGap===0,'Custom spacing round-trips through the real import dialog');
  byId('zoom-fit-btn').click();await tick();
+ // Check the actual lower-arrow/translation whitespace in the browser.
+ byId('mode-connect-btn').click();press(current().columns[0].gloss.id);press(current().columns[3].gloss.id);
+ const lowerClearance=()=>{const arrow=document.querySelector(`[data-connector-id="${current().connectors.at(-1).id}"]`),t=document.querySelector('[data-gloss-row=translation]');const a=arrow.getBBox();const y=Number(t.getAttribute('transform').match(/translate\(0 ([^)]+)\)/)[1]);const ctx=document.createElement('canvas').getContext('2d');ctx.font='15.5px \"SyntaxArrow Libertine\"';const ascent=ctx.measureText(current().translation).actualBoundingBoxAscent;return (y-ascent-a.y-a.height)*10.95/15.5;};
+ assert(lowerClearance()>=0&&lowerClearance()<4,'Lower right-angle arrow leaves compact safe translation clearance: '+lowerClearance());
+ change('conn-label-input','agreement');change('conn-label-pos','below');
+ assert(lowerClearance()>=0&&lowerClearance()<4,'Below-arrow label is included without duplicate translation padding');
+ document.querySelector('[data-routing="curved"]').click();change('conn-loose-range','1.5');
+ assert(lowerClearance()>=0&&lowerClearance()<4,'Curved lower arrow uses its true painted vertical extent');
+ const lowerBefore=translationY();change('translation-gap','6');assert(Math.abs(translationY()-lowerBefore-6*15.5/10.95)<.002,'Translation control still adds the requested space below an arrow');
+ byId('conn-delete-btn').click();change('translation-gap','0');assert(byId('latex-output').textContent===customPlain,'Deleting a lower arrow restores the chosen plain spacing');
+ // Import the exact reported phonetic example, then insert a word between the
+ // accented name and bold verb. Check painted word bounds, not only column x.
+ const ammaSource=await (await fetch('tests/fixtures/amma-gloss.tex')).text();byId('import-btn').click();change('import-textarea',ammaSource);assert(!byId('import-confirm').disabled,'Reported phonetic example is accepted');byId('import-confirm').click();
+ const amma=current().columns[2].word.id,kita=current().columns[3].word.id;
+ const painted=id=>token(id).querySelector('.svg-text-line').getBoundingClientRect();
+ const wordGap=(left,right)=>(painted(right).left-painted(left).right)/byId('viewport-group').getCTM().a*10.95/15.5;
+ assert(wordGap(amma,kita)>=current().columnGap-.5,'Imported Amma and kita retain a visible full word gap');
+ press(amma);byId('add-after').click();const inserted=current().columns[3].word.id;change('token-text','word');
+ assert(wordGap(amma,inserted)>=current().columnGap-.5&&wordGap(inserted,kita)>=current().columnGap-.5,'Inserting between Amma and kita preserves the gaps on both sides');
+ assert(current().connectors.length===1&&current().columns.at(-1).skipGloss,'Import editing preserves the original movement arrow and skipped gloss');
+ byId('zoom-fit-btn').click();await tick();
  await fetch('/results',{method:'POST',body:JSON.stringify({ok:true,checks})});
 }catch(e){await fetch('/results',{method:'POST',body:JSON.stringify({ok:false,error:String(e),checks})});}
 document.title='checks-complete';

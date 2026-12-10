@@ -115,6 +115,7 @@ js/arrow-import.js         Copied parser used internally for formatting and arro
 js/annotation-geometry.js  Dependency of the copied text/arrow machinery.
 js/feature-stack.js        Dependency of the copied text/arrow machinery.
 js/tex-metrics.js          Existing TeX-calibrated text and math advance metrics.
+js/unicode-metrics.js      Bundled-font Unicode advances, kerning classes and math punctuation.
 js/text-heights.js         Bundled Libertine glyph heights for text-script placement.
 js/math-scripts.js         Reference TeX script parameters and italic corrections.
 js/math-paths.js           Static native math outlines at text/script/nested sizes.
@@ -401,3 +402,47 @@ zero-gap examples under zero-parskip and altered paragraph/interline settings,
 for 20 visual comparisons in total. The librsvg inspection adapter maps browser
 smcp font-feature settings to equivalent font-variant small-caps, preventing
 fallback lowercase glyphs from corrupting its painted-bounds measurements.
+
+Tighter lower arrows and accented-word spacing (2026-12-10)
+---------------------------------------------------------------------
+Lower arrows now reserve the actual cubic extrema rather than the much larger
+control-point envelope. Bounds include the source/target shifts, stroke,
+arrowheads, blocked marks and the label on its chosen side. The translation no
+longer reserves invisible node padding after the lower-arrow clearance. A sized,
+one-use glft strut makes TeX use the same text height as the preview, including a
+half-point metric-rounding allowance, without changing the document's strutbox.
+The original strut command restores itself immediately. Paragraph glue remains
+locally controlled, and zero spacing remains safe. Older generated paragraph
+formats import with their original gap values. Straight, curved, angled, short,
+blocked and labeled routes have independent compiled and browser coverage.
+
+The reported Ám$^!$má / kítá import problem came from missing Unicode advance
+metrics. Unsupported accented runs fell back to half-em estimates; Ámmá's cell
+was only 25.9pt wide, letting its text consume the next word's gap. Supplemental
+metrics now use the bundled Libertine glyph advances for Latin, IPA, combining
+marks and Greek, with normal/bold/italic/small-caps variants and kerning classes.
+Mathematical ! now has the correct roman-script width too. Existing calibrated
+TeX metrics retain priority. Ám$^!$má measures 32.7194pt and bold kítá 19.69905pt,
+matching native TeX (32.71933pt and 19.69899pt). Reordering/inserting whole pairs
+therefore preserves the configured gap without special-case spaces.
+
+Optional metadata regeneration (fonttools needed only for development):
+    python3 tools/build-unicode-metrics.py
+The generated data is static; the browser gains no runtime package dependency.
+tests/fixtures/amma-gloss.tex contains the exact reported import example. Actual
+WebKit checks import it, measure the visible gap, insert a word between Ámmá and
+kítá, and verify both new boundaries plus the retained movement arrow/skipped
+gloss. Native references include both accented words and the inserted-word case.
+
+There are 25 native reference examples and 28 painted-row comparisons (including
+paragraph-context variants). The latter assert an upper as well as lower bound
+on translation clearance for ordinary lower arrows, and measure horizontal word
+gaps in the accented examples. To inspect a focused side-by-side comparison:
+    FONTCONFIG_FILE=/tmp/gloss-spacing-comparison/fonts.conf gjs -m tests/render_spacing_gjs.js /tmp/gloss-spacing-comparison 'spacing-below-gloss-default|spacing-curved-no-label|spacing-accented-'
+The browser runner keeps its normal screenshot separate from the cached-release
+upgrade screenshot so one check cannot overwrite the other visual artifact.
+
+The Cell inspector omits duplicate grouping and arrow buttons; those actions
+remain in the popup toolbar. The left palette omits Save example, Open example
+and Download .tex controls. Asset release 20261210b versions the complete module
+graph for cache-safe deployment.

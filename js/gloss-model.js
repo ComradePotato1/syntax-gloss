@@ -2,7 +2,7 @@ import {
   makeToken,
   makeConnector,
   genId
-} from './state.js?v=20261209h';
+} from './state.js?v=20261210b';
 export const STORAGE_KEY = 'syntaxgloss_autosave_v1';
 export function isBracket(text) {
   const value = (text || '').trim().replace(/\$/g, '').replace(/\\(?:left|right|,)/g, '');

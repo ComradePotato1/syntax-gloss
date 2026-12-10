@@ -10,7 +10,8 @@ parser.add_argument('--expect-stale',action='store_true')
 args=parser.parse_args()
 # This is the deployed release before the independent spacing controls.
 old_commit='7bd0f80'
-old_files={p:subprocess.check_output(['git','show',f'{old_commit}:{p}'],cwd=ROOT) for p in ['index.html','styles.css']+[str(p.relative_to(ROOT)) for p in (ROOT/'js').glob('*.js')]}
+old_paths=subprocess.check_output(['git','ls-tree','-r','--name-only',old_commit,'js'],cwd=ROOT,text=True).splitlines()
+old_files={p:subprocess.check_output(['git','show',f'{old_commit}:{p}'],cwd=ROOT) for p in ['index.html','styles.css']+old_paths}
 phase=0;ready=threading.Event();report={};requests=[]
 warm=r'''<script>
 (async()=>{for(let i=0;i<500&&!document.getElementById('copy-btn').onclick;i++)await new Promise(r=>setTimeout(r,20));await fetch('/upgrade',{method:'POST'});location.assign('/updated');})();
@@ -50,7 +51,7 @@ class Handler(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start()
 env=os.environ.copy();env.update(GDK_BACKEND='broadway',BROADWAY_DISPLAY=':28',WEBKIT_DISABLE_COMPOSITING_MODE='1')
 broadway=subprocess.Popen(['broadwayd',':28'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(.3)
-browser=subprocess.Popen(['gjs',str(ROOT/'tests/webkit-run.js'),f'http://127.0.0.1:{server.server_port}/'],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+browser=subprocess.Popen(['gjs',str(ROOT/'tests/webkit-run.js'),f'http://127.0.0.1:{server.server_port}/','/tmp/syntaxgloss-cache-preview.png'],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
 try:
  assert ready.wait(55),('Upgrade test timed out',requests)
  out,err=browser.communicate(timeout=10)

@@ -79,6 +79,13 @@ for f,suffix,context in cases:
   error=max(abs(a[i]-e[i]) for i in [1,3])
   assert error<.15,(f['name'],name,'painted tier differs from native TeX',a,e,error)
   tiers[name]={'preview':a,'latex':e}
+ if f['name'].startswith('spacing-accented-'):
+  for kind,bounds in [('preview',actual),('latex',expected)]:
+   prefix='preview-' if kind=='preview' else 'native-'
+   for i in range(1,len(f['state']['columns'])):
+    gap=bounds[prefix+'w'+str(i+1)][0]-bounds[prefix+'w'+str(i)][2]
+    assert gap>=f['state']['columnGap']*15.5/10.95-.2,(f['name'],kind,'painted word gap',i,gap)
+ clearances={}
  for kind,bounds in [('preview',actual),('latex',expected)]:
   prefix='preview-' if kind=='preview' else 'native-'
   below=tiers['gloss'][kind][3]
@@ -86,6 +93,7 @@ for f,suffix,context in cases:
    # Cross-tier arrows can extend below the gloss; include their painted route.
    below=max(below,bounds[prefix+'arrow-'+str(i)][3])
   translation_gap=tiers['translation'][kind][1]-below
+  clearances[kind]=translation_gap*10.95/15.5
   upper=tiers['word'][kind][3]; lower=tiers['gloss'][kind][1]
   word_ids={c['word']['id'] for c in f['state']['columns']}
   for i,connector in enumerate(f['state']['connectors']):
@@ -94,6 +102,8 @@ for f,suffix,context in cases:
    if connector['fromId'] not in word_ids and connector['toId'] not in word_ids:lower=min(lower,route[1])
   word_gap=lower-upper
   assert translation_gap>=f['state'].get('translationGap',f['state'].get('rowGap',8))*15.5/10.95-.2,(f['name'],kind,'translation clearance',translation_gap)
+  if f['name'] in ['spacing-below-gloss','spacing-zero-below-gloss','spacing-below-gloss-default','spacing-below-gloss-above-label','spacing-curved-below','spacing-curved-no-label']:
+   assert clearances[kind] <= f['state'].get('translationGap',8)+4,(f['name'],kind,'excess translation clearance',clearances[kind])
   middle=any((c['fromId'] in word_ids and c['toId'] in word_ids and c.get('direction')!='above') or (c['fromId'] not in word_ids and c['toId'] not in word_ids and c.get('direction')=='above') for c in f['state']['connectors'])
   minimum=(3+f['state'].get('wordGlossGap',0))*15.5/10.95-.2 if middle else 0
   assert word_gap>=minimum,(f['name'],kind,'word/gloss clearance',word_gap)
@@ -101,6 +111,6 @@ for f,suffix,context in cases:
  viewbox=f'{crop[0]-20} {crop[1]-20} {crop[2]-crop[0]+40} {crop[3]-crop[1]+40}'
  for svg,path in [(native,work/'latex.svg'),(preview,work/'preview.svg')]:
   svg.set('viewBox',viewbox);svg.set('width','600');svg.set('height','360');ET.ElementTree(svg).write(path,encoding='unicode')
- reports.append({'name':case_name,'tiers':tiers})
+ reports.append({'name':case_name,'tiers':tiers,'translationClearancePt':clearances})
  print(f"Painted rows match TeX; both gaps clear: {case_name}",flush=True)
 (args.output/'results.json').write_text(json.dumps(reports,indent=2))

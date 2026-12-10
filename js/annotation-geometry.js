@@ -1,4 +1,4 @@
-import { featureStack, subscriptLoweringPt } from './feature-stack.js?v=20261209h';
+import { featureStack, subscriptLoweringPt } from './feature-stack.js?v=20261210b';
 
 export const ANNOTATION_PADDING_PT = 2;
 export const BOX_VERTICAL_PADDING_PT = 1.5;

@@ -1,7 +1,7 @@
 // Emit an actual renderer SVG for visual inspection without a browser/display.
 import Gio from 'gi://Gio';
-import {demoState, toViewState, makeGlossState, makeColumn} from '../js/gloss-model.js?v=20261209h';
-import {renderExampleSvg} from '../js/renderer.js?v=20261209h';
+import {demoState, toViewState, makeGlossState, makeColumn} from '../js/gloss-model.js?v=20261210b';
+import {renderExampleSvg} from '../js/renderer.js?v=20261210b';
 class Node {
   constructor(tag) { this.tag=tag; this.attrs={}; this.children=[]; }
   setAttribute(k,v) { this.attrs[k]=String(v); }

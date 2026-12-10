@@ -1461,18 +1461,6 @@ body {
     font-size: 11px;
 }
 
-.save-tools {
-    display: flex;
-    gap: 5px;
-    flex-wrap: wrap;
-}
-
-.load-json-label {
-    cursor: pointer;
-}
-
-
-
 .latex-output {
     margin: 0;
     padding: 12px;

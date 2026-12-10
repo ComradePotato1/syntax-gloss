@@ -1,40 +1,41 @@
+import {UNICODE_TEXT_METRICS, MATH_PUNCTUATION_WIDTHS} from './unicode-metrics.js?v=20261210b';
 import {
   normalizeTextAccents
-} from './tex-text.js?v=20261209h';
+} from './tex-text.js?v=20261210b';
 import {
   MATH_PATHS, MATH_BOUNDS
-} from './math-paths.js?v=20261209h';
+} from './math-paths.js?v=20261210b';
 import {
   MATH_ITALIC_CORRECTIONS,
   SCRIPT_PARAMETERS
-} from './math-scripts.js?v=20261209h';
+} from './math-scripts.js?v=20261210b';
 import {
   TEXT_HEIGHTS, TEXT_DEPTHS
-} from './text-heights.js?v=20261209h';
+} from './text-heights.js?v=20261210b';
 import {
   calculateGlossLayout
-} from './gloss-layout.js?v=20261209h';
+} from './gloss-layout.js?v=20261210b';
 import {
   colorToCss,
   collectTokens,
   findMatchingBracketId
-} from './state.js?v=20261209h';
+} from './state.js?v=20261210b';
 import {
   TEXT_METRICS,
   MATH_METRICS
-} from './tex-metrics.js?v=20261209h';
+} from './tex-metrics.js?v=20261210b';
 import {
   ANNOTATION_PADDING_PT,
   BOX_VERTICAL_PADDING_PT,
   BOX_CORNER_RADIUS_PT,
   highlightBoxShifts,
   subscriptBoxSpacing
-} from './annotation-geometry.js?v=20261209h';
+} from './annotation-geometry.js?v=20261210b';
 import {
   featureLineLayout,
   subscriptLoweringPt,
   parseStackRow
-} from './feature-stack.js?v=20261209h';
+} from './feature-stack.js?v=20261210b';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const EM_PX = 15.5; // matches SVG font-size 15.5px (ling-200b 11pt = 10.95pt)
@@ -574,6 +575,17 @@ function formatInlineLatex(rawText, opts = {}) {
   };
 }
 
+function textKerning(metrics, extra, first, second = '') {
+  const pair = first + second;
+  const direct = metrics.kerns[pair] ?? extra.kerns[pair];
+  if (direct !== undefined) return direct;
+  if (extra.widths[first] === undefined && extra.widths[second] === undefined) return 0;
+  return extra.kernClasses.reduce((total, table) => {
+    const a=table.first[first], b=table.second[second];
+    return total + (a === undefined || b === undefined ? 0 : table.values[`${a},${b}`] || 0);
+  },0);
+}
+
 function setTextMetrics(text, seg, rich, fontSize) {
   let width = 0;
   let correction = 0;
@@ -584,14 +596,16 @@ function setTextMetrics(text, seg, rich, fontSize) {
   } else if (seg.math || seg.featSym) {
     const sizeIndex = fontSize < 10 ? 2 : fontSize < 13 ? 1 : 0;
     for (const char of seg.text.replace(/\s/g, '')) {
-      if (!MATH_METRICS[char]) return;
-      width += MATH_METRICS[char][sizeIndex] * PT_PX;
+      const advances = MATH_METRICS[char] || MATH_PUNCTUATION_WIDTHS[char];
+      if (!advances) return;
+      width += advances[sizeIndex] * PT_PX;
     }
   } else {
     const italic = seg.italic || rich.italic;
     const bold = rich.bold;
     const style = bold ? (italic ? 'boldItalic' : 'bold') : (italic ? 'italic' : 'regular');
-    const metrics = TEXT_METRICS[style + ((seg.smallCaps || rich.smallCaps) && !seg.preserveCase ? 'SmallCaps' : '')];
+    const metricKey = style + ((seg.smallCaps || rich.smallCaps) && !seg.preserveCase ? 'SmallCaps' : '');
+    const metrics = TEXT_METRICS[metricKey], extra = UNICODE_TEXT_METRICS[metricKey];
     const chars = Array.from(seg.text);
     for (let i = 0; i < chars.length - 1; i++) {
       const ligature = metrics.ligatures[chars[i] + chars[i + 1]];
@@ -601,10 +615,11 @@ function setTextMetrics(text, seg, rich, fontSize) {
       }
     }
     for (let i = 0; i < chars.length; i++) {
-      if (metrics.widths[chars[i]] === undefined) return;
-      width += (metrics.widths[chars[i]] + (metrics.kerns[chars[i] + (chars[i + 1] || '')] || 0)) * fontSize;
+      const advance = metrics.widths[chars[i]] ?? extra.widths[chars[i]];
+      if (advance === undefined) return;
+      width += (advance + textKerning(metrics,extra,chars[i],chars[i+1])) * fontSize;
     }
-    if (italic) correction = (metrics.italicCorrections[chars.at(-1)] || 0) * fontSize;
+    if (italic) correction = (metrics.italicCorrections[chars.at(-1)] ?? extra.italicCorrections[chars.at(-1)] ?? 0) * fontSize;
   }
   // MnSymbol has the same outlines as TeX. Keep their natural proportions;
   // its rounded OpenType advances can differ slightly from the TFM advances.

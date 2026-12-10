@@ -6,13 +6,21 @@ export const NATURAL_STRUT_TOP = 9.8056;
 export const NATURAL_STRUT_BOTTOM = 4.2024;
 export const fmt = n => String(Number(Number(n).toFixed(4)));
 
-export function translationSpacing(ink, gap, legacyParagraph = false) {
-  const above = Math.max(NODE_TOP, ink.above);
-  // The exporter disables inherited paragraph/interline glue for glft. Its
-  // paragraph height is therefore just the taller of the strut and its text.
-  // Retain the previous calibration only when reading older generated code.
-  const nativeAbove = legacyParagraph ? 23.0503 + Math.max(0, ink.above - NATURAL_STRUT_TOP) : Math.max(NATURAL_STRUT_TOP, ink.above);
+export function translationSpacing(ink, gap, paragraphMode = 'sized', compact = false) {
+  // A half-point allowance covers rounding between TeX metrics and glyph ink.
+  // The locally sized strut makes this same height authoritative in LaTeX.
+  const textHeight = ink.above + (paragraphMode === 'sized' ? .5 : 0);
+  const above = compact && paragraphMode === 'sized' ? textHeight : Math.max(NODE_TOP, textHeight);
+  const nativeAbove = paragraphMode === 'legacy' ? 23.0503 + Math.max(0, ink.above - NATURAL_STRUT_TOP) : paragraphMode === 'strut' ? Math.max(NATURAL_STRUT_TOP, ink.above) : above;
   return {above, skip: gap + above - nativeAbove};
+}
+
+// Extrema of a cubic, rather than the much larger control-point envelope.
+export function cubicRange(a, b, c, d) {
+  const A = -a + 3*b - 3*c + d, B = 2*(a - 2*b + c), C = b - a;
+  const roots = Math.abs(A) < 1e-9 ? (Math.abs(B) < 1e-9 ? [] : [-C/B]) : B*B-4*A*C < 0 ? [] : [(-B+Math.sqrt(B*B-4*A*C))/(2*A),(-B-Math.sqrt(B*B-4*A*C))/(2*A)];
+  const values = [a,d,...roots.filter(t=>t>0&&t<1).map(t=>(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*d)];
+  return {min:Math.min(...values),max:Math.max(...values)};
 }
 
 function anchorOffset(anchor) {
@@ -29,15 +37,17 @@ export function calculateGlossLayout(view, measure, measureExtents = () => ({abo
     token: t,
     row
   }])));
+  const cellWidths = new Map([...tokens].map(([id,{token}])=>[id,measure(token)]));
   let cursor = 0;
   const positions = new Map();
   const columns = view.glossColumns.map((c, index) => {
-    const width = Math.max(1, ...[c.wordId, c.glossId].filter(Boolean).map(id => measure(tokens.get(id).token)));
+    const width = Math.max(1, ...[c.wordId, c.glossId].filter(Boolean).map(id => cellWidths.get(id)));
     const next = view.glossColumns[index + 1];
     const gap = index === view.glossColumns.length - 1 ? 0 : (c.bracket || next?.bracket ? 2 : view.columnGap);
     for (const id of [c.wordId, c.glossId].filter(Boolean)) positions.set(id, {
       x: cursor,
       width,
+      tokenWidth: cellWidths.get(id),
       row: tokens.get(id).row
     });
     const col = {
@@ -72,34 +82,42 @@ export function calculateGlossLayout(view, measure, measureExtents = () => ({abo
     const y = anchorOffset(c.fromAnchor) - Number(c.fromYShift || 0),
       target = anchorOffset(c.toAnchor) - Number(c.toYShift || 0);
     const above = c.raMode === 'u-above' || c.direction === 'above';
-    let min = y,
-      max = y;
-    if (c.routing === 'curved') {
-      const span = Math.abs((b.x + b.width / 2) - (a.x + a.width / 2)) + Math.abs(Number(c.fromXShift || 0) - Number(c.toXShift || 0)) * 10.95;
-      const d = Math.hypot(span, a.row === b.row ? target - y : 30) * Math.max(.3, Number(c.looseness) || 1) * .5;
-      const out = c.outAngle ?? (above ? 90 : -90),
-        incoming = c.inAngle ?? out;
-      min = Math.min(min, y - Math.sin(out * Math.PI / 180) * d, a.row === b.row ? target - Math.sin(incoming * Math.PI / 180) * d : y - d);
-      max = Math.max(max, y - Math.sin(out * Math.PI / 180) * d, a.row === b.row ? target - Math.sin(incoming * Math.PI / 180) * d : y + d);
+    let min = y, max = y, labelY = y;
+    if (c.routing === 'curved' && a.row === b.row) {
+      const x = (p,anchor,shift) => p.x + (anchor?.includes('west') ? 0 : anchor?.includes('east') ? p.tokenWidth : p.tokenWidth/2) + Number(shift||0)*10.95;
+      const span = x(b,c.toAnchor,c.toXShift)-x(a,c.fromAnchor,c.fromXShift);
+      const distance = Math.hypot(span,target-y) || 40/PT_PX;
+      const strength = distance * Number(c.looseness ?? 1) * .3915;
+      const control1 = y - Math.sin(Number(c.outAngle ?? -90)*Math.PI/180)*strength;
+      const control2 = target - Math.sin(Number(c.inAngle ?? -90)*Math.PI/180)*strength;
+      ({min,max}=cubicRange(y,control1,control2,target));
+      labelY = .125*y + .375*control1 + .375*control2 + .125*target;
+    } else if (c.routing === 'curved') {
+      // Cross-tier curves depend on the final row distance; retain a safe bound.
+      const span = Math.abs((b.x+b.width/2)-(a.x+a.width/2)) + Math.abs(Number(c.fromXShift||0)-Number(c.toXShift||0))*10.95;
+      const d = Math.hypot(span,30)*Math.max(.3,Number(c.looseness)||1)*.5;
+      min = y-d; max = y+d;
     } else {
-      min = Math.min(min, y + (above ? -dropPt(c) : dropPt(c)));
-      max = Math.max(max, y + (above ? -dropPt(c) : dropPt(c)));
+      labelY = y + (above ? -dropPt(c) : dropPt(c));
+      min = Math.min(y,labelY,a.row===b.row?target:y);
+      max = Math.max(y,labelY,a.row===b.row?target:y);
     }
-    if (a.row === b.row) {
-      min = Math.min(min, target);
-      max = Math.max(max, target);
+    const stroke = c.thickness === 'very thick' ? 1.1 : .8;
+    let top = min-stroke, bottom = max+stroke;
+    if (c.label?.trim()) {
+      const side = c.labelPos || 'above', extra = c.blocked ? 4 : 0;
+      const topPad = side==='below' ? 1 : side==='above' ? 12+extra : 8+extra;
+      const bottomPad = side==='above' ? 1 : side==='below' ? 14+extra : 5+extra;
+      top = Math.min(top,(c.routing==='curved'&&a.row!==b.row?min:labelY)-topPad);
+      bottom = Math.max(bottom,(c.routing==='curved'&&a.row!==b.row?max:labelY)+bottomPad);
     }
-    // A shifted target on another tier must also reserve room on its own row.
-    extents[b.row].above = Math.max(extents[b.row].above, -target + 4);
-    extents[b.row].below = Math.max(extents[b.row].below, target + 4);
-    // A label above the route needs no extra padding below it (and vice versa).
-    // The previous symmetric 12pt margin made ordinary middle arrows too tall.
-    const side = c.labelPos || 'above';
-    const endpointMargin = c.blocked ? 6 : 4;
-    const topMargin = c.label && side !== 'below' ? (c.blocked ? 16 : 12) : endpointMargin;
-    const bottomMargin = c.label && side !== 'above' ? (c.blocked ? 16 : 12) : endpointMargin;
-    extents[a.row].above = Math.max(extents[a.row].above, -min + topMargin);
-    extents[a.row].below = Math.max(extents[a.row].below, max + bottomMargin);
+    if (c.blocked) { top=Math.min(top,labelY-5); bottom=Math.max(bottom,labelY+5); }
+    const sourceMarker = ['<-','<->','o->','o-o'].includes(c.arrowHead) ? 6 : stroke;
+    const targetMarker = ['->','<->','o->','o-o'].includes(c.arrowHead) ? 6 : stroke;
+    extents[a.row].above = Math.max(extents[a.row].above,-top,-y+sourceMarker);
+    extents[a.row].below = Math.max(extents[a.row].below,bottom,y+sourceMarker);
+    extents[b.row].above = Math.max(extents[b.row].above,-target+targetMarker);
+    extents[b.row].below = Math.max(extents[b.row].below,target+targetMarker);
   }
   const gap = Math.max(0, Number(view.translationGap ?? view.rowGap ?? 8) || 0);
   const wordGlossGap = Math.max(0, Number(view.wordGlossGap) || 0);
@@ -118,7 +136,7 @@ export function calculateGlossLayout(view, measure, measureExtents = () => ({abo
   // the middle, the visible tiers retain ExPex's natural strut-to-strut spacing.
   const wordGlossSkip = wordGlossBaseline - extents[0].below - extents[1].above;
   const translationInk = measureExtents({text: view.glossTranslation || ''});
-  const {above: translationAbove, skip: translationSkip} = translationSpacing(translationInk, gap);
+  const {above: translationAbove, skip: translationSkip} = translationSpacing(translationInk, gap, 'sized', extents[1].below > textNodeExtents[1].below + .0001);
   return {
     columns,
     positions,
@@ -132,6 +150,7 @@ export function calculateGlossLayout(view, measure, measureExtents = () => ({abo
     // These paragraph offsets include ExPex’s default struts, calibrated at 11pt.
     translationSkip,
     translationAbove,
+    translationBelow: translationInk.below + .5,
     translationBaseline: baselines[1] + extents[1].below + gap + translationAbove,
     preambleBaseline: -extents[0].above - 15.0903
   };

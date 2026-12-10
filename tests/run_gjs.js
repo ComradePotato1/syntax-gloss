@@ -1,5 +1,5 @@
-import {MATH_PATHS} from '../js/math-paths.js?v=20261209h';
-import {normalizeTextAccents} from '../js/tex-text.js?v=20261209h';
+import {MATH_PATHS} from '../js/math-paths.js?v=20261210b';
+import {normalizeTextAccents} from '../js/tex-text.js?v=20261210b';
 import Gio from 'gi://Gio';
 import {
   demoState,
@@ -10,26 +10,26 @@ import {
   duplicateColumn,
   normalizeState,
   cleanReferences, bracketLabel, setBracketLabel, matchingBracketIndex, selectedRange, wrapColumns, deleteColumns
-} from '../js/gloss-model.js?v=20261209h';
+} from '../js/gloss-model.js?v=20261210b';
 import {
   makeConnector
-} from '../js/state.js?v=20261209h';
+} from '../js/state.js?v=20261210b';
 import {
   parseGlossLatex,
   applyBulk,
   splitGlossItems
-} from '../js/gloss-import.js?v=20261209h';
+} from '../js/gloss-import.js?v=20261210b';
 import {
   generateGlossLatex
-} from '../js/gloss-latex.js?v=20261209h';
+} from '../js/gloss-latex.js?v=20261210b';
 import {
-  calculateGlossLayout,
+  calculateGlossLayout, cubicRange,
   PT_PX
-} from '../js/gloss-layout.js?v=20261209h';
+} from '../js/gloss-layout.js?v=20261210b';
 import {
   renderExampleSvg,
   measureGlossToken, measureGlossTokenExtents
-} from '../js/renderer.js?v=20261209h';
+} from '../js/renderer.js?v=20261210b';
 const passed = [],
   failed = [];
 const assert = (v, label) => (v ? passed : failed).push(label);
@@ -272,10 +272,33 @@ const customArrowCode = generateGlossLatex({...middle,wordGlossGap:5,translation
 assert(generateGlossLatex(parseGlossLatex(customArrowCode)) === customArrowCode, 'custom gaps with an arrow and zero translation gap round-trip');
 const safeZeroCode = generateGlossLatex({...ordinary,translationGap:0});
 assert(Number(safeZeroCode.match(/aboveglftskip=([-\d.]+)pt/)[1]) >= 0, 'zero translation gap exports a nonnegative physical skip');
-assert(safeZeroCode.includes('extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip}'), 'translation spacing controls inherited paragraph and interline glue');
-const legacyZeroCode = safeZeroCode.replace('extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip},','').replace(/aboveglftskip=[-\d.]+pt/,'aboveglftskip=-11.7328pt');
+assert(safeZeroCode.includes('extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip\\let\\sgsavedstrut\\strut'), 'translation spacing controls inherited paragraph and interline glue');
+const legacyZeroCode = safeZeroCode.replace(/extraglskip=0pt,everyglft=\{.*?\},everyglword=/,'everyglword=').replace(/aboveglftskip=[-\d.]+pt/,'aboveglftskip=-11.7328pt');
 const legacyZero = parseGlossLatex(legacyZeroCode);
 assert(legacyZero.translationGap===0 && !generateGlossLatex(legacyZero).includes('aboveglftskip=-11.7328pt'), 'previous zero-gap output imports and re-exports with safe spacing');
+const arch = cubicRange(0,100,100,0);
+assert(arch.min===0 && Math.abs(arch.max-75)<.001, 'curve clearance uses the painted extremum rather than the control point');
+const lower = {...ordinary, columns:[...ordinary.columns,makeColumn('cat','cat')]};
+lower.connectors=[makeConnector(lower.columns[0].gloss.id,lower.columns[1].gloss.id)];
+const lowerLayout=calculateGlossLayout(toViewState(lower),measureGlossToken,measureGlossTokenExtents);
+assert(lowerLayout.translationAbove<10 && lowerLayout.translationBaseline-lowerLayout.baselines[1]<34, 'lower arrow avoids duplicated translation node padding');
+assert(generateGlossLatex(parseGlossLatex(generateGlossLatex(lower)))===generateGlossLatex(lower), 'tight lower-arrow spacing round-trips');
+const controlledStrutCode=safeZeroCode.replace(/everyglft=\{.*?\},everyglword=/,'everyglft={\\parskip=0pt\\nointerlineskip},everyglword=').replace(/aboveglftskip=[-\d.]+pt/,'aboveglftskip=9.5119pt');
+assert(Math.abs(parseGlossLatex(controlledStrutCode).translationGap-8)<.001, 'previous controlled-strut exports retain their gap value');
+const ammaFile=Gio.File.new_for_uri(import.meta.url).get_parent().get_child('fixtures').get_child('amma-gloss.tex');
+const ammaSource=new TextDecoder().decode(ammaFile.load_contents(null)[1]);
+const amma=parseGlossLatex(ammaSource);
+assert(amma.columns.length===5 && amma.columns[4].skipGloss && amma.connectors.length===1, 'original phonetic gloss imports aligned columns, skipped gap and movement arrow');
+assert(amma.columns[2].word.text==='Ám$^!$má' && amma.columns[3].word.bold, 'import preserves accented Amma, tone script and bold kita');
+assert(Math.abs(measureGlossToken(amma.columns[2].word)-32.71933)<.001, 'accented Amma and mathematical exclamation match compiled TeX advance');
+assert(Math.abs(measureGlossToken(amma.columns[3].word)-19.69899)<.001, 'accented bold kita matches compiled TeX advance');
+const ammaLayout=calculateGlossLayout(toViewState(amma),measureGlossToken,measureGlossTokenExtents);
+assert(ammaLayout.columns[3].x-ammaLayout.columns[2].x-measureGlossToken(amma.columns[2].word)>=amma.columnGap-.001, 'accented word retains a full column gap before kita');
+amma.columns.splice(3,0,makeColumn('word',''));
+const insertedLayout=calculateGlossLayout(toViewState(amma),measureGlossToken,measureGlossTokenExtents);
+assert(insertedLayout.columns[3].x-insertedLayout.columns[2].x-measureGlossToken(amma.columns[2].word)>=amma.columnGap-.001 && insertedLayout.columns[4].x-insertedLayout.columns[3].x-measureGlossToken(amma.columns[3].word)>=amma.columnGap-.001, 'inserted word keeps gaps on both sides');
+assert(generateGlossLatex(parseGlossLatex(generateGlossLatex(amma)))===generateGlossLatex(amma), 'inserted accented gloss and arrow round-trip');
+assert(measureGlossToken({text:'ɛ\u0301'})<10 && measureGlossToken({text:'ɛ\u0301'})>0, 'IPA and zero-width combining accents have real advances');
 print(JSON.stringify({
   passed,
   failed,

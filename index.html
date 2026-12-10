@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SyntaxGloss — Gloss Arrow Builder</title>
-<link rel="stylesheet" href="styles.css?v=20261209h">
+<link rel="stylesheet" href="styles.css?v=20261210b">
 </head>
 <body>
 <div class="app-shell">
@@ -75,12 +75,6 @@
 <section class="palette-section"><div class="section-header">Symbols &amp; Macros
 <select id="symbol-mode" class="mini-select" aria-label="Symbol insertion"><option value="new">+ as Pair</option><option value="insert">Insert Text</option></select></div><div id="symbol-chips" class="chip-grid"></div></section>
 <p class="hint-text">Select cells on the canvas. Shift+Click selects a range; Ctrl/Cmd+Click adds to the selection. Edit on the right.</p>
-  <div class="save-tools">
-<button id="save-json" class="btn-mini">Save example</button>
-<label class="btn-mini load-json-label">Open example<input id="load-json" type="file" accept="application/json,.json" class="sr-only"/>
-</label>
-<button id="download-tex" class="btn-mini">Download .tex</button>
-</div>
   <div class="palette-footer">
 <button id="open-syntax-arrow" class="companion-button" type="button">
 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -210,7 +204,6 @@
 </div>
 <label id="paired-field" class="field"><span id="paired-title">Paired gloss</span><input id="paired-text" type="text"/></label>
 <label id="phrase-field" class="field hidden"><span>Phrase label</span><input id="phrase-label" type="text" placeholder="DP, VP, TP…"/></label>
-<button id="group-selection" class="btn-mini">Group selected words in [XP …]</button>
 <label class="field">
 <span>Color</span>
 <div class="color-combo">
@@ -219,7 +212,6 @@
 <input id="token-custom-color" type="color"/>
 </div>
 </label>
-<button id="arrow-from-cell" class="btn btn-primary">↗ Arrow from this cell</button>
 <button id="skip-selected" class="btn-mini">Skip this word's gloss</button>
 <p class="hint-text">Enter ordinary text or LaTeX, e.g. <code>\textsc{pst}</code>, <code>$\phi_i$</code>, or <code>\textsuperscript{2}</code>.</p>
 </div>
@@ -504,7 +496,7 @@
 <div id="status-toast" role="status" class="status-toast hidden">
 </div>
 </div>
-<script type="module" src="js/app.js?v=20261209h">
+<script type="module" src="js/app.js?v=20261210b">
 </script>
 </body>
 </html>
