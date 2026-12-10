@@ -1,17 +1,17 @@
 import {
   toViewState
-} from './gloss-model.js?v=20261210b';
+} from './gloss-model.js?v=20261210c';
 import {
   calculateGlossLayout,
   fmt
-} from './gloss-layout.js?v=20261210b';
+} from './gloss-layout.js?v=20261210c';
 import {
   measureGlossToken, measureGlossTokenExtents
-} from './renderer.js?v=20261210b';
+} from './renderer.js?v=20261210c';
 import {
   formatTokenContent,
   generateArrowLatex
-} from './arrow-latex.js?v=20261210b';
+} from './arrow-latex.js?v=20261210c';
 export function generateGlossLatex(state) {
   const view = toViewState(state),
     layout = calculateGlossLayout(view, measureGlossToken, measureGlossTokenExtents);

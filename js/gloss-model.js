@@ -2,7 +2,7 @@ import {
   makeToken,
   makeConnector,
   genId
-} from './state.js?v=20261210b';
+} from './state.js?v=20261210c';
 export const STORAGE_KEY = 'syntaxgloss_autosave_v1';
 export function isBracket(text) {
   const value = (text || '').trim().replace(/\$/g, '').replace(/\\(?:left|right|,)/g, '');
@@ -27,7 +27,7 @@ export function makeGlossState() {
     preamble: '',
     columnGap: 7,
     wordGlossGap: 0,
-    translationGap: 8,
+    translationGap: 0,
     annotations: [],
     callouts: []
   };
@@ -70,7 +70,7 @@ export function toViewState(state) {
     })),
     columnGap: Math.max(0, Number(state.columnGap) || 0),
     wordGlossGap: Math.max(0, Number(state.wordGlossGap) || 0),
-    translationGap: Math.max(0, Number(state.translationGap ?? state.rowGap ?? 8) || 0),
+    translationGap: Math.max(0, Number(state.translationGap ?? state.rowGap ?? 0) || 0),
     glossTranslation: state.translation || '',
     glossPreamble: state.preamble || ''
   };
@@ -144,7 +144,7 @@ export function normalizeState(raw) {
     ...raw
   };
   s.wordGlossGap = Math.max(0, Number(raw.wordGlossGap) || 0);
-  s.translationGap = Math.max(0, Number(raw.translationGap ?? raw.rowGap ?? 8) || 0);
+  s.translationGap = Math.max(0, Number(raw.translationGap ?? raw.rowGap ?? 0) || 0);
   delete s.rowGap;
   const ids = new Set();
   for (const c of s.columns) {

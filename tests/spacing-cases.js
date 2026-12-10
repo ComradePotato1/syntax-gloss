@@ -1,7 +1,8 @@
-import {makeGlossState, makeColumn} from '../js/gloss-model.js?v=20261210b';
-import {makeConnector, makeToken} from '../js/state.js?v=20261210b';
+import {makeGlossState, makeColumn} from '../js/gloss-model.js?v=20261210c';
+import {makeConnector, makeToken} from '../js/state.js?v=20261210c';
 function plain() {
   const s=makeGlossState();
+  s.translationGap=8; // Keep reference fixtures at their original explicit spacing.
   s.columns=[makeColumn('I','\\textsc{1sg}'),makeColumn('saw','see.\\textsc{pst}'),makeColumn('the','\\textsc{def}'),makeColumn('dog$_i$','dog$_i$')];
   s.translation='I saw the dog.';
   return s;

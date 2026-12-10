@@ -1,41 +1,41 @@
-import {UNICODE_TEXT_METRICS, MATH_PUNCTUATION_WIDTHS} from './unicode-metrics.js?v=20261210b';
+import {UNICODE_TEXT_METRICS, MATH_PUNCTUATION_WIDTHS} from './unicode-metrics.js?v=20261210c';
 import {
   normalizeTextAccents
-} from './tex-text.js?v=20261210b';
+} from './tex-text.js?v=20261210c';
 import {
   MATH_PATHS, MATH_BOUNDS
-} from './math-paths.js?v=20261210b';
+} from './math-paths.js?v=20261210c';
 import {
   MATH_ITALIC_CORRECTIONS,
   SCRIPT_PARAMETERS
-} from './math-scripts.js?v=20261210b';
+} from './math-scripts.js?v=20261210c';
 import {
   TEXT_HEIGHTS, TEXT_DEPTHS
-} from './text-heights.js?v=20261210b';
+} from './text-heights.js?v=20261210c';
 import {
   calculateGlossLayout
-} from './gloss-layout.js?v=20261210b';
+} from './gloss-layout.js?v=20261210c';
 import {
   colorToCss,
   collectTokens,
   findMatchingBracketId
-} from './state.js?v=20261210b';
+} from './state.js?v=20261210c';
 import {
   TEXT_METRICS,
   MATH_METRICS
-} from './tex-metrics.js?v=20261210b';
+} from './tex-metrics.js?v=20261210c';
 import {
   ANNOTATION_PADDING_PT,
   BOX_VERTICAL_PADDING_PT,
   BOX_CORNER_RADIUS_PT,
   highlightBoxShifts,
   subscriptBoxSpacing
-} from './annotation-geometry.js?v=20261210b';
+} from './annotation-geometry.js?v=20261210c';
 import {
   featureLineLayout,
   subscriptLoweringPt,
   parseStackRow
-} from './feature-stack.js?v=20261210b';
+} from './feature-stack.js?v=20261210c';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const EM_PX = 15.5; // matches SVG font-size 15.5px (ling-200b 11pt = 10.95pt)

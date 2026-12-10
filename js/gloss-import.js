@@ -1,15 +1,15 @@
-import {translationSpacing, calculateGlossLayout} from './gloss-layout.js?v=20261210b';
-import {measureGlossToken, measureGlossTokenExtents} from './renderer.js?v=20261210b';
+import {translationSpacing, calculateGlossLayout} from './gloss-layout.js?v=20261210c';
+import {measureGlossToken, measureGlossTokenExtents} from './renderer.js?v=20261210c';
 import {
   parseLinedLatexToArrowState
-} from './arrow-import.js?v=20261210b';
+} from './arrow-import.js?v=20261210c';
 import {
   makeGlossState,
   toViewState,
   makeColumn,
   isBracket,
   cleanReferences
-} from './gloss-model.js?v=20261210b';
+} from './gloss-model.js?v=20261210c';
 export function balanced(text, start, open = '{', close = '}') {
   if (text[start] !== open) return null;
   let depth = 0;

@@ -446,3 +446,6 @@ The Cell inspector omits duplicate grouping and arrow buttons; those actions
 remain in the popup toolbar. The left palette omits Save example, Open example
 and Download .tex controls. Asset release 20261210b versions the complete module
 graph for cache-safe deployment.
+
+The default glosses → translation gap is 0pt. Existing explicit gap values and
+legacy rowGap settings remain preserved when opening saved examples.

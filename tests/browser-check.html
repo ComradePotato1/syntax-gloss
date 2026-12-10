@@ -55,6 +55,7 @@ try{
  const translationY=()=>Number(document.querySelector('[data-gloss-row=translation]').getAttribute('transform').match(/translate\(0 ([^)]+)\)/)[1]);
  const naturalDistance=rowDistance();change('word-gloss-gap','5.5');
  assert(Math.abs(rowDistance()-naturalDistance-5.5*15.5/10.95)<.002,'First spacing control changes actual SVG baselines');
+ change('translation-gap','8');
  const beforeTranslation=translationY();const firstDistance=rowDistance();change('translation-gap','0');
  assert(Math.abs(rowDistance()-firstDistance)<.002&&Math.abs(translationY()-beforeTranslation+8*15.5/10.95)<.002,'Translation spacing changes independently and supports zero');
  const customPlain=byId('latex-output').textContent;byId('conn-add-manual-btn').click();

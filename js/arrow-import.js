@@ -7,9 +7,9 @@ import {
   makeSpanAnnotation,
   makeCallout,
   LATEX_COLORS,
-} from './state.js?v=20261210b';
-import { SUBSCRIPT_BOX_CLEARANCE_PT } from './annotation-geometry.js?v=20261210b';
-import { featureStack, formatTexNumber, STACK_SUBSCRIPT_LOWERING_PT } from './feature-stack.js?v=20261210b';
+} from './state.js?v=20261210c';
+import { SUBSCRIPT_BOX_CLEARANCE_PT } from './annotation-geometry.js?v=20261210c';
+import { featureStack, formatTexNumber, STACK_SUBSCRIPT_LOWERING_PT } from './feature-stack.js?v=20261210c';
 
 const BOX_CLEARANCE_LATEX = `\\hspace*{${SUBSCRIPT_BOX_CLEARANCE_PT}pt}`;
 const FEATURE_LINE_STRUT = /^\\rule\[-[\d.]+pt\]\{0pt\}\{[\d.]+pt\}/;

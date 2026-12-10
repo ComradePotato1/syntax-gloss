@@ -119,7 +119,7 @@ export function calculateGlossLayout(view, measure, measureExtents = () => ({abo
     extents[b.row].above = Math.max(extents[b.row].above,-target+targetMarker);
     extents[b.row].below = Math.max(extents[b.row].below,target+targetMarker);
   }
-  const gap = Math.max(0, Number(view.translationGap ?? view.rowGap ?? 8) || 0);
+  const gap = Math.max(0, Number(view.translationGap ?? view.rowGap ?? 0) || 0);
   const wordGlossGap = Math.max(0, Number(view.wordGlossGap) || 0);
   const wordDepth = Math.max(NATURAL_STRUT_BOTTOM, textExtents[0].below);
   const glossHeight = Math.max(NATURAL_STRUT_TOP, textExtents[1].above);

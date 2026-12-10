@@ -5,7 +5,7 @@ import {
   HistoryManager,
   collectTokens as collectViewTokens,
   tokenSummaryLabel
-} from './state.js?v=20261210b';
+} from './state.js?v=20261210c';
 import {
   STORAGE_KEY,
   makeGlossState,
@@ -19,17 +19,17 @@ import {
   isBracket,
   endpointLabel,
   duplicateColumn, bracketLabel, setBracketLabel, matchingBracketIndex, selectedRange, wrapColumns, deleteColumns
-} from './gloss-model.js?v=20261210b';
+} from './gloss-model.js?v=20261210c';
 import {
   generateGlossLatex
-} from './gloss-latex.js?v=20261210b';
+} from './gloss-latex.js?v=20261210c';
 import {
   parseGlossLatex,
   applyBulk
-} from './gloss-import.js?v=20261210b';
+} from './gloss-import.js?v=20261210c';
 import {
   renderExampleSvg
-} from './renderer.js?v=20261210b';
+} from './renderer.js?v=20261210c';
 const $ = id => document.getElementById(id),
   svg = $('example-svg'),
   wrap = $('canvas-wrap'),

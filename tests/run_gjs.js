@@ -1,5 +1,5 @@
-import {MATH_PATHS} from '../js/math-paths.js?v=20261210b';
-import {normalizeTextAccents} from '../js/tex-text.js?v=20261210b';
+import {MATH_PATHS} from '../js/math-paths.js?v=20261210c';
+import {normalizeTextAccents} from '../js/tex-text.js?v=20261210c';
 import Gio from 'gi://Gio';
 import {
   demoState,
@@ -10,26 +10,26 @@ import {
   duplicateColumn,
   normalizeState,
   cleanReferences, bracketLabel, setBracketLabel, matchingBracketIndex, selectedRange, wrapColumns, deleteColumns
-} from '../js/gloss-model.js?v=20261210b';
+} from '../js/gloss-model.js?v=20261210c';
 import {
   makeConnector
-} from '../js/state.js?v=20261210b';
+} from '../js/state.js?v=20261210c';
 import {
   parseGlossLatex,
   applyBulk,
   splitGlossItems
-} from '../js/gloss-import.js?v=20261210b';
+} from '../js/gloss-import.js?v=20261210c';
 import {
   generateGlossLatex
-} from '../js/gloss-latex.js?v=20261210b';
+} from '../js/gloss-latex.js?v=20261210c';
 import {
   calculateGlossLayout, cubicRange,
   PT_PX
-} from '../js/gloss-layout.js?v=20261210b';
+} from '../js/gloss-layout.js?v=20261210c';
 import {
   renderExampleSvg,
   measureGlossToken, measureGlossTokenExtents
-} from '../js/renderer.js?v=20261210b';
+} from '../js/renderer.js?v=20261210c';
 const passed = [],
   failed = [];
 const assert = (v, label) => (v ? passed : failed).push(label);
@@ -237,7 +237,7 @@ ordinary.translation = 'The dog.';
 const ordinaryLayout = calculateGlossLayout(toViewState(ordinary), measureGlossToken, measureGlossTokenExtents);
 assert(Math.abs(ordinaryLayout.baselines[1] - 14.008) < .001, 'plain gloss uses natural ExPex word/gloss spacing');
 const narrow = calculateGlossLayout(toViewState({...ordinary,translationGap:4}), measureGlossToken, measureGlossTokenExtents);
-assert(Math.abs(ordinaryLayout.translationBaseline - narrow.translationBaseline - 4) < .001, 'clearance setting preserves natural word/gloss spacing');
+assert(Math.abs(narrow.translationBaseline - ordinaryLayout.translationBaseline - 4) < .001, 'clearance setting preserves natural word/gloss spacing');
 assert(measureGlossTokenExtents({text:'gyp'}).below > 0, 'row layout measures actual descenders');
 const shiftedTarget = {...ordinary,connectors:[makeConnector(ordinary.columns[0].word.id,ordinary.columns[0].gloss.id,{toYShift:-30})]};
 const targetLayout = calculateGlossLayout(toViewState(shiftedTarget), measureGlossToken, measureGlossTokenExtents);
@@ -256,7 +256,7 @@ assert(calculateGlossLayout(toViewState(overhead),measureGlossToken,measureGloss
 const spaced = {...ordinary, wordGlossGap: 6, translationGap: 2};
 const spacedLayout = calculateGlossLayout(toViewState(spaced), measureGlossToken, measureGlossTokenExtents);
 assert(Math.abs(spacedLayout.baselines[1] - ordinaryLayout.baselines[1] - 6) < .001, 'word/gloss control adjusts the first gap without arrows');
-assert(Math.abs((spacedLayout.translationBaseline-spacedLayout.baselines[1]) - (ordinaryLayout.translationBaseline-ordinaryLayout.baselines[1]) + 6) < .001, 'translation control adjusts only the second gap');
+assert(Math.abs((spacedLayout.translationBaseline-spacedLayout.baselines[1]) - (ordinaryLayout.translationBaseline-ordinaryLayout.baselines[1]) - 2) < .001, 'translation control adjusts only the second gap');
 assert(generateGlossLatex(parseGlossLatex(generateGlossLatex(spaced))) === generateGlossLatex(spaced), 'independent spacing survives LaTeX round-trip');
 const zeroGap = normalizeState({...ordinary, translationGap: 0});
 assert(toViewState(zeroGap).translationGap === 0, 'zero translation gap survives normalization');
