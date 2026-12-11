@@ -1,5 +1,5 @@
-import {MATH_PATHS} from '../js/math-paths.js?v=20261210c';
-import {normalizeTextAccents} from '../js/tex-text.js?v=20261210c';
+import {MATH_PATHS} from '../js/math-paths.js?v=20261210d';
+import {normalizeTextAccents} from '../js/tex-text.js?v=20261210d';
 import Gio from 'gi://Gio';
 import {
   demoState,
@@ -10,26 +10,26 @@ import {
   duplicateColumn,
   normalizeState,
   cleanReferences, bracketLabel, setBracketLabel, matchingBracketIndex, selectedRange, wrapColumns, deleteColumns
-} from '../js/gloss-model.js?v=20261210c';
+} from '../js/gloss-model.js?v=20261210d';
 import {
   makeConnector
-} from '../js/state.js?v=20261210c';
+} from '../js/state.js?v=20261210d';
 import {
   parseGlossLatex,
   applyBulk,
   splitGlossItems
-} from '../js/gloss-import.js?v=20261210c';
+} from '../js/gloss-import.js?v=20261210d';
 import {
   generateGlossLatex
-} from '../js/gloss-latex.js?v=20261210c';
+} from '../js/gloss-latex.js?v=20261210d';
 import {
   calculateGlossLayout, cubicRange,
   PT_PX
-} from '../js/gloss-layout.js?v=20261210c';
+} from '../js/gloss-layout.js?v=20261210d';
 import {
   renderExampleSvg,
   measureGlossToken, measureGlossTokenExtents
-} from '../js/renderer.js?v=20261210c';
+} from '../js/renderer.js?v=20261210d';
 const passed = [],
   failed = [];
 const assert = (v, label) => (v ? passed : failed).push(label);
@@ -48,6 +48,20 @@ assert(restored.columns.length === 6 && restored.connectors.length === 2, 'demo 
 assert(generateGlossLatex(restored) === code, 'canonical gloss export/import is stable');
 assert(restored.translation === demo.translation, 'translation survives import');
 for (const invalid of ['plain lined words', '\\tkn{a}{word}', String.raw`\begin{forest}[TP]\end{forest}`, String.raw`\begingl\gla a //\endgl`, String.raw`\begingl\gla a //\glb x //\glc y //\endgl`, String.raw`\begingl\gla a //\glb x y //\endgl`, code + '\n' + code]) reject(invalid, 'reject invalid gloss: ' + invalid.slice(0, 36));
+assert(!/\\(?:sgnode|makebox|rule|providecommand|def|kern)\b/.test(code), 'native gloss export has no per-cell boxes, struts or custom macros');
+assert(code.includes('\\pic {mvt-above-label='), 'ordinary movement uses the class pic command');
+const endpointNames=new Set(toViewState(demo).connectors.flatMap(c=>[c.fromId,c.toId]));
+assert((code.match(/\\tkn\{/g)||[]).length===endpointNames.size, 'only arrow endpoints receive named nodes');
+const legacyExports=Gio.File.new_for_uri(import.meta.url).get_parent().get_child('fixtures').get_child('legacy-gloss-exports.json');
+for (const f of JSON.parse(new TextDecoder().decode(legacyExports.load_contents(null)[1]))) {
+ const imported=parseGlossLatex(f.latex);
+ assert(Math.abs(imported.wordGlossGap-f.wordGlossGap)<.001 && Math.abs(imported.translationGap-f.translationGap)<.001 && imported.columnGap===f.columnGap,'previous exports retain independent gaps: '+f.name);
+ assert(generateGlossLatex(parseGlossLatex(generateGlossLatex(imported)))===generateGlossLatex(imported),'previous exports migrate to stable native output: '+f.name);
+}
+const multi=makeGlossState();multi.columns=[makeColumn('two words','\\textsc{one} two'),makeColumn('no gloss','')];
+assert(parseGlossLatex(generateGlossLatex(multi)).columns[0].gloss.text===multi.columns[0].gloss.text,'multiword cells including mixed macros stay grouped');
+assert(parseGlossLatex(generateGlossLatex(multi)).columns[1].word.text==='no gloss','skipped multiword cells import without extra braces');
+assert(generateGlossLatex({...multi,columns:[makeColumn('$x_', 'a')]}).includes('$x_'),'incomplete LaTeX while editing does not interrupt export');
 const skipped = parseGlossLatex(String.raw`\begingl\gla {[} {I} {saw} {him} {]} //\glb {1SG} {} {3SG} //\glft I saw him. //\endgl`);
 assert(skipped.columns.length === 5 && skipped.columns[2].skipGloss, 'missing gloss keeps an empty aligned cell');
 assert(toViewState(skipped).lines[1].tokens.length === 2, 'brackets and skipped cells are not gloss endpoints');
@@ -179,36 +193,35 @@ const native = JSON.parse(new TextDecoder().decode(referencePath.load_contents(n
 let maximumError = 0,
   count = 0;
 for (const fixture of native) {
-  const {
-    layout
-  } = render(fixture.state), first = [...layout.boxes.values()][0], origin = fixture.native[first.token.name];
+  const {layout} = render(fixture.state), first = [...layout.boxes.values()][0];
   for (const b of layout.boxes.values()) {
-    const n = fixture.native[b.token.name];
-    if (!n) continue;
-    const errors = [b.tknLeft - first.tknLeft - (n.west[0] - origin.west[0]) * PT_PX, b.tknRight - b.tknLeft - (n.east[0] - n.west[0]) * PT_PX, b.top - first.bottom - (n.north[1] - origin.south[1]) * PT_PX, b.bottom - first.bottom - (n.south[1] - origin.south[1]) * PT_PX];
-    maximumError = Math.max(maximumError, ...errors.map(Math.abs));
-    count += errors.length;
-    assert(errors.every(e => Math.abs(e) < .002), `native TeX dimensions: ${fixture.name}/${b.token.name}`);
+    const glyph=fixture.glyphs[b.token.name], n=fixture.native[b.token.name];
+    const errors=[b.left-first.left-glyph.start[0]*PT_PX,b.right-b.left-(glyph.end[0]-glyph.start[0])*PT_PX,b.bottom-first.bottom-glyph.start[1]*PT_PX];
+    if (n) errors.push(b.tknLeft-first.left-n.west[0]*PT_PX,b.tknRight-first.left-n.east[0]*PT_PX,b.top-first.bottom+4.2*PT_PX-n.north[1]*PT_PX,b.bottom-first.bottom+4.2*PT_PX-n.south[1]*PT_PX);
+    maximumError=Math.max(maximumError,...errors.map(Math.abs));count+=errors.length;
+    assert(errors.every(e=>Math.abs(e)<.002),`native TeX dimensions: ${fixture.name}/${b.token.name}: ${errors}`);
   }
 }
 for (const fixture of native) {
   const layout=calculateGlossLayout(toViewState(fixture.state),measureGlossToken,measureGlossTokenExtents);
-  assert(Math.abs(layout.translationBaseline-fixture.translationBaselinePt)*PT_PX<.002,'translation baseline matches native ExPex paragraph');
+  // Unaligned nogloss-only text uses font-outline depth instead of a TeX strut.
+  const tolerance=toViewState(fixture.state).lines[1].tokens.length ? .002 : .02;
+  assert(Math.abs(layout.translationBaseline-fixture.translationBaselinePt)*PT_PX<tolerance,'translation baseline matches native ExPex paragraph: '+fixture.name+' preview='+layout.translationBaseline+' native='+fixture.translationBaselinePt);
   if(fixture.preambleBaselinePt!==undefined)assert(Math.abs(layout.preambleBaseline-fixture.preambleBaselinePt)*PT_PX<.002,'preamble baseline matches native ExPex paragraph');
 }
 assert(normalizeTextAccents(String.raw`st\"oren`) === 'stören','TeX umlaut accents preview as their Unicode glyphs');
 assert(normalizeTextAccents(String.raw`\v{s} \c{c} \vP`) === String.raw`š ç \vP`,'text accents do not consume similarly named macros');
 for(const fixture of native){
   const view=toViewState(fixture.state),names=new Map(view.lines.flatMap(l=>l.tokens.map(t=>[t.id,t.name])));
-  const {layout,layers}=render(fixture.state),first=[...layout.boxes.values()][0],origin=fixture.native[first.token.name];
+  const {layout,layers}=render(fixture.state),first=[...layout.boxes.values()][0];
   for(const connector of view.connectors){
     const group=layers['#layer-connectors'].children.find(g=>g.attrs['data-connector-id']===connector.id);
     const path=group.children.find(n=>n.attrs.class==='svg-connector-hit').attrs.d;
     const numbers=path.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi).map(Number);
     const from=fixture.native[names.get(connector.fromId)][connector.fromAnchor||'south'];
     const to=fixture.native[names.get(connector.toId)][connector.toAnchor||'south'];
-    const expected=[(from[0]-origin.west[0])*PT_PX+Number(connector.fromXShift||0)*15.5,(from[1]-origin.south[1]-Number(connector.fromYShift||0))*PT_PX,(to[0]-origin.west[0])*PT_PX+Number(connector.toXShift||0)*15.5,(to[1]-origin.south[1]-Number(connector.toYShift||0))*PT_PX];
-    const actual=[numbers[0]-first.tknLeft,numbers[1]-first.bottom,numbers.at(-2)-first.tknLeft,numbers.at(-1)-first.bottom];
+    const expected=[from[0]*PT_PX+Number(connector.fromXShift||0)*15.5,(from[1]-Number(connector.fromYShift||0))*PT_PX,to[0]*PT_PX+Number(connector.toXShift||0)*15.5,(to[1]-Number(connector.toYShift||0))*PT_PX];
+    const actual=[numbers[0]-first.left,numbers[1]-first.bottom+4.2*PT_PX,numbers.at(-2)-first.left,numbers.at(-1)-first.bottom+4.2*PT_PX];
     const errors=actual.map((v,i)=>Math.abs(v-expected[i]));maximumError=Math.max(maximumError,...errors);count+=4;
     assert(errors.every(e=>e<.002),'native arrow endpoints and X/Y shifts: '+fixture.name);
   }
@@ -272,7 +285,7 @@ const customArrowCode = generateGlossLatex({...middle,wordGlossGap:5,translation
 assert(generateGlossLatex(parseGlossLatex(customArrowCode)) === customArrowCode, 'custom gaps with an arrow and zero translation gap round-trip');
 const safeZeroCode = generateGlossLatex({...ordinary,translationGap:0});
 assert(Number(safeZeroCode.match(/aboveglftskip=([-\d.]+)pt/)[1]) >= 0, 'zero translation gap exports a nonnegative physical skip');
-assert(safeZeroCode.includes('extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip\\let\\sgsavedstrut\\strut'), 'translation spacing controls inherited paragraph and interline glue');
+assert(safeZeroCode.includes('extraglskip=0pt,everyglft={\\parskip=0pt\\nointerlineskip}'), 'translation spacing controls inherited paragraph and interline glue');
 const legacyZeroCode = safeZeroCode.replace(/extraglskip=0pt,everyglft=\{.*?\},everyglword=/,'everyglword=').replace(/aboveglftskip=[-\d.]+pt/,'aboveglftskip=-11.7328pt');
 const legacyZero = parseGlossLatex(legacyZeroCode);
 assert(legacyZero.translationGap===0 && !generateGlossLatex(legacyZero).includes('aboveglftskip=-11.7328pt'), 'previous zero-gap output imports and re-exports with safe spacing');
@@ -283,7 +296,7 @@ lower.connectors=[makeConnector(lower.columns[0].gloss.id,lower.columns[1].gloss
 const lowerLayout=calculateGlossLayout(toViewState(lower),measureGlossToken,measureGlossTokenExtents);
 assert(lowerLayout.translationAbove<10 && lowerLayout.translationBaseline-lowerLayout.baselines[1]<34, 'lower arrow avoids duplicated translation node padding');
 assert(generateGlossLatex(parseGlossLatex(generateGlossLatex(lower)))===generateGlossLatex(lower), 'tight lower-arrow spacing round-trips');
-const controlledStrutCode=safeZeroCode.replace(/everyglft=\{.*?\},everyglword=/,'everyglft={\\parskip=0pt\\nointerlineskip},everyglword=').replace(/aboveglftskip=[-\d.]+pt/,'aboveglftskip=9.5119pt');
+const controlledStrutCode=String.raw`\providecommand{\sgnode}[2]{}`+safeZeroCode.replace(/everyglft=\{.*?\},everyglword=/,'everyglft={\\parskip=0pt\\nointerlineskip},everyglword=').replace(/aboveglftskip=[-\d.]+pt/,'aboveglftskip=9.5119pt');
 assert(Math.abs(parseGlossLatex(controlledStrutCode).translationGap-8)<.001, 'previous controlled-strut exports retain their gap value');
 const ammaFile=Gio.File.new_for_uri(import.meta.url).get_parent().get_child('fixtures').get_child('amma-gloss.tex');
 const ammaSource=new TextDecoder().decode(ammaFile.load_contents(null)[1]);

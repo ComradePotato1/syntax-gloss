@@ -37,19 +37,25 @@ for f,suffix,context in cases:
  work=args.output/case_name;work.mkdir(exist_ok=True)
  shutil.copy(ROOT/'ling-200b.cls',work/'ling-200b.cls')
  (work/'fonts.map').write_text('\n'.join(p.read_text() for name in ['libertine.map','newtx.map','MnSymbol.map'] for p in args.tex_root.rglob(name)))
- code=f['latex'].replace('(#1){#2};',r"(#1){\special{dvisvgm:raw <g id='native-#1' data-x='{?x}' data-y='{?y}'>}#2\special{dvisvgm:raw </g>}};")
- code=re.sub(r'\\glft (.*?) //',lambda m:r"\glft \special{dvisvgm:raw <g id='native-translation' data-x='{?x}' data-y='{?y}'>}"+m[1]+r'\special{dvisvgm:raw </g>} //',code)
+ code=r"\newcommand{\sgmeasure}[2]{\special{dvisvgm:raw <g id='native-#1' data-x='{?x}' data-y='{?y}'>}#2\special{dvisvgm:raw </g>}}"+'\n'+f['markedLatex']
  arrow=0
  def mark_arrow(m):
   global arrow
   result=r"\special{dvisvgm:raw <g id='native-arrow-"+str(arrow)+"'>}"+m[0]+r'\special{dvisvgm:raw </g>}'
   arrow+=1;return result
- code=re.sub(r'\\draw\b[\s\S]*?;',mark_arrow,code)
+ code=re.sub(r'\\(?:draw|pic)\b[\s\S]*?;',mark_arrow,code)
  (work/'example.tex').write_text(r'\documentclass{ling-200b}\pagestyle{empty}\begin{document}\ex'+'\n'+context+'\n'+code+'\n'+r'\xe\end{document}')
  for _ in range(2):run(['latex','-interaction=nonstopmode','-halt-on-error','example.tex'],work)
  run(['dvisvgm','--no-fonts','--fontmap=+'+str(work/'fonts.map'),'--output=native.svg','example.dvi'],work)
  native=ET.parse(work/'native.svg').getroot()
  origin=native.find('.//s:g[@id="native-w1"]',NS);ox,oy=float(origin.get('data-x')),float(origin.get('data-y'))
+ # dvisvgm places a TikZ node's canvas transform inside the raw marker group.
+ # Apply that real transform to its recorded origin before normalizing the page.
+ first=next(iter(origin),None)
+ if first is not None and first.tag==SVG+'g':
+  matrix=re.fullmatch(r'matrix\(([^)]+)\)',first.get('transform',''))
+  if matrix:
+   a,b,c,d,e,g=map(float,matrix[1].split());ox,oy=a*ox+c*oy+e,b*ox+d*oy+g
  normalize=ET.Element(SVG+'g',{'transform':f'matrix({scale} 0 0 {scale} {-ox*scale} {-oy*scale})'})
  for child in list(native):
   if child.tag not in [SVG+'defs',SVG+'style']:
@@ -75,6 +81,7 @@ for f,suffix,context in cases:
  tiers={}
  for name in ['word','gloss','translation']:
   keys=[n for n in names if n.startswith('w' if name=='word' else 'g')] if name!='translation' else ['translation']
+  if not keys:continue
   a=union([actual['preview-'+n] for n in keys]);e=union([expected['native-'+n] for n in keys])
   error=max(abs(a[i]-e[i]) for i in [1,3])
   assert error<.15,(f['name'],name,'painted tier differs from native TeX',a,e,error)
@@ -88,13 +95,13 @@ for f,suffix,context in cases:
  clearances={}
  for kind,bounds in [('preview',actual),('latex',expected)]:
   prefix='preview-' if kind=='preview' else 'native-'
-  below=tiers['gloss'][kind][3]
+  below=tiers.get('gloss',tiers['word'])[kind][3]
   for i,connector in enumerate(f['state']['connectors']):
    # Cross-tier arrows can extend below the gloss; include their painted route.
    below=max(below,bounds[prefix+'arrow-'+str(i)][3])
   translation_gap=tiers['translation'][kind][1]-below
   clearances[kind]=translation_gap*10.95/15.5
-  upper=tiers['word'][kind][3]; lower=tiers['gloss'][kind][1]
+  upper=tiers['word'][kind][3]; lower=tiers.get('gloss',tiers['translation'])[kind][1]
   word_ids={c['word']['id'] for c in f['state']['columns']}
   for i,connector in enumerate(f['state']['connectors']):
    route=bounds[prefix+'arrow-'+str(i)]

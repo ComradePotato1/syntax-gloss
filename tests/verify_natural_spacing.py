@@ -22,7 +22,7 @@ preamble=r'''\documentclass{ling-200b}\pagestyle{empty}\pdfmapfile{+libertine.ma
 with tempfile.TemporaryDirectory(prefix='gloss-natural-') as directory:
  work=Path(directory);shutil.copy(ROOT/'ling-200b.cls',work/'ling-200b.cls');distances={}
  for name,code in [('bare ExPex',natural),('before arrow',plain),('with arrow',arrow),('after deletion',plain)]:
-  code=code.replace(r'\sgnode{w1}{',r'\sgnode{w1}{\markpos{word}').replace(r'\sgnode{g1}{',r'\sgnode{g1}{\markpos{gloss}')
+  code=code.replace(r'\gla I ',r'\gla \markpos{word}I ').replace(r'\gla \tkn{w1}{I}',r'\gla \tkn{w1}{\markpos{word}I}').replace(r'\glb \textsc{1sg}',r'\glb \markpos{gloss}\textsc{1sg}')
   (work/'example.tex').write_text(preamble+code+'\n'+r'\xe\end{document}')
   for _ in range(2):
    result=subprocess.run(['pdflatex','-interaction=nonstopmode','-halt-on-error','example.tex'],cwd=work,env=env,capture_output=True,text=True)

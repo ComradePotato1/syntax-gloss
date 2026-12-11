@@ -8,7 +8,7 @@ export const fmt = n => String(Number(Number(n).toFixed(4)));
 
 export function translationSpacing(ink, gap, paragraphMode = 'sized', compact = false) {
   // A half-point allowance covers rounding between TeX metrics and glyph ink.
-  // The locally sized strut makes this same height authoritative in LaTeX.
+  // Native ExPex paragraph spacing is adjusted by a single skip value.
   const textHeight = ink.above + (paragraphMode === 'sized' ? .5 : 0);
   const above = compact && paragraphMode === 'sized' ? textHeight : Math.max(NODE_TOP, textHeight);
   const nativeAbove = paragraphMode === 'legacy' ? 23.0503 + Math.max(0, ink.above - NATURAL_STRUT_TOP) : paragraphMode === 'strut' ? Math.max(NATURAL_STRUT_TOP, ink.above) : above;
@@ -37,17 +37,30 @@ export function calculateGlossLayout(view, measure, measureExtents = () => ({abo
     token: t,
     row
   }])));
+  const legacy = view.legacyGlossNodes;
+  const referenced = new Set(view.connectors.flatMap(c => [c.fromId,c.toId]));
+  const ex = 10.95 * .429, prefix = 10.95 * .25 - .5 * ex;
   const cellWidths = new Map([...tokens].map(([id,{token}])=>[id,measure(token)]));
+  const hasGlosses = view.lines[1].tokens.length > 0;
+  const nativeRows = [0,1].map(row => {
+    const sizes = [...tokens.values()].filter(t=>t.row===row).map(({token}) => referenced.has(token.id) ?
+      {above: NODE_TOP-.2, below: NODE_BOTTOM-.2} : measureExtents(token));
+    return {above:Math.max(hasGlosses ? NATURAL_STRUT_TOP : 0,...sizes.map(s=>s.above)),below:Math.max(hasGlosses ? NATURAL_STRUT_BOTTOM : 0,...sizes.map(s=>s.below))};
+  });
+  const tokenPadding = id => !legacy && referenced.has(id) ? Math.max(0,1-(cellWidths.get(id)-.5*ex))/2 : 0;
+  const occupiedWidth = id => cellWidths.get(id) + (!legacy && referenced.has(id) ? prefix+2*tokenPadding(id) : 0);
   let cursor = 0;
   const positions = new Map();
   const columns = view.glossColumns.map((c, index) => {
-    const width = Math.max(1, ...[c.wordId, c.glossId].filter(Boolean).map(id => cellWidths.get(id)));
+    const width = Math.max(1, ...[c.wordId, c.glossId].filter(Boolean).map(id => occupiedWidth(id)));
     const next = view.glossColumns[index + 1];
-    const gap = index === view.glossColumns.length - 1 ? 0 : (c.bracket || next?.bracket ? 2 : view.columnGap);
+    const gap = index === view.glossColumns.length - 1 ? 0 : (legacy && (c.bracket || next?.bracket) ? 2 : view.columnGap);
     for (const id of [c.wordId, c.glossId].filter(Boolean)) positions.set(id, {
-      x: cursor,
+      x: cursor + (!legacy && referenced.has(id) ? prefix+tokenPadding(id) : 0),
       width,
       tokenWidth: cellWidths.get(id),
+      nodeLeft: !legacy && referenced.has(id) ? .5*ex-tokenPadding(id) : 0,
+      nodeRight: !legacy && referenced.has(id) ? tokenPadding(id) : 0,
       row: tokens.get(id).row
     });
     const col = {
@@ -84,7 +97,7 @@ export function calculateGlossLayout(view, measure, measureExtents = () => ({abo
     const above = c.raMode === 'u-above' || c.direction === 'above';
     let min = y, max = y, labelY = y;
     if (c.routing === 'curved' && a.row === b.row) {
-      const x = (p,anchor,shift) => p.x + (anchor?.includes('west') ? 0 : anchor?.includes('east') ? p.tokenWidth : p.tokenWidth/2) + Number(shift||0)*10.95;
+      const x = (p,anchor,shift) => p.x + (anchor?.includes('west') ? p.nodeLeft : anchor?.includes('east') ? p.tokenWidth+p.nodeRight : (p.nodeLeft+p.tokenWidth+p.nodeRight)/2) + Number(shift||0)*10.95;
       const span = x(b,c.toAnchor,c.toXShift)-x(a,c.fromAnchor,c.fromXShift);
       const distance = Math.hypot(span,target-y) || 40/PT_PX;
       const strength = distance * Number(c.looseness ?? 1) * .3915;
@@ -130,16 +143,18 @@ export function calculateGlossLayout(view, measure, measureExtents = () => ({abo
   const automaticBaseline = hasInterRowArrow ? Math.max(naturalBaseline,
     (arrowBelowWords ? extents[0].below : wordDepth) + ARROW_CLEARANCE +
     (arrowAboveGloss ? extents[1].above : glossHeight)) : naturalBaseline;
-  const wordGlossBaseline = automaticBaseline + wordGlossGap;
+  const wordGlossBaseline = hasGlosses ? automaticBaseline + wordGlossGap : 0;
   const baselines = [0, wordGlossBaseline];
   // Cancel only the padding of our invisible endpoint boxes. With no arrow in
   // the middle, the visible tiers retain ExPex's natural strut-to-strut spacing.
-  const wordGlossSkip = wordGlossBaseline - extents[0].below - extents[1].above;
+  const wordGlossSkip = hasGlosses ? wordGlossBaseline - nativeRows[0].below - nativeRows[1].above : 0;
   const translationInk = measureExtents({text: view.glossTranslation || ''});
-  const {above: translationAbove, skip: translationSkip} = translationSpacing(translationInk, gap, 'sized', extents[1].below > textNodeExtents[1].below + .0001);
+  const lastRow = hasGlosses ? 1 : 0;
+  const {above: translationAbove} = translationSpacing(translationInk, gap, 'sized', extents[lastRow].below > textNodeExtents[lastRow].below + .0001);
   return {
     columns,
     positions,
+    nativeRows,
     extents,
     baselines,
     naturalBaseline,
@@ -148,10 +163,9 @@ export function calculateGlossLayout(view, measure, measureExtents = () => ({abo
     gap,
     width: cursor,
     // These paragraph offsets include ExPex’s default struts, calibrated at 11pt.
-    translationSkip,
+    translationSkip: extents[lastRow].below + gap + translationAbove - nativeRows[lastRow].below - Math.max(NATURAL_STRUT_TOP,translationInk.above),
     translationAbove,
-    translationBelow: translationInk.below + .5,
-    translationBaseline: baselines[1] + extents[1].below + gap + translationAbove,
+    translationBaseline: baselines[lastRow] + extents[lastRow].below + gap + translationAbove,
     preambleBaseline: -extents[0].above - 15.0903
   };
 }

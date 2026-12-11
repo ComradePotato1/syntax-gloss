@@ -1,15 +1,15 @@
-import {translationSpacing, calculateGlossLayout} from './gloss-layout.js?v=20261210c';
-import {measureGlossToken, measureGlossTokenExtents} from './renderer.js?v=20261210c';
+import {translationSpacing, calculateGlossLayout} from './gloss-layout.js?v=20261210d';
+import {measureGlossToken, measureGlossTokenExtents} from './renderer.js?v=20261210d';
 import {
   parseLinedLatexToArrowState
-} from './arrow-import.js?v=20261210c';
+} from './arrow-import.js?v=20261210d';
 import {
   makeGlossState,
   toViewState,
   makeColumn,
   isBracket,
   cleanReferences
-} from './gloss-model.js?v=20261210c';
+} from './gloss-model.js?v=20261210d';
 export function balanced(text, start, open = '{', close = '}') {
   if (text[start] !== open) return null;
   let depth = 0;
@@ -131,6 +131,8 @@ function unwrapCell(input) {
       skip = true;
     }
   }
+  const group = balanced(text,0);
+  if (group && group.end === text.length) text = group.content;
   const mak = text.match(/^\\makebox\[[^\]]*\]\[l\]/);
   if (mak) {
     const g = balanced(text, mak[0].length);
@@ -250,10 +252,13 @@ export function parseGlossLatex(raw) {
   }
   state.translation = lines.glft || '';
   state.preamble = lines.glpreamble || '';
+  const columnGap = options?.content.match(/(?:^|,)\s*glspace\s*=\s*([\d.]+)pt/);
+  if (columnGap && !/\\providecommand\{\\sgnode\}/.test(text)) state.columnGap = Number(columnGap[1]);
+  const nativeExport = /everyglword=\{\\offinterlineskip\}/.test(options?.content || '') && !/\\providecommand\{\\sgnode\}/.test(text);
   const ftSkip = options?.content.match(/aboveglftskip\s*=\s*(-?[\d.]+)pt/);
   const wordSkip = options?.content.match(/aboveglbskip\s*=\s*(-?[\d.]+)pt/);
   const ownExport = /\\providecommand\{\\sgnode\}/.test(text);
-  if (!ownExport && wordSkip && Number(wordSkip[1]) > 0) state.wordGlossGap = Number(wordSkip[1]);
+  if (!ownExport && !nativeExport && wordSkip && Number(wordSkip[1]) > 0) state.wordGlossGap = Number(wordSkip[1]);
   const dummy = [...names.keys()].map(name => `\\tkn{${name}}{cell}`).join(' '),
     arrows = text.match(/\\begin\{tikzbracket\}[\s\S]*?\\end\{tikzbracket\}/g) || [];
   if (arrows.length) {
@@ -266,13 +271,14 @@ export function parseGlossLatex(raw) {
     }));
   }
   cleanReferences(state);
-  if (ownExport) {
-    const automatic = calculateGlossLayout(toViewState({...state,wordGlossGap:0,translationGap:0}),measureGlossToken,measureGlossTokenExtents);
-    if (wordSkip) state.wordGlossGap = Math.max(0,Number((Number(wordSkip[1])-automatic.wordGlossSkip).toFixed(4)));
+  if (ownExport || nativeExport) {
+    const automatic = calculateGlossLayout({...toViewState({...state,wordGlossGap:0,translationGap:0}),legacyGlossNodes:ownExport},measureGlossToken,measureGlossTokenExtents);
+    const baseWordSkip = nativeExport ? automatic.wordGlossSkip : automatic.baselines[1]-automatic.extents[0].below-automatic.extents[1].above;
+    if (wordSkip) state.wordGlossGap = Math.max(0,Number((Number(wordSkip[1])-baseWordSkip).toFixed(4)));
     if (ftSkip) {
       const contentSized = options.content.includes('\\let\\sgsavedstrut\\strut');
       const controlled = /everyglft\s*=\s*\{\\parskip=0pt\\nointerlineskip/.test(options.content);
-      const baseSkip = contentSized ? automatic.translationSkip : translationSpacing(measureGlossTokenExtents({text:state.translation}),0,controlled?'strut':'legacy').skip;
+      const baseSkip = nativeExport ? automatic.translationSkip : contentSized ? 0 : translationSpacing(measureGlossTokenExtents({text:state.translation}),0,controlled?'strut':'legacy').skip;
       state.translationGap = Math.max(0,Number((Number(ftSkip[1])-baseSkip).toFixed(4)));
     }
   }

@@ -13,7 +13,7 @@ for style,suffix in [('regular','R'),('italic','RI'),('bold','RB'),('boldItalic'
  for caps in [False,True]:
   values={};below={}
   for code,name in cmap.items():
-   if code>0x3ff and code not in [0x2022,0x2713]:continue
+   if code>0x3ff and code not in [0x2018,0x2019,0x201c,0x201d,0x2022,0x2713]:continue
    glyph=gs[small.get(name,name) if caps else name];p=BoundsPen(gs);glyph.draw(p)
    values[chr(code)]=round((p.bounds[3] if p.bounds else 0)/f['head'].unitsPerEm,5)
    below[chr(code)]=round(max(0,-p.bounds[1] if p.bounds else 0)/f['head'].unitsPerEm,5)

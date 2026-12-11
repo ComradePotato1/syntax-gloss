@@ -1,5 +1,5 @@
-import {makeGlossState, makeColumn} from '../js/gloss-model.js?v=20261210c';
-import {makeConnector, makeToken} from '../js/state.js?v=20261210c';
+import {makeGlossState, makeColumn} from '../js/gloss-model.js?v=20261210d';
+import {makeConnector, makeToken} from '../js/state.js?v=20261210d';
 function plain() {
   const s=makeGlossState();
   s.translationGap=8; // Keep reference fixtures at their original explicit spacing.

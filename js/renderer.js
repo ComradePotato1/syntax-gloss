@@ -1,41 +1,41 @@
-import {UNICODE_TEXT_METRICS, MATH_PUNCTUATION_WIDTHS} from './unicode-metrics.js?v=20261210c';
+import {UNICODE_TEXT_METRICS, MATH_PUNCTUATION_WIDTHS} from './unicode-metrics.js?v=20261210d';
 import {
   normalizeTextAccents
-} from './tex-text.js?v=20261210c';
+} from './tex-text.js?v=20261210d';
 import {
   MATH_PATHS, MATH_BOUNDS
-} from './math-paths.js?v=20261210c';
+} from './math-paths.js?v=20261210d';
 import {
   MATH_ITALIC_CORRECTIONS,
   SCRIPT_PARAMETERS
-} from './math-scripts.js?v=20261210c';
+} from './math-scripts.js?v=20261210d';
 import {
   TEXT_HEIGHTS, TEXT_DEPTHS
-} from './text-heights.js?v=20261210c';
+} from './text-heights.js?v=20261210d';
 import {
   calculateGlossLayout
-} from './gloss-layout.js?v=20261210c';
+} from './gloss-layout.js?v=20261210d';
 import {
   colorToCss,
   collectTokens,
   findMatchingBracketId
-} from './state.js?v=20261210c';
+} from './state.js?v=20261210d';
 import {
   TEXT_METRICS,
   MATH_METRICS
-} from './tex-metrics.js?v=20261210c';
+} from './tex-metrics.js?v=20261210d';
 import {
   ANNOTATION_PADDING_PT,
   BOX_VERTICAL_PADDING_PT,
   BOX_CORNER_RADIUS_PT,
   highlightBoxShifts,
   subscriptBoxSpacing
-} from './annotation-geometry.js?v=20261210c';
+} from './annotation-geometry.js?v=20261210d';
 import {
   featureLineLayout,
   subscriptLoweringPt,
   parseStackRow
-} from './feature-stack.js?v=20261210c';
+} from './feature-stack.js?v=20261210d';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const EM_PX = 15.5; // matches SVG font-size 15.5px (ling-200b 11pt = 10.95pt)
@@ -522,7 +522,7 @@ function formatInlineLatex(rawText, opts = {}) {
 
   segments = segments.map(seg => ({
     ...seg,
-    text: seg.text.replace(/\\([{}%#&_])/g, '$1')
+    text: (seg.math ? seg.text : seg.text.replace(/``/g,'“').replace(/''/g,'”').replace(/`/g,'‘').replace(/'/g,'’')).replace(/\\([{}%#&_])/g, '$1')
   }));
 
   // Small caps can substitute uppercase Greek glyphs even when the text is lowercase.
@@ -606,7 +606,7 @@ function setTextMetrics(text, seg, rich, fontSize) {
     const style = bold ? (italic ? 'boldItalic' : 'bold') : (italic ? 'italic' : 'regular');
     const metricKey = style + ((seg.smallCaps || rich.smallCaps) && !seg.preserveCase ? 'SmallCaps' : '');
     const metrics = TEXT_METRICS[metricKey], extra = UNICODE_TEXT_METRICS[metricKey];
-    const chars = Array.from(seg.text);
+    const chars = Array.from(seg.text.replace(/‘/g,'`').replace(/’/g,"'"));
     for (let i = 0; i < chars.length - 1; i++) {
       const ligature = metrics.ligatures[chars[i] + chars[i + 1]];
       if (ligature) {
@@ -619,7 +619,10 @@ function setTextMetrics(text, seg, rich, fontSize) {
       if (advance === undefined) return;
       width += (advance + textKerning(metrics,extra,chars[i],chars[i+1])) * fontSize;
     }
-    if (italic) correction = (metrics.italicCorrections[chars.at(-1)] ?? extra.italicCorrections[chars.at(-1)] ?? 0) * fontSize;
+    // A text-italic wrapper adds correction at its final text run. Entering
+    // math for an index/superscript does not append correction to each run.
+    const italicEnd = !rich.italic || !rich.segments || (seg === rich.segments.at(-1) && !seg.sub && !seg.sup);
+    if (italic && italicEnd) correction = (metrics.italicCorrections[chars.at(-1)] ?? extra.italicCorrections[chars.at(-1)] ?? 0) * fontSize;
   }
   // MnSymbol has the same outlines as TeX. Keep their natural proportions;
   // its rounded OpenType advances can differ slightly from the TFM advances.
@@ -1045,7 +1048,7 @@ export function renderExampleSvg(svg, state, ui) {
       const isMatchBracket = tok.id === matchingBracketId;
       const isSource = ui.connectSourceId === tok.id;
       const stack = featureLayout?.stacks.get(tok.id);
-      const isNode = Boolean(tok.name || referencedIds.has(tok.id) || stack);
+      const isNode = glossLayout ? referencedIds.has(tok.id) : Boolean(tok.name || referencedIds.has(tok.id) || stack);
       const isWordToken = tok.kind !== 'lb-open' && tok.kind !== 'lb-close';
 
       const cls = [
@@ -1125,7 +1128,7 @@ export function renderExampleSvg(svg, state, ui) {
       // \tkn begins with a nonbreaking word space and a negative half-ex kern.
       // The source word space and this prefix are independent, including at line start.
       if (isNode && isWordToken) gap += WORD_SPACE_PX - 0.5 * EX_PX;
-      const nodePadding = isNode && isWordToken && !glossLayout ?
+      const nodePadding = isNode && isWordToken ?
         Math.max(0, PT_PX - (measuredW - 0.5 * EX_PX)) / 2 :
         0;
       const boxSpace = boxSpacing.get(tok.id);
@@ -1209,7 +1212,7 @@ export function renderExampleSvg(svg, state, ui) {
 
       // Match ling-200b.cls \tkn: \node[inner xsep=0pt]{\hspace*{-0.5ex}#2}
       // so node.west is 0.5ex right of visual left edge and node.east is at right edge.
-      const tknLeft = isNode && isWordToken && !glossLayout ? left + 0.5 * EX_PX - nodePadding : left;
+      const tknLeft = isNode && isWordToken ? left + 0.5 * EX_PX - nodePadding : left;
       const tknRight = isNode ? right + nodePadding : right;
       const glyphBounds = txtEl?.getBBox?.();
       const paintedLeft = glyphBounds ? Math.min(left, left + glyphBounds.x) : left;
